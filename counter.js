@@ -7,10 +7,30 @@ const KEY = "fd-counter";
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const write = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode */ } };
 
-export function mountCounter({ panel, say, todayChoice }) {
+export function mountCounter({ panel, say, todayChoice, script = null }) {
   let role = "maya";
   let s = read();
   let relayed = false, confirmed = false;
+
+  // Rehearsal shortcut for simulated mornings (?counter=setup,buy,leave,stop,confirm,relay): runs the same
+  // rules a person would trigger by pressing the buttons, once today's choice is known.
+  let pending = script && script.length ? script : null;
+  function runScript() {
+    const choice = todayChoice();
+    if (!pending || !choice) return;
+    let reserveOk = true;
+    for (const step of pending) {
+      if (step === "nodryspot") reserveOk = false;
+      else if (step === "setup") s = setup({ mode: choice, reserveOk });
+      else if (step === "buy" && s) s = visit(s, { buy: [available(s)[0]] }).s;
+      else if (step === "leave" && s) s = visit(s, {}).s;
+      else if (step === "stop" && s) s = stop(s);
+      else if (step === "grab" && s) s = handle(s).s;
+      else if (step === "confirm") confirmed = true;
+      else if (step === "relay" && confirmed) relayed = true;
+    }
+    pending = null; write(s);
+  }
 
   const save = (n, msg) => { s = n; write(s); if (msg) say(msg); draw(); };
 
@@ -75,5 +95,5 @@ export function mountCounter({ panel, say, todayChoice }) {
 
   addEventListener("storage", (e) => { if (e.key === KEY) { s = read(); draw(); } });
   draw();
-  return { update(_level, r) { role = r; draw(); } };
+  return { update(_level, r) { role = r; runScript(); draw(); } };
 }

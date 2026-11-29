@@ -503,7 +503,8 @@ if (params.has("reset")) {
   store.set("fd-mornings", keep);
   try { localStorage.removeItem("fd-counter"); } catch { /* private mode */ }
 }
-const counter = mountCounter({ panel: $("counterPanel"), say: (m) => ($("message").textContent = m), todayChoice });
+const counter = mountCounter({ panel: $("counterPanel"), say: (m) => ($("message").textContent = m), todayChoice,
+  script: S.scenario && params.get("counter") ? params.get("counter").split(",") : null });
 counter.update(S.level, S.role);
 show(Object.keys(TITLES).includes(location.hash.slice(1)) ? location.hash.slice(1) : "forecast");
 if (!S.scenario && params.has("replay")) $("replay").click(); else load();
