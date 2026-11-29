@@ -1,15 +1,15 @@
 # Brick Works Flood Desk (app)
 
-A static web app. No build step, no server, no keys. Host the `app/` folder anywhere free (Vercel with the root `vercel.json`, GitHub Pages, Netlify). To try it on your computer: `npx serve app` (or `python -m http.server -d app`) and open the printed address.
+A static web app. No build step, no server, no keys. Host the `app/` folder anywhere free (Vercel with the root `vercel.json`, GitHub Pages, Netlify). On your computer: `python -m http.server 8000 -d app` (or `npx serve app`) and open the printed address. Add `?scenario=watch-dry&reset` for a simulated rehearsal morning that needs no internet. See [docs/OPENING-DECISION.md](../docs/OPENING-DECISION.md) for the demo.
 
 ## Screens
 
-- **Forecast** (main): today's chance that the Don runs high today or tomorrow, the level (Normal, Watch, Warning, Flood, Recovery), what is driving it, a 10-day strip (3 measured days, today, 6 forecast days), the live Todmorden river gauge, and the next 48 hours of rain and humidity.
-- **Tasks**: the flood protocol for the chosen person. Today's checklist follows the current level, and the week ahead shows each day's level and tasks. Maya (site operations) also sees everyone else's tasks, because she is the one source of truth.
-- **Pickup**: the Fold-Out Market rehearsal from the earlier demo (staff approve, vendor opens after the safety check, customer reserves, vendor hands over, outage pause). It now runs in the browser so it can be hosted for free.
-- **Accuracy**: held-out scores, the humidity-rule test, a live 30-day check against the river, and a forecast log that replaces each forecast with measured rain once the day has passed.
+- **Opening** (main): one decision before the Garden Market opens. The time in Toronto, the official alert status with its source and issue time (entered by hand, and marked as such), the river gauge on its own card, a site check, and Flood Desk's river-flow risk score, hidden until Maya records her first choice. She records open as usual, open with samples or close, reveals Flood Desk, and records the choice again with a reason. River reading and shop outcome are added later. Below: the 10-day strip, the live gauge and the next 48 hours.
+- **Roles**: what Maya, Aisha, Marcus and Daniel do at each level, including STOP. Rehearsal only; Evergreen staff control real announcements and directions.
+- **Counter**: the lift-off display on the existing counter, a sale on the spot, an unavailable dry spot, a shopper who buys nothing, and a staff-led STOP with zero handling after it.
+- **Accuracy**: held-out scores, the humidity-rule test, the morning decision log with its counts, a 30-day check against the river and a forecast log.
 
-**Replay July 2024 storm** reloads the app with the real archived weather around the 16 July 2024 flood, for demos.
+**Replay July 2024 storm** reloads the app with the forecast issued the day before 16 July 2024. Forecast gaps show "forecast unavailable" instead of falling back to the rain that fell.
 
 ## Live data (all free, CORS-enabled)
 
@@ -21,4 +21,4 @@ A static web app. No build step, no server, no keys. Host the `app/` folder anyw
 
 ## Files
 
-`app.js` screens and charts · `flood-model.js` the model (shared with training) · `model.json` fitted weights and alert levels · `protocol.js` the tasks by level and person · `pickup.js` the pickup rehearsal. Tests: `node --test tests/*.test.mjs`.
+`app.js` screens and charts · `flood-model.js` the model (shared with training) · `model.json` fitted weights and alert levels · `forecast-merge.js` forecast/observation merge, coverage and staleness checks · `decisions.js` the two-decision log · `protocol.js` tasks by level and person · `counter.js` and `counter-logic.js` the counter rehearsal · `scenarios.js` simulated mornings. Tests: `node --test tests/`.

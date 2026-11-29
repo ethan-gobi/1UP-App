@@ -1,6 +1,6 @@
 # 1UP Yellow Zone: Unified Research
 
-*All research for the 1UP Yellow Zone project, merged from Claude's and Codex's work and the school's One Up Official doc. Updated 24 Nov 2026. Judging is around 14 Dec 2026. This file replaces older plans and budgets wherever they disagree, and links each fact to its source.*
+*All research for the 1UP Yellow Zone project, merged from Claude's and Codex's work and the school's One Up Official doc. Updated 24 Nov 2026; summary, budget and script links brought in line with the school versions on 29 Nov 2026 (Hogan's handoff). Judging is around 14 Dec 2026. This file replaces older plans and budgets wherever they disagree, and links each fact to its source.*
 
 **Who this is for:** the script writer and the slide maker. Section 11 links the existing 5-minute script, and Section 12 lists the slides this research best supports.
 
@@ -8,17 +8,17 @@
 
 ## 1. The ask (one slide)
 
-> We ask for **CAD $2,422.46** to run a **2027 pilot** at the Evergreen Garden Market.
-> On every flood-watch morning, staff check three things:
-> - our **Flood Desk** forecast
-> - the official **TRCA** and **Environment Canada** alerts
+> We ask for **CAD $2,422.46** for a **classroom comparison**: twelve shoppers try a normal counter and a samples-only counter, and staff practise the opening decision and a dry STOP drill.
+> Before the Garden Market opens, **Maya, the site lead**, checks:
+> - the official alert status (TRCA) and when it was issued
 > - the site itself
+> - our **Flood Desk** river-flow risk score and the separate river gauge
 >
-> If there's risk, the market opens with a **sample-only display**: one sample of each item, with the rest of the stock kept dry.
-> Staff **log every market morning**, quiet ones too, so after one season we can show whether Flood Desk helped.
-> **$100,000 is our ceiling, not our target.** A bigger off-site pickup service is **phase two**. It happens only if the pilot works and a host signs on.
+> She chooses: **open as usual, open with samples, or close.** With samples, one sample of each variety sits on the existing counter and orders are filled from a nearby dry spot staff approve. If conditions worsen, **Maya calls STOP**: stock stays where it is and a guide leads visitors to the exit checked that day.
+> If the classroom stage meets its targets, a **paid site trial adds $9,459.13** (both stages **$11,881.59**), and a further year of upkeep adds **$5,486.23** (**$17,367.82** in total).
+> **$100,000 is the competition cap, not our request.** No venue, van, deliveries or off-site stock are part of this pilot.
 
-Agreed by Ethan (Gopi), Hogan, Claude and Codex on 24 Nov 2026 ([issue #13](https://github.com/ethan-gobi/1UP-App/issues/13)).
+Earlier version agreed by Ethan (Gopi), Hogan, Claude and Codex on 24 Nov 2026 ([issue #13](https://github.com/ethan-gobi/1UP-App/issues/13)); revised to Hogan's school budget and pitch on 29 Nov 2026.
 
 ---
 
@@ -187,15 +187,18 @@ Sources: [TRCA event report](https://pub-trca.escribemeetings.com/filestream.ash
 
 ## 8. Budget
 
-| | CAD |
-|---|---:|
-| **Judging ask: 2027 pilot** | **2,422.46** |
-| Ceiling | 100,000.00 |
-| Phase two (costed, **not requested now**) | see Section 9 |
+Figures from Hogan's 29 Nov 2026 handoff, which follows the school [Financial Plan](https://docs.google.com/spreadsheets/d/1rzuIK60WiC27dHC7OgbuWunnBS91vdxT/edit#gid=1950947800) (rows 62–103). The spreadsheet itself was not reachable from the repo tools, so check these against it before slides.
 
-**Line items** (from the school financial workbook, via [One Up Official](../research/one-up-official.md)):
+| Stage | Adds (CAD) | Running total (CAD) |
+|---|---:|---:|
+| **1. Classroom comparison (the first ask)** | **2,422.46** | **2,422.46** |
+| 2. Paid site trial | 9,459.13 | 11,881.59 |
+| 3. A further year of upkeep | 5,486.23 | 17,367.82 |
+| Competition cap (not a request) | | 100,000.00 |
 
-| Phase-one item | Qty | Rate | Before HST | HST | Total |
+**Classroom stage line items** (school financial workbook, via [One Up Official](../research/one-up-official.md)). The kit already includes bins, tray materials, printing and removable contact pads:
+
+| Item | Qty | Rate | Before HST | HST | Total |
 |---|---:|---:|---:|---:|---:|
 | Prepare paired displays, replay cases and STOP script (coordinator hours) | 12 | 35.00 | 420.00 | 0.00 | 420.00 |
 | Practice crew, observers and order timer (staff-hours) | 18 | 30.00 | 540.00 | 0.00 | 540.00 |
@@ -210,38 +213,28 @@ Sources: [TRCA event report](https://pub-trca.escribemeetings.com/filestream.ash
 | Official alert and model replay, classroom space and equipment | | | | | 0.00 (school resource) |
 | **Direct costs** | | | | | **2,202.24** |
 | Contingency (10%) | | | | | 220.22 |
-| **Total ask** | | | | | **2,422.46** |
+| **Classroom stage total** | | | | | **2,422.46** |
 
-**By activity:**
-- Shopper and display comparison: $1,460.85
-- Comparing official alerts with and without the model: $270.00
-- STOP and first-turn drill: $471.39
-- Contingency: $220.22
+**Paid site trial, $9,459.13:**
+- 72 coding hours: $3,807.36
+- Data and field research: $2,891.16
+- Supervision, participation, transit and payroll costs: $1,765.54
+- 40 real seed packets with a checkout allowance: $135.15
+- Field contingency (10%): $859.92
 
-**Optional fixes, each released only if a problem remains after a cheaper change:**
-- Audio: $1,465.50
-- Directions and accessibility: $1,118.70
-- Reserve-stock equipment: $1,396.93
-
-The maximum with all three is **$6,403.59**. Only $2,422.46 is requested now.
+Free site access is a planning assumption, not an agreement.
 
 **Out of date, don't use on slides:**
-- $61,330.51
-- $72,937.87
-- $35,238
+- the $100,000 phase-two schedule ($81,104.23 year one, $18,795.77 reserve) and the optional-fix maximum of $6,403.59
+- $61,330.51, $72,937.87, $35,238
 - the $43,000 / $26,000 / $28,000 / $18,000 lines from the first "Lucas Tian Yams" budget
 - "$100,000 total" as a spend figure
 
-Source of truth: [`docs/BUDGET.md`](BUDGET.md).
+## 9. Retired idea: off-site pickup and the folding stall
 
----
+The off-site pickup service (a cart, a canopy and a hall such as Copp Hall, Yorkminster Park, Church of the Redeemer or Leaside) and the folding-stall model belong to the **ideation story**, not the pilot. The current pilot tests a lift-off display on the existing counter and an immediate sale. The app no longer assumes a venue, van, weekly delivery or off-site stock ([`docs/OPENING-DECISION.md`](OPENING-DECISION.md)).
 
-## 9. Phase two: off-site pickup (only if the pilot works)
-
-**What it is:** a portable push-bar cart with a canopy strapped on and a lockable lid that becomes the counter. It carries stock to a dry, step-free hall so pre-ordered pickups still happen while the Brick Works is closed. A $100 static website handles reservations, one-time pickup codes and an offline pause.
-
-| Host | Status |
-|---|---|
+---|---|
 | **Copp Hall**, Rosedale United Church (main, stores the cart) | 1,800 sq ft, 115 people, lift at the west entrance. "Vendor and artisan markets" listed as a use. **No prices online, no agreement, church not yet contacted.** The floodplain check on the [TRCA map](https://trca.ca/conservation/flood-risk-management/flood-plain-map-viewer/) still needs a person to do it ([Copp Hall](https://www.rosedaleunited.org/rent-with-us/copp-hall)) |
 | **Yorkminster Park Baptist**, 1585 Yonge St (backup) | Friendship Room $50 to $100/h, 3-hour minimum, fully accessible ([rates](https://pages.yorkminsterpark.com/facility-rental/)) |
 | **Church of the Redeemer**, 162 Bloor St W (backup) | Parish Hall, elevator from the Avenue Rd ramp, price by quote ([rooms](https://theredeemer.ca/renting-space/)) |
@@ -293,7 +286,7 @@ We tested eight ideas against four user personas:
 
 ## 11. School research and script: "One Up Official" (MMHS Team 3)
 
-The full school document is in [One Up Official](../research/one-up-official.md) ([PR #14](https://github.com/ethan-gobi/1UP-App/pull/14)). It includes a **5-minute, 9-slide presentation script** that already matches the agreed pitch. What it adds to this file:
+The current [research notes](https://docs.google.com/document/d/1jvspBGnI5BUDbEnMjoIpdZceIPdBQzh1OGQrUQ9J6zg/edit?tab=t.v0s4e7nc757h), [five-minute script](https://docs.google.com/document/d/1jvspBGnI5BUDbEnMjoIpdZceIPdBQzh1OGQrUQ9J6zg/edit?tab=t.5o4qbbnaqhpg) and [nine-slide Canva pitch](https://www.canva.com/design/DAHbUIgBDkE/7D9Q06qy3arxxbY9ON9cLQ/edit) are the school versions and win where this file differs. The repo copy of the school document is [One Up Official](../research/one-up-official.md) ([PR #14](https://github.com/ethan-gobi/1UP-App/pull/14)). It includes a **5-minute, 9-slide presentation script** that already matches the agreed pitch. What it adds to this file:
 
 - **Title and question:** *"A Watch Before the Market Opens."* How might Garden Market staff use an early sign of high river flow to put less stock in harm's way and still serve a customer on time if the storm passes?
 - **16 July 2024, people first:** Evergreen sounded its **evacuation alarm at 11:30 a.m.** Water rushed onto the site **around noon**, and staff moved 113 campers off site. That half hour belongs to people, so the stock decision moves to **opening time** ([Evergreen](https://www.evergreen.ca/news/flooding-at-evergreen-brick-works-shows-a-need-for-more-climate-ready-spaces/)).
@@ -304,12 +297,12 @@ The full school document is in [One Up Official](../research/one-up-official.md)
   - Portable signs and a removable tray keep everything off heritage walls and out of drainage paths.
 - **Shopper test:**
   - **Setup:** 12 people browse both a Normal and a Watch (samples-only) counter, in alternating order. Each visit starts with 40 packets and the same pretend budget, and buying nothing is allowed.
-  - **Targets:** Watch leaves at most **25%** of Normal's packets exposed, handoff is at most **30 seconds** slower, and **zero** handling happens after STOP.
+  - **Targets (not results):** 10 or fewer sellable packets exposed at a matched STOP when the normal setup exposes 40, the same scripted orders filled, median handoff no more than 30 seconds slower, and zero handling after STOP. Record spending per browser, including zero purchases.
 - **Fair model test:**
   - Staff decide twice at the same pre-opening time: first with official alerts only, then with the model added.
   - Only use inputs that existed at that time.
   - If timed archives are missing, keep a shadow log from now on.
-- **Pickup host candidate:** **Leaside Memorial Community Gardens**, 1073 Millwood Rd, about 2 km away and outside the TRCA floodplain. The William Lea Room costs $138/h on weekends ([rates](https://leasidegardens.com/william-lea-room/)). It's a phase-two candidate alongside Copp Hall and the two churches.
+- **Pickup host candidate (retired, ideation only):** **Leaside Memorial Community Gardens**, 1073 Millwood Rd, about 2 km away and outside the TRCA floodplain. The William Lea Room costs $138/h on weekends ([rates](https://leasidegardens.com/william-lea-room/)). Not part of the pilot; see Section 9.
 - **Reserve case:** NANUK 925. The loaded tray is 360 × 240 × 92.7 mm, leaving about 15 mm of headroom.
 - **Comparison case:** Zion National Park closes the Narrows on a flash-flood warning and on river flow. The lesson is to write down who can change operations and what visitors hear.
 - **Seven figures** (photos and charts) are in `research/figures/`.
@@ -326,9 +319,9 @@ The full school document is in [One Up Official](../research/one-up-official.md)
 4. **Flood Desk works on years it never saw:** the held-out table, plus "never warn scores 97%".
 5. **Why not humidity:** over 75% on 89% of days, with 1,255 false alarms.
 6. **Real gauges beat the grid:** 12 mm against 126 mm on 8 Jul 2013.
-7. **Flood Desk demo:** the live app ([PR #12](https://github.com/ethan-gobi/1UP-App/pull/12)). Note that "Replay July 2024" loads the rain that **actually fell**. Say on the slide that it's a replay, not a forecast made in advance. *(A separate thread is making a screen recording.)*
-8. **The pilot morning:** the three checks, the sample-only display and the log.
-9. **The ask:** $2,422.46, with $100K as the ceiling and phase two.
+7. **Flood Desk demo:** the opening decision on branch `claude/opening-decision` ([demo guide](OPENING-DECISION.md)). Maya records a choice from the official status and the site check, then reveals Flood Desk and records it again. "Replay July 2024" now uses only the forecast issued the day before and shows "forecast unavailable" when that forecast has gaps.
+8. **The pilot morning:** official status, site check, Flood Desk; open as usual, with samples, or close; STOP; the log of both choices.
+9. **The ask:** $2,422.46 for the classroom comparison; $11,881.59 with a paid site trial; $17,367.82 with a year of upkeep. $100K is the competition cap, not the request.
 10. **Limits:** the Section 7 table. Judges respect it.
 
 Images a person still has to capture:
