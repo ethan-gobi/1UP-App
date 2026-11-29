@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brick Works Flood Desk</title>
-<meta name="description" content="Live Don River flood risk for Evergreen Brick Works, the daily flood protocol for staff, vendors, event clients and visitors, and the Fold-Out Market pickup.">
+<meta name="description" content="One opening decision for the Evergreen Brick Works Garden Market: official alert status, a site check, the river gauge and Flood Desk&#39;s river-flow risk score, with a counter and STOP rehearsal.">
 <meta name="theme-color" content="#bfe9ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#06223f" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,13 +31,13 @@
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" id="tab-forecast" aria-controls="view-forecast" aria-selected="true" data-view="forecast">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/><path d="M3 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/></svg>
-        <span>Forecast</span></button>
+        <span>Opening</span></button>
       <button role="tab" id="tab-tasks" aria-controls="view-tasks" aria-selected="false" data-view="tasks">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>
-        <span>Tasks</span><em class="count" id="taskCount" hidden></em></button>
-      <button role="tab" id="tab-pickup" aria-controls="view-pickup" aria-selected="false" data-view="pickup">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.5 10h-13z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg>
-        <span>Pickup</span></button>
+        <span>Roles</span><em class="count" id="taskCount" hidden></em></button>
+      <button role="tab" id="tab-counter" aria-controls="view-counter" aria-selected="false" data-view="counter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18v3H3z"/><path d="M5 14v6M19 14v6M7 11V7h10v4"/></svg>
+        <span>Counter</span></button>
       <button role="tab" id="tab-model" aria-controls="view-model" aria-selected="false" data-view="model">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
         <span>Accuracy</span></button>
@@ -45,7 +45,7 @@
     <div class="rail-foot">
       <label class="who" for="role"><span>Viewing as</span>
         <select id="role">
-          <option value="maya">Maya · Site operations</option>
+          <option value="maya">Maya · Site lead</option>
           <option value="aisha">Aisha · Market vendor</option>
           <option value="marcus">Marcus · Events</option>
           <option value="daniel">Daniel · Visitor</option>
@@ -58,7 +58,7 @@
     <header class="top">
       <div>
         <p class="eyebrow" id="asOf">Loading live data…</p>
-        <h1 id="viewTitle">Don River flood risk</h1>
+        <h1 id="viewTitle">Before opening</h1>
       </div>
       <label class="mobile-role" for="roleM">Viewing as
         <select id="roleM">
@@ -76,8 +76,12 @@
       </div>
     </header>
 
+    <p class="sim-banner" id="simBanner" hidden></p>
     <!-- FORECAST -->
     <section class="view" id="view-forecast" role="tabpanel" aria-labelledby="tab-forecast">
+      <div class="card opening" id="opening" aria-live="polite"></div>
+      <div class="blindable">
+      <p class="blind-note">Flood Desk is hidden until Maya records her first choice above.</p>
       <div class="status card" id="status" data-level="normal" aria-live="polite">
         <svg class="drip" viewBox="0 0 100 120" aria-hidden="true">
           <defs>
@@ -130,6 +134,7 @@
           <p class="muted small" id="humidityNote"></p>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- TASKS -->
@@ -150,35 +155,29 @@
       </details>
     </section>
 
-    <!-- PICKUP -->
-    <section class="view" id="view-pickup" role="tabpanel" aria-labelledby="tab-pickup" hidden>
+    <!-- COUNTER -->
+    <section class="view" id="view-counter" role="tabpanel" aria-labelledby="tab-counter" hidden>
       <div class="card pickup-head">
         <div>
-          <p class="eyebrow">Fold-Out Garden Market</p>
-          <h2>Pickup at Copp Hall</h2>
-          <p class="muted">159 Roxborough Drive · west entrance lift · backups: Yorkminster Park Baptist, Church of the Redeemer</p>
+          <p class="eyebrow">Garden Market · existing counter · rehearsal</p>
+          <h2>Samples on the counter, a sale on the spot, STOP on staff's call</h2>
+          <p class="muted">Same 40 packets every run. Open with samples puts one sample of each variety on a lift-off tray; Aisha fills orders from a nearby dry spot staff approved. No venue, van, delivery or off-site stock.</p>
         </div>
-        <div class="stockbox"><strong id="available">0</strong><span>packets ready</span><p class="pill" id="phase">Waiting for staff</p></div>
       </div>
-      <ol class="steps" id="steps">
-        <li>Staff approve the site</li><li>Vendor opens the stall</li><li>Customer reserves</li><li>Vendor hands over</li>
-      </ol>
-      <div class="card" id="pickupPanel"></div>
-      <output id="message" class="toast" role="status" aria-live="polite"></output>
-      <p class="note">Rehearsal mode: stock and holds live in this browser and sync across its tabs. Hours and host are proposals. Evergreen stays in charge of closures and re-entry.</p>
+      <div id="counterPanel"></div>
+      <p class="note">Rehearsal mode: state lives in this browser. The app shows the roles for practice only. Evergreen staff control real announcements and directions.</p>
     </section>
-
     <!-- MODEL -->
     <section class="view" id="view-model" role="tabpanel" aria-labelledby="tab-model" hidden>
       <div class="card">
         <div class="card-head"><h3>How good is the forecast?</h3><span class="tag">Tested on 2020 to 2023, unseen in training</span></div>
         <div class="scores">
-          <div><strong>16 of 20</strong><span>high-water events reached Watch a full day ahead. All 20 by the day itself.</span></div>
+          <div><strong>16 of 20</strong><span>high-water events reached Watch a day ahead; 4 were missed at that lead time. All 20 by the day itself.</span></div>
           <div><strong>13 of 20</strong><span>reached Warning a day ahead, 18 of 20 by the day</span></div>
           <div><strong>13 · 5</strong><span>false-alarm days a year at Watch · at Warning</span></div>
           <div><strong>0.96</strong><span>ranking score (AUC). 1.0 is perfect, 0.5 is a coin flip</span></div>
         </div>
-        <p class="note">Plain day-by-day accuracy is 97.7%, but a model that never warns scores 97.0% because high water is rare. That is why the event counts above are the honest measure. These scores assume a good rain forecast for tomorrow; real forecasts miss some cloudbursts, so expect a little worse.</p>
+        <p class="note"><b>A Watch in one sentence:</b> our model uses 14 weather inputs to estimate whether daily average flow at Todmorden will reach 20 m³/s today or tomorrow, and a score of 15% triggers a Watch and a staff check. The score is river-flow risk, not the chance of water reaching the shop. <b>The test:</b> trained on 2000–2015, thresholds chosen on 2016–2019, tested on 2020–2023, using the rain that actually fell the following day, so it is a best case. Future accuracy and any added warning time are questions for the pilot. Plain day-by-day accuracy is 97.7%, but a model that never warns scores 97.0% because high water is rare. That is why the event counts above are the honest measure. These scores assume a good rain forecast for tomorrow; real forecasts miss some cloudbursts, so expect a little worse.</p>
       </div>
 
       <div class="card">
@@ -203,6 +202,12 @@
       </div>
 
       <div class="card">
+        <div class="card-head"><h3>Morning decisions</h3><span class="tag">This device</span></div>
+        <p class="muted small" id="morningTally"></p>
+        <div class="tablewrap"><table class="cmp" id="mornings"><thead><tr><th scope="col">Morning</th><th scope="col">1. Official + site check</th><th scope="col">Flood Desk as shown</th><th scope="col">2. After Flood Desk</th><th scope="col">River</th><th scope="col">Shop outcome</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card">
         <div class="card-head"><h3>Forecast log</h3><span class="tag">This device</span></div>
         <p class="muted small">Each visit saves the forecast for the days ahead. When a day passes, its measured rain replaces the forecast and the river's real reading is filled in.</p>
         <div class="tablewrap"><table class="cmp" id="ledger"><thead><tr><th scope="col">Day</th><th scope="col">First forecast</th><th scope="col">With measured rain</th><th scope="col">River (daily mean)</th></tr></thead><tbody></tbody></table></div>
@@ -220,6 +225,7 @@
         </div>
       </details>
     </section>
+    <output id="message" class="toast" role="status" aria-live="polite"></output>
   </main>
 </div>
 

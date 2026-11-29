@@ -200,11 +200,11 @@ const EVENTS = {
 const TASKS = [
   { tier: "prepare", who: "Maya", text: "Send one Prepare alert to staff, vendors and tonight's event", lag: 0 },
   { tier: "prepare", who: "Maya", text: "Call the on-call pair in; stand by at the lower lot", lag: 15 },
-  { tier: "prepare", who: "Aisha", text: "Pack slow stock into the cabinet bins", lag: 30 },
-  { tier: "prepare", who: "Marcus", text: "Warn tonight's event client that Plan B is likely", lag: 30 },
-  { tier: "move", who: "Maya", text: "MOVE NOW: clear the valley floor, close Lower Don trail access", lag: 0 },
-  { tier: "move", who: "Aisha", text: "Roll the market cabinet to the upper level", lag: 15 },
-  { tier: "move", who: "Maya", text: "Close the lower parking lot; log who left and when", lag: 15 },
+  { tier: "prepare", who: "Aisha", text: "Switch the counter to samples only; orders come from the approved dry spot", lag: 30 },
+  { tier: "prepare", who: "Marcus", text: "Wait for staff confirmation before telling guests anything", lag: 30 },
+  { tier: "move", who: "Maya", text: "STOP: the guide leads visitors to the exit staff checked today", lag: 0 },
+  { tier: "move", who: "Aisha", text: "Stop handling stock and leave it where it is", lag: 15 },
+  { tier: "move", who: "Maya", text: "Confirm the closure to Marcus, who relays it to guests", lag: 15 },
 ];
 let name = q.get("event") || "2024-07-16";
 let res = await fetch(`replays/${name}.json`);
