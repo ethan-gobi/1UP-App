@@ -140,12 +140,12 @@
     <!-- TASKS -->
     <section class="view" id="view-tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
       <div class="card persona" id="persona"></div>
-      <div class="card">
+      <div class="card blind-target">
         <div class="card-head"><h3 id="todayTitle">Today</h3><span class="level-chip small" id="todayChip"><span class="dot"></span><span></span></span></div>
         <ol class="tasklist" id="todayTasks"></ol>
         <p class="note" id="taskNote"></p>
       </div>
-      <div class="card">
+      <div class="card blind-target">
         <div class="card-head"><h3>The week ahead</h3><p class="muted small">Levels follow the forecast and change as it does.</p></div>
         <ol class="week" id="week"></ol>
       </div>
@@ -195,7 +195,7 @@
         <p class="note">Scored on 2020 to 2023 against "high water today or tomorrow". Toronto's humidity passes 75% on about 9 days in 10, flood or not, so the rule warns almost every day. A model built on humidity alone catches only 7 of 20 events a day ahead, with 44 false-alarm days a year. Humidity in the hours before rain carries a little signal, so the model keeps it as one input. Rain today and tomorrow, the last few days of rain and snowmelt do most of the work.</p>
       </div>
 
-      <div class="card">
+      <div class="card blind-target">
         <div class="card-head"><h3>Last 30 days: model against the river</h3><span class="tag">Live check</span></div>
         <div class="chart tall" id="hindcastChart" role="img" aria-label="Model risk and river flow for the last 30 days"></div>
         <p class="muted small" id="hindcastNote"></p>
@@ -207,7 +207,7 @@
         <div class="tablewrap"><table class="cmp" id="mornings"><thead><tr><th scope="col">Morning</th><th scope="col">1. Official + site check</th><th scope="col">Flood Desk as shown</th><th scope="col">2. After Flood Desk</th><th scope="col">River</th><th scope="col">Shop outcome</th></tr></thead><tbody></tbody></table></div>
       </div>
 
-      <div class="card">
+      <div class="card blind-target">
         <div class="card-head"><h3>Forecast log</h3><span class="tag">This device</span></div>
         <p class="muted small">Each visit saves the forecast for the days ahead. When a day passes, its measured rain replaces the forecast and the river's real reading is filled in.</p>
         <div class="tablewrap"><table class="cmp" id="ledger"><thead><tr><th scope="col">Day</th><th scope="col">First forecast</th><th scope="col">With measured rain</th><th scope="col">River (daily mean)</th></tr></thead><tbody></tbody></table></div>

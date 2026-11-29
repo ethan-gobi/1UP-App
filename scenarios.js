@@ -10,24 +10,24 @@ const TRCA = "TRCA (Toronto and Region Conservation Authority) flood messages";
 export const SCENARIOS = {
   ordinary: {
     title: "Ordinary morning",
-    story: "Dry week, river low, no official message. Expect: open as usual.",
+    story: "Dry week, river low, no official message.",
     rain: { "2026-06-05": 3 },
     flow: () => 3.1,
     official: { status: "No flood message in effect", source: TRCA, issued: null, manual: true, enteredAt: "7:05 a.m." },
   },
   "watch-dry": {
-    title: "Watch that stays dry",
-    story: "Showers forecast on wet ground. Flood Desk reaches Watch; the river later stays under the line.",
+    title: "Showers on wet ground",
+    story: "Showers forecast on ground that is already wet.",
     rain: { "2026-06-10": 6, "2026-06-11": 5, "2026-06-13": 11, "2026-06-14": 9 },
     flow: () => 4.6,
     official: { status: "Watershed Conditions Statement: Water Safety", source: TRCA, issued: "2026-06-12T15:40", manual: true, enteredAt: "7:05 a.m." },
   },
   stop: {
     title: "Staff-led STOP",
-    story: "Two wet days, then more rain. The river is over the high-water line this morning.",
+    story: "Two wet days and more rain forecast. The river is rising but under the line at 7:30. Later it keeps rising: Maya calls STOP from the Counter screen.",
     rain: { "2026-06-11": 32, "2026-06-12": 44, "2026-06-13": 18, "2026-06-14": 6 },
-    flow: (hoursAgo) => (hoursAgo > 20 ? 5 : hoursAgo > 10 ? 5 + (20 - hoursAgo) * 1.6 : 21 + (10 - hoursAgo) * 0.5),
-    official: { status: "Flood Warning", source: TRCA, issued: "2026-06-13T06:10", manual: true, enteredAt: "7:05 a.m." },
+    flow: (hoursAgo) => (hoursAgo > 20 ? 5 : 5 + (20 - hoursAgo) * 0.4), // about 13 m3/s at 7:30, rising
+    official: { status: "Flood Watch", source: TRCA, issued: "2026-06-13T06:10", manual: true, enteredAt: "7:05 a.m." },
   },
   "no-forecast": {
     title: "Forecast missing",
@@ -42,7 +42,7 @@ export const SCENARIOS = {
 const pad = (n) => String(n).padStart(2, "0");
 const addDays = (s, n) => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
-export function buildScenario(name) {
+export function buildScenario(name, { stale = false } = {}) {
   const sc = SCENARIOS[name];
   if (!sc) return null;
   const H = { time: [], relative_humidity_2m: [], precipitation: [], temperature_2m: [], surface_pressure: [], snow_depth: [] };
@@ -64,7 +64,7 @@ export function buildScenario(name) {
   const series = [];
   for (let m = 8 * 24 * 60; m >= 0; m -= 5) series.push({ t: new Date(NOW_MS - m * 6e4), q: sc.flow(m / 60), h: null });
   return {
-    today: SCENARIO_DATE, nowKey: `${SCENARIO_DATE}T${SCENARIO_TIME.slice(0, 2)}:00`, nowMs: NOW_MS, asOfMs: NOW_MS - 10 * 6e4,
+    today: SCENARIO_DATE, nowKey: `${SCENARIO_DATE}T${SCENARIO_TIME.slice(0, 2)}:00`, nowMs: NOW_MS, asOfMs: NOW_MS - (stale ? 5 * 60 : 10) * 6e4,
     H, rain, series, live: false, simulated: true, scenario: name, scenarioTitle: sc.title, story: sc.story,
     official: sc.official, forecastIssued: "Simulated forecast, issued 6:00 a.m. Toronto time",
   };

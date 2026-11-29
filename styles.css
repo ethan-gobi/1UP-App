@@ -468,3 +468,6 @@ body.fd-hidden .blind-note{display:block;position:sticky;top:var(--s4);z-index:2
 .stopbox{background:var(--flood-soft);border-radius:12px;padding:var(--s3) var(--s4);font-size:14px;display:grid;gap:var(--s2)}
 .banner.soft{background:var(--watch-soft);color:var(--ink)}
 @media (max-width:760px){.open-grid,.ctr-grid,.sitecheck{grid-template-columns:1fr}}
+body.fd-hidden .blind-target{position:relative;filter:blur(8px) grayscale(.6);pointer-events:none;user-select:none}
+body.fd-hidden .count{display:none}
+.cmp input,.cmp select{min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 6px;background:var(--surface);font:inherit}

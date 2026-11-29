@@ -84,7 +84,7 @@ async function loadReplay() {
   const { H, observed, persisted } = mergeForecast(wx.hourly, fc?.hourly, { from: `${today}T00:00` });
   const nowMs = Date.parse("2024-07-16T08:00:00-04:00");
   return { today, nowKey: "2024-07-16T08:00", nowMs, asOfMs: nowMs, H, observed, rain, series: [], live: false, replay: true,
-    official: { status: "Watershed Conditions Statement (issued 15 July): heavy rain possible", source: "TRCA flood messages (archived)", issued: "2024-07-15T00:00", issuedDateOnly: true, manual: true },
+    official: { status: "Watershed Conditions Statement (issued 15 July): heavy rain possible", source: "TRCA flood messages (archived)", issued: "2024-07-15T00:00", issuedDateOnly: true, manual: false },
     forecastIssued: `Open-Meteo forecast from the previous day's run, about 24 hours ahead (the source does not give the exact run time)${persisted.length ? `; ${persisted.join(", ").replace("_", " ")} is not in that archive, so the last value observed before the morning is carried forward` : ""}` };
 }
 
@@ -113,11 +113,12 @@ async function load() {
   setBusy(true);
   try {
     if (!S.model) S.model = await getJSON("model.json");
-    S.data = assemble(S.scenario ? buildScenario(S.scenario) : S.replay ? await loadReplay() : await loadLive());
+    S.data = assemble(S.scenario ? buildScenario(S.scenario, { stale: params.has("stale") }) : S.replay ? await loadReplay() : await loadLive());
     if (S.scenario && params.get("record") && !morning(S.data)) prerecord(S.data, params.get("record").split(","));
     render();
   } catch (e) {
     console.error(e);
+    if (S.data) { S.data.refreshFailedAt = Date.now(); render(); return; } // keep the last data, flagged with its timestamp
     $("asOf").textContent = "Could not reach the weather service. Use official information and the site check, then press refresh.";
     $("headline").textContent = "No live data right now";
     $("levelName").textContent = "Unknown";
@@ -193,7 +194,7 @@ function renderForecast(D) {
     ["rh5pk", "Humidity before rain", `${Math.round(f.rh5pk * 100)}%`],
     ["melt", "Snowmelt", f.melt > 0 ? `${Math.expm1(f.melt).toFixed(0)} cm` : "none"],
   ];
-  $("drivers").innerHTML = items.map(([k, label, v]) => `<li${contrib[k] > 0.4 ? ' class="up"' : ""}><span>${label}</span><b>${v}</b></li>`).join("");
+  $("drivers").innerHTML = t.p == null ? `<li><span>No complete forecast, so no drivers are shown</span><b>–</b></li>` : items.map(([k, label, v]) => `<li${contrib[k] > 0.4 ? ' class="up"' : ""}><span>${label}</span><b>${v}</b></li>`).join("");
 
   // Day strip: 3 days back, today, 6 ahead.
   const win = D.days.filter((d) => d.date >= addDays(D.today, -3) && d.date <= addDays(D.today, 6));
@@ -227,10 +228,11 @@ function renderForecast(D) {
 
   // Next 48 h
   const i0 = Math.max(0, D.H.time.indexOf(D.nowKey));
-  const hrs = D.H.time.slice(i0, i0 + 48).map((tm, k) => ({ tm, p: D.H.precipitation[i0 + k] ?? 0, rh: D.H.relative_humidity_2m[i0 + k] }));
+  const hrs = D.H.time.slice(i0, i0 + 48).map((tm, k) => ({ tm, p: D.H.precipitation[i0 + k], rh: D.H.relative_humidity_2m[i0 + k] }));
+  const missingHrs = hrs.filter((h) => h.p == null).length;
   hourChart($("hourChart"), hrs);
   const humid = hrs.filter((h) => h.rh >= 75).length;
-  $("humidityNote").textContent = `Bars: rain per hour. Line: humidity, with 75 to 80% shaded. Humidity is above 75% for ${humid} of the next ${hrs.length} hours. That alone is normal in Toronto, so it only counts alongside the rain.`;
+  $("humidityNote").textContent = `Bars: rain per hour. Line: humidity, with 75 to 80% shaded. Humidity is above 75% for ${humid} of the next ${hrs.length} hours. That alone is normal in Toronto, so it only counts alongside the rain.${missingHrs ? ` Rain forecast missing for ${missingHrs} of these hours: those are gaps, not zero.` : ""}`;
 }
 
 // ---------- charts (plain SVG) ----------
@@ -372,11 +374,11 @@ function renderOpening(D) {
   if (!D) { box.innerHTML = `<div class="card-head"><h3>Before opening</h3></div><p class="banner">No Flood Desk data. Decide from the official alert status and the site check.</p>`; return; }
   const m = morning(D) || newMorning({ date: D.today, simulated: !!D.simulated, scenario: D.scenario || null });
   const t = D.days.find((d) => d.date === D.today);
-  const stale = isStale(D.asOfMs, D.live ? Date.now() : D.nowMs);
+  const stale = isStale(D.asOfMs, D.live ? Date.now() : D.nowMs) || D.refreshFailedAt;
   const o = officialLine(D.official);
   const g = D.series.length ? D.series.at(-1) : null;
   const isMaya = S.role === "maya";
-  const blind = isMaya && !m.forecast;
+  const blind = !m.forecast; // Flood Desk stays hidden on every view until Maya has recorded her first choice
   document.body.classList.toggle("fd-hidden", blind);
   const choiceBtns = (step, rec) => Object.entries(CHOICES).map(([k, label]) =>
     `<button type="button" class="btn choice c-${k}${rec?.choice === k ? " picked" : ""}" data-step="${step}" data-choice="${k}" ${rec || !isMaya ? "disabled" : ""}>${label}</button>`).join("");
@@ -388,7 +390,7 @@ function renderOpening(D) {
 
   box.innerHTML = `
     <div class="card-head"><h3>Before opening</h3><span class="tag big">${dow(D.today, "long")} ${md(D.today)} · ${clock(D.nowMs)} Toronto time${D.simulated ? " · SIMULATED" : ""}</span></div>
-    ${stale ? `<p class="banner">Flood Desk data last updated ${stamp(D.asOfMs)}. That is too old to rely on: use official information and the site check.</p>` : ""}
+    ${stale ? `<p class="banner">Flood Desk data last updated ${stamp(D.asOfMs)}.${D.refreshFailedAt ? ` A refresh failed at ${clock(D.refreshFailedAt)}.` : ""} Do not rely on it: use official information and the site check.</p>` : ""}
     <div class="open-grid">
       <div class="src"><span class="lbl">Official alert status</span><strong>${o.status}</strong><small>${o.detail}</small></div>
       <div class="src"><span class="lbl">River gauge, measured</span><strong>${g ? `${g.q.toFixed(1)} m³/s` : "No reading"}</strong><small>${g ? `Todmorden 02HC024, reading from ${clock(g.t)} Toronto time; high-water line ${HIGH_WATER} m³/s (daily average).` : "Gauge not available in this view."}</small></div>
@@ -451,15 +453,23 @@ function prerecord(D, [a, b]) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function renderMornings() {
-  const all = Object.values(mornings()).filter((m) => m.first).sort((a, b) => (a.date < b.date ? 1 : -1));
-  const T = tally(all);
-  $("morningTally").textContent = `${T.mornings} mornings logged, ${T.awaitingOutcome} waiting for an outcome, ${T.quiet} quiet. Flood Desk changed the choice ${T.changed} times: ${T.usefulEarlier} useful earlier changes, ${T.unnecessary} unnecessary setups on dry days, ${T.missed} missed events.`;
-  $("mornings").tBodies[0].innerHTML = all.length ? all.map((m) => `<tr><th scope="row">${md(m.date)}${m.simulated ? ` <span class="tag sim">Simulated${m.scenario ? `: ${SCENARIOS[m.scenario]?.title || m.scenario}` : ""}</span>` : ""}</th>
+  const entries = Object.entries(mornings()).filter(([, m]) => m.first).sort((a, b) => (a[1].date < b[1].date ? 1 : -1));
+  const line = (T, what) => `${what}: ${T.mornings} mornings, ${T.awaitingOutcome} waiting for an outcome, ${T.quiet} quiet. Flood Desk changed the choice ${T.changed} times: ${T.usefulEarlier} useful earlier changes, ${T.unnecessary} unnecessary setups on dry days, ${T.missed} missed events.`;
+  const real = entries.filter(([, m]) => !m.simulated).map(([, m]) => m), sim = entries.filter(([, m]) => m.simulated).map(([, m]) => m);
+  $("morningTally").textContent = `${line(tally(real), "Real mornings")} ${sim.length ? line(tally(sim), "Simulated rehearsals (not counted above)") : ""}`;
+  $("mornings").tBodies[0].innerHTML = entries.length ? entries.map(([k, m]) => `<tr><th scope="row">${md(m.date)}${m.simulated ? ` <span class="tag sim">Simulated${m.scenario ? `: ${SCENARIOS[m.scenario]?.title || m.scenario}` : ""}</span>` : ""}</th>
     <td>${CHOICES[m.first.choice]}</td>
     <td>${m.forecast ? (m.forecast.p == null ? "unavailable" : `${pct(m.forecast.p)}% ${LEVELS[m.forecast.level].label}`) : "–"}</td>
     <td>${m.second ? `${CHOICES[m.second.choice]}${m.second.changed ? " (changed)" : ""}<br><span class="muted small">${esc(m.second.reason)}</span>` : "–"}</td>
-    <td>${m.river != null ? `${m.river} m³/s` : "–"}</td><td>${m.outcome ? OUTCOMES[m.outcome] : '<span class="muted">later</span>'}</td></tr>`).join("")
+    <td>${m.second ? `<input class="logRiver" data-k="${esc(k)}" inputmode="decimal" size="5" value="${m.river ?? ""}" aria-label="River daily mean, m³/s">` : "–"}</td>
+    <td>${m.second ? `<select class="logOut" data-k="${esc(k)}" aria-label="Shop outcome"><option value="">Later</option>${Object.entries(OUTCOMES).map(([o, v]) => `<option value="${o}"${m.outcome === o ? " selected" : ""}>${v}</option>`).join("")}</select>` : "–"}</td></tr>`).join("")
     : `<tr><td colspan="6" class="muted">No mornings recorded on this device yet.</td></tr>`;
+  // Outcomes can be added on any later day, in their own fields; the choices themselves stay as recorded.
+  $("mornings").querySelectorAll(".logRiver,.logOut").forEach((el) => (el.onchange = () => {
+    const all = mornings(), k = el.dataset.k;
+    all[k] = recordOutcome(all[k], el.classList.contains("logRiver") ? { river: el.value } : { outcome: el.value || null });
+    store.set("fd-mornings", all); renderMornings();
+  }));
 }
 
 // ---------- navigation & roles ----------
@@ -487,7 +497,12 @@ $("replay").onclick = () => { if (S.scenario) { location.href = "./?replay"; ret
 addEventListener("hashchange", () => { const v = location.hash.slice(1); if (TITLES[v] && v !== S.view) show(v); });
 let resizeT; addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(render, 150); });
 
-if (params.has("reset")) { for (const k of ["fd-mornings", "fd-counter"]) try { localStorage.removeItem(k); } catch { /* private mode */ } }
+// ?reset clears the counter rehearsal and simulated mornings only. Real mornings are never deleted here.
+if (params.has("reset")) {
+  const keep = Object.fromEntries(Object.entries(mornings()).filter(([, m]) => !m.simulated));
+  store.set("fd-mornings", keep);
+  try { localStorage.removeItem("fd-counter"); } catch { /* private mode */ }
+}
 const counter = mountCounter({ panel: $("counterPanel"), say: (m) => ($("message").textContent = m), todayChoice });
 counter.update(S.level, S.role);
 show(Object.keys(TITLES).includes(location.hash.slice(1)) ? location.hash.slice(1) : "forecast");
