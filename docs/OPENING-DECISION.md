@@ -12,14 +12,15 @@ python -m http.server 8000 -d app
 
 Then open <http://localhost:8000/?scenario=watch-dry&reset>. (`npx serve app` also works.) The rehearsal mornings need no internet. Live data and the July 2024 replay do.
 
-`reset` clears the decisions and counter saved in this browser. `record=usual,samples` pre-records both choices for a simulated morning (used for the screenshots). Every simulated morning shows a dashed **SIMULATED** banner, and its log rows are tagged "Simulated".
+`reset` clears the counter rehearsal and simulated mornings saved in this browser; real mornings are never deleted. `stale` makes a simulated morning's data 5 hours old to show the stale-data warning. `record=usual,samples` pre-records both choices for a simulated morning (used for the screenshots). Every simulated morning shows a dashed **SIMULATED** banner, and its log rows are tagged "Simulated".
 
 | Rehearsal | Link | What it exercises |
 |---|---|---|
 | Ordinary morning | `?scenario=ordinary&reset` | No message, dry week, score under 1%. Open as usual. |
-| Watch that stays dry | `?scenario=watch-dry&reset` | Water Safety statement, score 19% (Watch). Choice changes to samples; enter "stayed dry" later to see an unnecessary setup counted. |
-| Staff-led STOP | `?scenario=stop&reset` | Flood Warning issued 6:10 a.m., river 26 m³/s. Counter screen: Call STOP, guide, Marcus relays. |
-| Forecast missing | `?scenario=no-forecast&reset` | Rain forecast missing from noon. The app shows "Forecast unavailable" and no score. |
+| Watch that stays dry ("Showers on wet ground" in the app, so the name does not give away the score) | `?scenario=watch-dry&reset` | Water Safety statement, score 19% (Watch). Choice changes to samples; enter "stayed dry" later to see an unnecessary setup counted. |
+| Staff-led STOP | `?scenario=stop&reset` | Flood Watch issued 6:10 a.m., score 94% (Warning), river 13 m³/s and rising. Maya opens with samples; later, on the Counter screen, she calls STOP, confirms to Marcus, and Marcus relays. |
+| Forecast missing | `?scenario=no-forecast&reset` | Rain forecast missing from noon. The app shows "Forecast unavailable", no score, no drivers, and marks the gaps in the 48-hour chart. |
+| Stale data | `?scenario=ordinary&reset&stale` | Data 5 hours old: the warning sends staff back to official information and the site check. |
 
 On the **Counter** screen: untick "A nearby dry spot is approved" for the unavailable-reserve case, and press "Leave without buying" for a shopper who buys nothing.
 
@@ -40,10 +41,10 @@ Our model uses 14 weather inputs to estimate whether daily average flow at Todmo
 ## Fair test: two decisions for the same morning
 
 1. Record what official messages and the site check alone would lead staff to do. This is locked once saved.
-2. Reveal Flood Desk. The forecast is saved exactly as shown. Record the choice again and why.
-3. Later, in separate fields: the river's daily mean and what actually happened at the shop.
+2. Reveal Flood Desk (it is blurred on every screen until step 1 is saved). The forecast is saved exactly as shown. Record the choice again and why.
+3. Later, in separate fields: the river's daily mean and what actually happened at the shop. These can be filled in on any later day from the log on the Accuracy screen.
 
-Log quiet mornings as well as storms. The Accuracy screen counts useful earlier changes (more cautious and water came), missed events (water came and the final choice was open as usual) and unnecessary setup (more cautious on a dry day). If the app's data are more than 3 hours old it shows the timestamp and points staff back to official information and the site check.
+Log quiet mornings as well as storms. The Accuracy screen counts real and simulated mornings separately, and counts useful earlier changes (more cautious and water came), missed events (water came and the final choice was open as usual) and unnecessary setup (more cautious on a dry day). If the app's data are more than 3 hours old it shows the timestamp and points staff back to official information and the site check.
 
 **No hindsight in the replay.** From the decision day on, the July 2024 replay uses only the forecast issued the day before. A missing forecast hour stays missing and the day shows "forecast unavailable"; observed rain is kept separately for the outcome comparison (`app/forecast-merge.js`, `tests/replay.test.mjs`). The previous-day forecast archive has no snow depth, so the last value observed before the morning is carried forward and the app says so.
 
@@ -74,7 +75,7 @@ Month 1: site walk and baseline. Months 2–3: shopper trial and dry STOP drill.
 
 ## Screenshots
 
-Both show Saturday 13 June, 7:30 a.m. Toronto time, simulated "Watch that stays dry" morning.
+Both show Saturday 13 June, 7:30 a.m. Toronto time, simulated "Showers on wet ground" morning (the Watch that stays dry).
 
 - [`demo/opening-decision.png`](demo/opening-decision.png): Before opening, Maya sees the official status, the river gauge and the site check; Flood Desk stays hidden until she records her first choice.
 - [`demo/two-choices.png`](demo/two-choices.png): The same morning, both choices kept: open as usual from the official status and site check, then open with samples after Flood Desk showed a 19% Watch.

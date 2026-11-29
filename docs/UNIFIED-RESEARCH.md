@@ -196,7 +196,7 @@ Figures from Hogan's 29 Nov 2026 handoff, which follows the school [Financial Pl
 | 3. A further year of upkeep | 5,486.23 | 17,367.82 |
 | Competition cap (not a request) | | 100,000.00 |
 
-**Classroom stage line items** (school financial workbook, via [One Up Official](../research/one-up-official.md)). The kit already includes bins, tray materials, printing and removable contact pads:
+**Classroom stage line items, 24 Nov version** (from [One Up Official](../research/one-up-official.md); not yet checked against the 29 Nov workbook). The handoff says the kit now includes bins, tray materials, printing and removable contact pads, which this older list does not show line by line, so confirm the lines with Hogan before putting them on a slide:
 
 | Item | Qty | Rate | Before HST | HST | Total |
 |---|---:|---:|---:|---:|---:|
@@ -229,6 +229,8 @@ Free site access is a planning assumption, not an agreement.
 - $61,330.51, $72,937.87, $35,238
 - the $43,000 / $26,000 / $28,000 / $18,000 lines from the first "Lucas Tian Yams" budget
 - "$100,000 total" as a spend figure
+
+The older $100,000 schedule is in [`docs/BUDGET.md`](BUDGET.md), now marked as ideation history.
 
 ## 9. Retired idea: off-site pickup and the folding stall
 

@@ -1,6 +1,6 @@
 # Yellow Zone Flood Warning App
 
-The flood warning app for the Evergreen Brick Works Yellow Zone foldable-shelves pilot (1UP).
+The flood warning app for the Evergreen Brick Works Yellow Zone pilot (1UP): one opening decision for the Garden Market, a samples-only counter and a staff-led STOP.
 
 - Simple plan: [docs/PLAN-SIMPLE.md](docs/PLAN-SIMPLE.md)
 - Detailed plan: [docs/PLAN-DETAILED.md](docs/PLAN-DETAILED.md)

@@ -77,7 +77,7 @@ test("rehearsal scenarios produce the intended mornings", () => {
   assert.deepEqual(Object.keys(SCENARIOS), ["ordinary", "watch-dry", "stop", "no-forecast"]);
   const o = today("ordinary"); assert.ok(o.p < model.tiers.watch && !o.gap);
   const w = today("watch-dry"); assert.ok(w.p >= model.tiers.watch && w.p < model.tiers.warning, `watch ${w.p}`);
-  const s = today("stop"); assert.ok(s.r.series.at(-1).q >= 20);
+  const s = today("stop"); assert.ok(s.p >= model.tiers.warning && s.r.series.at(-1).q < 20, "Warning, river rising but under the line at 7:30");
   const n = today("no-forecast"); assert.ok(n.gap, "missing forecast is detected");
   for (const name of Object.keys(SCENARIOS)) assert.equal(buildScenario(name).simulated, true);
 });
