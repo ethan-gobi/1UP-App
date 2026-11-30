@@ -471,3 +471,11 @@ body.fd-hidden .blind-note{display:block;position:sticky;top:var(--s4);z-index:2
 body.fd-hidden .blind-target{position:relative;filter:blur(8px) grayscale(.6);pointer-events:none;user-select:none}
 body.fd-hidden .count{display:none}
 .cmp input,.cmp select{min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 6px;background:var(--surface);font:inherit}
+
+/* Everyone the market serves */
+.groups .seg{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s3) 0}
+.groups .seg button{font:inherit;font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--line, currentColor);background:transparent;color:inherit;cursor:pointer}
+.groups .seg button[aria-checked=true]{background:var(--watch-soft);border-color:var(--watch);font-weight:600}
+.grouptable th[scope=row]{text-align:left;font-weight:600;vertical-align:top}
+.grouptable td{vertical-align:top;font-size:15px;line-height:1.45}
+.grouptable tr.me{background:var(--sunk)}

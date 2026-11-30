@@ -32,6 +32,24 @@ On the **Counter** screen: untick "A nearby dry spot is approved" for the unavai
 | Open with samples | **Aisha, vendor**; **Daniel, visitor with kids** | Counter screen: one sample of each variety on the existing counter, orders filled from the dry spot staff approved. No spot: she brings one packet per variety and tells shoppers what is there. Daniel can buy a packet or leave with nothing. |
 | Conditions worsen | **Maya**; the designated guide; **Marcus, event organizer** | Maya calls STOP. Stock stays where it is; handling is refused and counted. The guide leads visitors toward the exit checked that day. Marcus can relay the closure only after Maya confirms it. Evergreen staff control real announcements and directions. |
 
+## Everyone the market serves
+
+The Roles screen has a card for every group, with what they see and do at three moments. Pick a moment, or let the app pick the one today's level belongs to. "Viewing as" switches to any of these people.
+
+| Group | Person | A normal morning | A watch morning | When selling stops |
+|---|---|---|---|---|
+| Site lead | Maya | Checks alerts and the site, records the choice | Usually opens with samples, names a guide, checks a step-free exit | Stops all selling, tells Evergreen staff |
+| Vendors | Aisha | Normal counter | One sample of each kind; orders from the approved dry spot | Steps away from the counter, follows the guide |
+| Families with young kids | Daniel | Browse and buy | Point at a sample, or just look | Hold hands, follow the guide, leave the shopping |
+| Seniors | Rose | Browse and buy, large-print signs | Ask for a packet, a seat is near the counter | A guide walks at her pace |
+| People with mobility needs | Sam | Step-free route as usual | Samples at seated reach, step-free exit checked | The guide takes the step-free exit |
+| People still learning English | Lin | Point at what you want | Point, show how many with your fingers | Follow the person in the vest and the arrow |
+| Camp and school groups | Priya | Visit as booked, one meeting point | Told the market is open with samples | Count the group, follow Evergreen staff |
+| Event organizers | Marcus | Note the decision on bookings | Pass on only what staff confirm | Pass on the closure only after Evergreen staff confirm |
+| Evergreen staff | Jordan | Hears the opening choice | Knows which exit was checked | Makes the real announcement, decides when people return |
+
+Visitor lines are short (14 words or fewer per sentence, 8 or fewer for Lin) and never need a phone, an app or a QR code. Tests in `tests/groups.test.mjs` hold the app to that.
+
 ## The model in one sentence
 
 Our model uses 14 weather inputs to estimate whether daily average flow at Todmorden will reach 20 m³/s today or tomorrow, and a **river-flow risk score** of 15% triggers our Watch and a staff check. It is not the chance of water reaching the shop.

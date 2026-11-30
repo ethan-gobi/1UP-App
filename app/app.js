@@ -1,5 +1,5 @@
 import { buildFeatures, dailyFromHourly, score } from "./flood-model.js";
-import { ROLES, LEVELS, TASKS, levelFor } from "./protocol.js";
+import { ROLES, LEVELS, TASKS, GROUPS, MOMENTS, momentFor, levelFor } from "./protocol.js";
 import { mountCounter } from "./counter.js";
 import { WX_VARS, mergeForecast, forecastUnavailable, isStale } from "./forecast-merge.js";
 import { buildScenario, SCENARIOS } from "./scenarios.js";
@@ -297,10 +297,10 @@ function renderTasks(D) {
 
   const doneKey = `fd-done-${D.today}-${lv}`, done = store.get(doneKey, {});
   const mine = tasksFor(lv, S.role, D.today).map((t, i) => ({ t, id: `${S.role}-${i}`, owner: null }));
-  const others = S.role === "maya" ? Object.keys(ROLES).filter((r) => r !== "maya").flatMap((r) => tasksFor(lv, r, D.today).map((t, i) => ({ t, id: `${r}-${i}`, owner: ROLES[r].name }))) : [];
+  const others = S.role === "maya" || S.role === "jordan" ? Object.keys(ROLES).filter((r) => r !== S.role).flatMap((r) => tasksFor(lv, r, D.today).map((t, i) => ({ t, id: `${r}-${i}`, owner: ROLES[r].name }))) : [];
   const li = ({ t: [when, text], id, owner }) => `<li class="task ${done[id] ? "done" : ""}"><input type="checkbox" id="t-${id}" data-id="${id}" ${done[id] ? "checked" : ""}>
     <span class="when">${when}</span><label for="t-${id}">${owner ? `<span class="owner">${owner}</span>` : ""}${text}</label></li>`;
-  $("todayTasks").innerHTML = mine.map(li).join("") + (others.length ? `<li class="task" style="grid-template-columns:1fr"><span class="when">Everyone else today, so Maya can see the whole picture</span></li>` + others.map(li).join("") : "");
+  $("todayTasks").innerHTML = mine.map(li).join("") + (others.length ? `<li class="task" style="grid-template-columns:1fr"><span class="when">Everyone else today, so ${ROLES[S.role].name} can see the whole picture</span></li>` + others.map(li).join("") : "");
   $("todayTasks").querySelectorAll("input").forEach((cb) => cb.onchange = () => {
     const cur = store.get(doneKey, {}); cur[cb.dataset.id] = cb.checked; store.set(doneKey, cur);
     cb.closest(".task").classList.toggle("done", cb.checked); updateCount(D);
@@ -317,7 +317,18 @@ function renderTasks(D) {
       <span class="lv lv-${l}">${LEVELS[l].label}</span><span class="what">${list.map(([w, t]) => `<span class="muted small">${w}</span> ${t}`).join("<br>")}</span></li>`;
   }).join("");
 
+  renderGroups(lv);
   $("matrix").innerHTML = Object.entries(LEVELS).map(([k, L]) => `<section><h4 class="lv-${k}">${L.label}</h4><p class="muted small">${L.summary}</p><dl>${Object.entries(ROLES).map(([r, R]) => `<dt>${R.name} <span class="muted small">${R.short}</span></dt><dd>${TASKS[k][r].map(([w, t]) => `<p><b>${w}</b> ${t}</p>`).join("")}</dd>`).join("")}</dl></section>`).join("");
+}
+
+// One row per group the market serves, for the moment picked (defaults to the moment today's level belongs to).
+let pickedMoment = null;
+function renderGroups(lv) {
+  const now = momentFor(lv), m = pickedMoment || now || "normal";
+  $("momentPick").innerHTML = Object.entries(MOMENTS).map(([k, label]) => `<button type="button" role="radio" aria-checked="${k === m}" data-m="${k}">${label}${k === now ? " <span class=\"muted small\">(today)</span>" : ""}</button>`).join("");
+  $("momentPick").querySelectorAll("button").forEach((b) => (b.onclick = () => { pickedMoment = b.dataset.m; renderGroups(lv); }));
+  $("groupTable").querySelector("tbody").innerHTML = GROUPS.map((g) => { const R = ROLES[g.role];
+    return `<tr class="${g.role === S.role ? "me" : ""}"><th scope="row">${g.group}<br><span class="muted small">${R.name}, ${R.role.toLowerCase()}</span></th><td>${g[m]}</td><td class="muted">${g.helps}</td></tr>`; }).join("");
 }
 
 function updateCount(D) {
