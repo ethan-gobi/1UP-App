@@ -39,7 +39,8 @@
    "stationRainThatFell": {"old": "18/22", "new": "21/22"},
    "gridRainThatFell": {"old": "13/22", "new": "12/22"},
    "forecastTomorrowIssued1DayAhead": {"old": "10/22 ahead, 20 by day, 15.5 FA/yr", "new": "11/22 ahead, 18 by day, 17.3 FA/yr"},
-   "forecastTomorrowIssued2DaysAhead": {"old": "8/22", "new": "10/22"}
+   "forecastTomorrowIssued2DaysAhead": {"old": "8/22", "new": "10/22"},
+   "forecastAverageOf4Models1DayAhead_usedByAppFrom2026_12_01": {"old": "15/22 ahead, 22 by day, 18.7 FA/yr", "new": "15/22 ahead, 20 by day, 14.8 FA/yr", "models": ["gem_seamless", "gfs_seamless", "ecmwf_ifs025", "icon_seamless"]}
   }
  },
  "rainSourceNote": "First attempt used grid rain only and caught far fewer summer floods: the grid shows 12 mm on 2013-07-08 when Pearson logged 126 mm."

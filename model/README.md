@@ -63,8 +63,11 @@ On the 20 deck events the new model scores the same 17 of 20, with two fewer fal
 | Weather-model grid rain that actually fell | 13 of 22 | 12 of 22 |
 | **Real forecast**, tomorrow issued about a day before | 10 of 22 ahead, 20 by the day, 15.5/yr | **11 of 22 ahead, 18 by the day, 17.3/yr** |
 | Real forecast, tomorrow issued about two days before | 8 of 22 | 10 of 22 |
+| **Average of four weather models** (Canada GEM, US GFS, ECMWF, German ICON), tomorrow issued about a day before | 15 of 22 ahead, 22 by the day, 18.7/yr | **15 of 22 ahead, 20 by the day, 14.8/yr** |
 
-In daily use the model flags about half of high-water events a full day ahead, and about 9 in 10 by the day itself. Most of the loss comes before forecast error: grid rain that really fell already drops the score to 12 or 13 of 22, because a weather model spreads a cloudburst over a wide square while the station gauges catch it. A model trained on grid rain did no better (11 of 22). The next gain would come from better rain inputs for today and tomorrow, such as radar nowcasts or the TRCA rain gauges for the same day, not from more model tuning.
+The app now uses that four-model average for today onward. The average was chosen before it was scored, as the standard way to combine forecasts; the single best model was not picked from this table, and the four-model average beat the single default forecast in each of 2024, 2025 and 2026 on its own. With it, the model flags about 2 in 3 high-water events a full day ahead and about 9 in 10 by the day itself. With the single default forecast it was about half.
+
+Further inputs tried on 2000-2019 after this and dropped, because none moved the leave-one-year-out score by more than one event: station snow on the ground, snow loss, yesterday's high temperature, rain on snow, other soil-wetness decay rates (0.7, 0.9, 0.95), 30-day rain, and season-by-rain terms. A neighbourhood maximum of forecast rain over nine nearby points caught 18 of 22 but raised false alarms to 41 days a year, so it was not used. Most of the loss comes before forecast error: grid rain that really fell already drops the score to 12 or 13 of 22, because a weather model spreads a cloudburst over a wide square while the station gauges catch it. A model trained on grid rain did no better (11 of 22). The next gain would come from better rain inputs for today and tomorrow, such as radar nowcasts or the TRCA rain gauges for the same day, not from more model tuning.
 
 ## The 75% humidity rule
 
@@ -88,7 +91,7 @@ Checked by hand with measured rain: the day before the 16 July 2024 flood scored
 
 - A daily average can stay under 20 m³/s while a short peak still floods the low ground. The live gauge card shows 5-minute readings for that reason.
 - The model works by day, so it cannot promise an exact 5-hour lead. The hourly chart and the live gauge cover the last hours.
-- The rain forecast is the weakest link: with real forecasts the day-ahead catch falls to about half (see "Honest evaluation").
+- The rain forecast is the weakest link: with real forecasts the day-ahead catch falls to about 2 in 3 using four averaged models, and about half with one (see "Honest evaluation").
 
 ## Retrain
 

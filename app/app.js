@@ -10,6 +10,7 @@ const LAT = 43.75, LON = -79.37; // middle of the Don watershed, same point the 
 const STATIONS = ["6158355", "615S001", "6158731"]; // Toronto City, North York, Pearson (rain gauges)
 const HIGH_WATER = 20; // m3/s daily mean at Todmorden
 const ECCC = "https://api.weather.gc.ca/collections";
+const RAIN_MODELS = ["gem_seamless", "gfs_seamless", "ecmwf_ifs025", "icon_seamless"]; // Canada, US, Europe, Germany
 const $ = (id) => document.getElementById(id);
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -57,11 +58,22 @@ async function stationRain(from, to) {
 async function loadLive() {
   const today = ymd(new Date());
   const vars = "relative_humidity_2m,precipitation,temperature_2m,surface_pressure,snow_depth";
-  const [wx, rain, gauge] = await Promise.all([
+  const [wx, rain, gauge, ens] = await Promise.all([
     getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=${vars}&past_days=35&forecast_days=8&timezone=${encodeURIComponent(TZ)}`),
     stationRain(addDays(today, -40), addDays(today, -1)),
     getJSON(`${ECCC}/hydrometric-realtime/items?STATION_NUMBER=02HC024&properties=DATETIME,DISCHARGE,LEVEL&sortby=-DATETIME&f=json&limit=9000`).catch(() => null),
+    getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=precipitation&models=${RAIN_MODELS.join(",")}&past_days=1&forecast_days=8&timezone=${encodeURIComponent(TZ)}`).catch(() => null),
   ]);
+  // Rain for today onward: the average of four weather models instead of one. On real 2024-2026 forecasts this caught
+  // 15 of 22 high-water events a day ahead, against 11 of 22 with the default single model (model/README.md).
+  if (ens?.hourly) {
+    const at = Object.fromEntries(ens.hourly.time.map((t, i) => [t, i]));
+    wx.hourly.precipitation = wx.hourly.time.map((t, i) => {
+      if (t.slice(0, 10) < today || !(t in at)) return wx.hourly.precipitation[i];
+      const v = RAIN_MODELS.map((m) => ens.hourly[`precipitation_${m}`]?.[at[t]]).filter((x) => x != null);
+      return v.length >= 2 ? v.reduce((a, b) => a + b, 0) / v.length : wx.hourly.precipitation[i];
+    });
+  }
   const series = (gauge?.features || []).map((f) => ({ t: new Date(f.properties.DATETIME), q: f.properties.DISCHARGE, h: f.properties.LEVEL })).filter((x) => x.q != null).reverse();
   const now = Date.now();
   return { today, nowKey: hourKey(new Date()), nowMs: now, asOfMs: now, H: wx.hourly, rain, series, live: true,
