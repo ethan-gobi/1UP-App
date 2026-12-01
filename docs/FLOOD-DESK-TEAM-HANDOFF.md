@@ -17,7 +17,7 @@ Follow the same forecast through both examples. The product earns its place only
 
 - [Official challenge folder and presentation template](https://drive.google.com/drive/folders/18OHylSrSwDuW-HyDYUQLtcTL5eRJKlDZ) · [Challenge brief](https://drive.google.com/file/d/14Rl44HuVojRxsoQ_Y9oa5bF9pOqWTeke/view) · [Judging rubric](https://drive.google.com/file/d/108mifQFRAd3YaqH8tr8wOLnwB7l1CgJv/view).
 - [Current school research](https://docs.google.com/document/d/1jvspBGnI5BUDbEnMjoIpdZceIPdBQzh1OGQrUQ9J6zg/edit?tab=t.0) · [Notes and map](https://docs.google.com/document/d/1jvspBGnI5BUDbEnMjoIpdZceIPdBQzh1OGQrUQ9J6zg/edit?tab=t.v0s4e7nc757h) · [Five-minute Script tab](https://docs.google.com/document/d/1jvspBGnI5BUDbEnMjoIpdZceIPdBQzh1OGQrUQ9J6zg/edit?tab=t.5o4qbbnaqhpg).
-- [School Financial Plan](https://docs.google.com/spreadsheets/d/1rzuIK60WiC27dHC7OgbuWunnBS91vdxT/edit?gid=1950947800#gid=1950947800) · [Existing shared Canva pitch](https://www.canva.com/design/DAHbUIgBDkE/7D9Q06qy3arxxbY9ON9cLQ/edit).
+- [School Financial Plan](https://docs.google.com/spreadsheets/d/1rzuIK60WiC27dHC7OgbuWunnBS91vdxT/edit?gid=200950637#gid=200950637) · [Existing shared Canva pitch](https://www.canva.com/design/DAHbUIgBDkE/7D9Q06qy3arxxbY9ON9cLQ/edit).
 - [App used for the pitch](https://github.com/ethan-gobi/1UP-App/tree/3148e3ee5b2b74c359f5232387ad75497a652e8f/app) · [Demo guide and screenshots](https://github.com/ethan-gobi/1UP-App/blob/3148e3ee5b2b74c359f5232387ad75497a652e8f/docs/OPENING-DECISION.md) · [Model methods and historical results](https://github.com/ethan-gobi/1UP-App/blob/3148e3ee5b2b74c359f5232387ad75497a652e8f/model/README.md). Use the demo guide for behaviour and the school workbook for money. [Earlier unified research](https://github.com/ethan-gobi/1UP-App/blob/claude/budget-100k/docs/UNIFIED-RESEARCH.md) provides background.
 - [Evergreen’s July flood account](https://www.evergreen.ca/news/flooding-at-evergreen-brick-works-shows-a-need-for-more-climate-ready-spaces/) · [Building 14 on Evergreen’s map, PDF p. 6](https://www.evergreen.ca/wp-content/uploads/2024/08/Teachers-Guide-2024-2025.pdf#page=6) · [TRCA flood messages](https://trca.ca/conservation/flood-risk-management/flood-forecasting-warning/) · [Federal Todmorden gauge](https://wateroffice.ec.gc.ca/report/real_time_e.html?stn=02HC024) · [Garden Market](https://www.evergreen.ca/evergreen-brick-work/activities/evergreen-garden-market/).
 - Ethan’s existing asset pack is called `1UP-Final-for-Hogan.zip`. Use the opening-decision GIF, two-choices still, staff-led STOP, Building 14 map and Blender display images. The app guide also links screenshots if you do not have the ZIP. School feedback is in `Feedback for 1UP Fall Pitches (2).pdf`. Its handwritten comments are summarized below.
@@ -41,27 +41,27 @@ Follow the same forecast through both examples. The product earns its place only
 | Written feedback asked what a Watch means, how accuracy is measured, what 25% exposure means, how the app is maintained, and how climate change affects the model. | Show the score, past test and current-season comparison. Give raw counts and timing. Name a maintainer, work hours, data licence and review cycle. Use original app images, a map and diagrams the team can talk through. |
 | The mentors asked what it adds to an alarm staff already use. | Ask when staff would have assigned the guide using official information alone. If they are already ready at the same time or the new routine does not help at the junction, keep the existing procedure. Value that result as a useful decision for Evergreen. |
 
-## Update the spreadsheet first
+## The revised financial plan
 
-Use the existing **Financial Plan** tab. Its current figures are below. Start with the release totals on the financial plan, then trace each stage to its detailed costs and sources. The pre-redesign workbook placed those schedules in rows 62–82, 137–144 and 146–169. Check the supporting tabs as well. Some rows model optional retests or the original seed drill. Label their purpose and link summaries to the main formulas so nobody adds an optional case or retest to the approved total. Preserve the organizer’s example tab. Use CAD, quantities, rates, dated source links, tax treatment and formulas. Budget inputs are estimates.
+Read the **Financial Plan** tab first. Classroom, Field Trial and Annual Upkeep show each rate, quantity, tax or payroll allowance and purpose. Rates and Sources carries the dated references. The organizer’s example is the last tab.
 
-| Release or field expense | CAD |
+| What the team would fund | CAD |
 | --- | ---: |
-| Classroom test requested first, including $236.72 contingency | 2,603.96 |
-| Field forecast archive and analysis, including 72 analyst hours | 5,312.84 |
-| Shopper and vendor research, including eight site visits and eight paid vendor sessions | 3,004.34 |
-| Fares and paid travel time | 1,259.57 |
-| Mixed merchandise, deliveries and lidded storage | 1,810.03 |
-| Coding and site operations, including 96 developer hours | 9,413.93 |
-| Field contingency, 10% of $20,800.71 | 2,080.07 |
-| Conditional field stage, sum of the six expense rows | **22,880.78** |
-| Classroom plus field stage | **25,484.74** |
-| One additional operating year | **7,502.07** |
-| Both stages plus that additional year | **32,986.81** |
+| Classroom people and scoring | 1,565.00 |
+| Accessibility and walk-out review | 452.00 |
+| Classroom supplies and transit | 350.24 |
+| Classroom contingency (10%) | 236.72 |
+| **First request** | **2,603.96** |
+| Field forecast, software and data | 13,696.50 |
+| Field research, site operations, travel and supplies | 7,570.18 |
+| Field contingency (10%) | 2,126.67 |
+| **Conditional field stage** | **23,393.35** |
+| **Classroom and field pilot combined** | **25,997.31** |
+| **One additional operating year** | **8,416.18** |
 
-The $100,000 figure is the competition cap. The $13,296.78 app-and-data figure in row 169 draws on several rows above. The 24 proposed hours for product quantities, approved reserve and linked outcome records also sit inside the 96 developer hours. Count both figures only once. The model currently sends the chosen opening mode to the Counter screen. Category-specific quantities and outcome exports are proposed paid work.
+The budget cap is CAD $100,000. Development includes 96 paid hours, with 24 of those assigned to connecting the multi-product setup and outcomes to the morning’s choice. The site stage also has 72 analyst hours and eight observation visits. The renewed forecast service includes 48 developer hours and 16 analyst hours for quarterly model checks. The November 30 budget uses Toronto wage benchmarks and CAD 1.5536 per euro. The archive’s EUR 99 monthly price is a planning allowance pending a supplier invoice.
 
-**The new readiness check has a staffing allowance.** Row 113 prices ten extra minutes each for two staff on twelve trial Watch days: one gets visitor guidance ready, one adjusts the counter. Row 108 includes briefing and site-check time. Rows 171–175 price one additional hour of relief on each of those twelve days if Evergreen requires it: $414.00 including payroll, plus $41.40 contingency. That would add $455.40 and bring both pilot stages to $25,940.14. These are staffing assumptions to test on site. If the final design assumes longer coverage, update hours and all affected totals before promising it. Field merchandise and freight are in rows 147–158. There is no paid van, cold storage or backup hall in this pilot.
+The base includes ten extra minutes each for two staff on twelve Watch days. Optional relief for one extra hour on each of those days costs $414 including payroll plus $41.40 contingency. If required, that brings the combined pilot to $26,452.71. In-kind site access, an approved storage location, a device and insurance coverage depend on Evergreen’s agreement. No van, off-site hall or cold storage is part of this pilot.
 
 ## Update the existing nine-slide pitch
 
