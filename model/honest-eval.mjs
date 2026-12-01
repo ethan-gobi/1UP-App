@@ -121,6 +121,18 @@ P.time.forEach((t, i) => {
   if (P.precipitation[i] == null || P.precipitation_previous_day1[i] == null || P.precipitation_previous_day2[i] == null) o.miss++;
   o.f0 += P.precipitation[i] ?? 0; o.f1 += P.precipitation_previous_day1[i] ?? 0; o.f2 += P.precipitation_previous_day2[i] ?? 0; o.f0max = Math.max(o.f0max, P.precipitation[i] ?? 0);
 });
+// Average of four weather models (what the app uses from 1 Dec 2026), kept only when at least two models have the hour.
+const MODELS = ["gem_seamless", "gfs_seamless", "ecmwf_ifs025", "icon_seamless"], ens = {};
+for (const m of MODELS) {
+  const h = await cached(`prevruns-${m}-${lastArchive}.json`, async () => (await get(`https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&start_date=2024-01-01&end_date=${lastArchive}&hourly=precipitation,precipitation_previous_day1&models=${m}&timezone=${TZ}`)).hourly);
+  h.time.forEach((t, i) => { const o = (ens[t] ||= { f0: [], f1: [] }); if (h.precipitation[i] != null) o.f0.push(h.precipitation[i]); if (h.precipitation_previous_day1[i] != null) o.f1.push(h.precipitation_previous_day1[i]); });
+}
+const efc = {};
+for (const [t, o] of Object.entries(ens)) {
+  const d = (efc[t.slice(0, 10)] ||= { f0: 0, f1: 0, f0max: 0, miss: 0 }), mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+  if (o.f0.length < 2 || o.f1.length < 2) { d.miss++; continue; }
+  d.f0 += mean(o.f0); d.f1 += mean(o.f1); d.f0max = Math.max(d.f0max, mean(o.f0));
+}
 const lvFlow = Object.fromEntries(Object.entries(level).map(([d, v]) => [d, v >= L ? 25 : 5]));
 const rows2 = dailyFromHourly(H2, lvFlow, rain), R = Object.fromEntries(rows2.map((r) => [r.date, r]));
 const byDay = {}; H2.time.forEach((t, i) => (byDay[t.slice(0, 10)] ||= []).push(i));
@@ -136,10 +148,11 @@ const V = [
   ["rain that fell, weather-model grid", (f) => swap(f, R[f.date].pgrid, R[nx(f.date)].pgrid)],
   ["forecast, tomorrow issued 1 day ahead", (f) => swap(f, fc[f.date].f0, fc[nx(f.date)].f1, fc[f.date].f0max)],
   ["forecast, tomorrow issued 2 days ahead", (f) => swap(f, fc[f.date].f0, fc[nx(f.date)].f2, fc[f.date].f0max)],
+  ["forecast, average of 4 models, 1 day ahead", (f) => (efc[f.date]?.miss === 0 && efc[nx(f.date)]?.miss === 0 ? swap(f, efc[f.date].f0, efc[nx(f.date)].f1, efc[f.date].f0max) : null)],
 ];
 const final = { "old model": fit(F, ok.filter((i) => yr(F[i]) >= 2000), OLD), "new model": fit(F, ok.filter((i) => yr(F[i]) >= 2000), NEW) };
 console.log(`\n3. Real forecasts, 2024-01 to ${lastArchive} (${days.length} days; high water = Todmorden level >= ${L.toFixed(2)} m, matched to 20 m3/s on 2016-2019 with ${best} wrong days)`);
 for (const [vn, fn] of V) for (const [mn, M] of Object.entries(final)) {
-  const pp = days.map((f) => score(M, fn(f)));
-  console.log(line(`${mn}, ${vn}`.slice(0, 60), eventLevel(days, pp, 0.15, 20), eventLevel(days, pp, 0.3, 20)));
+  const use = days.filter((f) => fn(f) != null), pp = use.map((f) => score(M, fn(f)));
+  console.log(line(`${mn}, ${vn}`.slice(0, 60), eventLevel(use, pp, 0.15, 20), eventLevel(use, pp, 0.3, 20)));
 }
