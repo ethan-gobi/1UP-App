@@ -8,6 +8,8 @@
 
 ## 1. The ask (one slide)
 
+> **30 Nov 2026:** the ask is now **CAD $2,603.96** for the classroom test, with a conditional field stage of $23,393.35 ($25,997.31 together) and $8,416.18 for a further year. See the update at the top of section 8. The dollar figures in the box below are the 29 Nov versions.
+
 > We ask for **CAD $2,422.46** for a **classroom comparison**: twelve shoppers try a normal counter and a samples-only counter, and staff practise the opening decision and a dry STOP drill.
 > Before the Garden Market opens, **Maya, the site lead**, checks:
 > - the official alert status (TRCA) and when it was issued
@@ -187,6 +189,23 @@ Sources: [TRCA event report](https://pub-trca.escribemeetings.com/filestream.ash
 
 ## 8. Budget
 
+> **Update, 30 Nov 2026 (Codex, from the redesigned school workbook, [issue #13](https://github.com/ethan-gobi/1UP-App/issues/13#issuecomment-7299717175)).** These figures replace the 29 Nov ones below. The workbook itself was not reachable from the repo tools; the sums below were checked from the posted components.
+>
+> | Stage | CAD |
+> |---|---:|
+> | **Classroom test (the first ask)** | **2,603.96** |
+> | People and scoring | 1,565.00 |
+> | Accessibility and walk-out review | 452.00 |
+> | Supplies and travel | 350.24 |
+> | Contingency | 236.72 |
+> | **Conditional field stage** | **23,393.35** |
+> | Forecast, code and data | 13,696.50 |
+> | Fieldwork, operations and supplies | 7,570.18 |
+> | Contingency | 2,126.67 |
+> | **Classroom plus field** | **25,997.31** |
+> | A further year, including quarterly model evaluation | 8,416.18 |
+> | Optional additional guide coverage | 455.40 |
+
 Figures from Hogan's 29 Nov 2026 handoff, which follows the school [Financial Plan](https://docs.google.com/spreadsheets/d/1rzuIK60WiC27dHC7OgbuWunnBS91vdxT/edit#gid=1950947800) (rows 62–103). The spreadsheet itself was not reachable from the repo tools, so check these against it before slides.
 
 | Stage | Adds (CAD) | Running total (CAD) |
@@ -288,7 +307,7 @@ We tested eight ideas against four user personas:
 
 ## 11. School research and script: "One Up Official" (MMHS Team 3)
 
-The current [research notes](https://docs.google.com/document/d/1jvspBGnI5BUDbEnMjoIpdZceIPdBQzh1OGQrUQ9J6zg/edit?tab=t.v0s4e7nc757h), [five-minute script](https://docs.google.com/document/d/1jvspBGnI5BUDbEnMjoIpdZceIPdBQzh1OGQrUQ9J6zg/edit?tab=t.5o4qbbnaqhpg) and [nine-slide Canva pitch](https://www.canva.com/design/DAHbUIgBDkE/7D9Q06qy3arxxbY9ON9cLQ/edit) are the school versions and win where this file differs. The repo copy of the school document is [One Up Official](../research/one-up-official.md) ([PR #14](https://github.com/ethan-gobi/1UP-App/pull/14)). Its **5-minute presentation script** was synced on 30 Nov 2026 to the speaker notes in the Canva deck (nine slides plus a backup timeline slide). The script now leads with Flood Desk: Maya records an official-only choice, reveals the score (19%, Watch starts at 15%), and records what changes. Guide readiness is a proposed test, compared with the usual response on time to clear directions, correct first turns and extra staff minutes on dry days. Budget figures in the script are being re-checked against the school sheet ([issue #13](https://github.com/ethan-gobi/1UP-App/issues/13)). What it adds to this file:
+The current [research notes](https://docs.google.com/document/d/1jvspBGnI5BUDbEnMjoIpdZceIPdBQzh1OGQrUQ9J6zg/edit?tab=t.v0s4e7nc757h), [five-minute script](https://docs.google.com/document/d/1jvspBGnI5BUDbEnMjoIpdZceIPdBQzh1OGQrUQ9J6zg/edit?tab=t.5o4qbbnaqhpg) and [nine-slide Canva pitch](https://www.canva.com/design/DAHbUIgBDkE/7D9Q06qy3arxxbY9ON9cLQ/edit) are the school versions and win where this file differs. The repo copy of the school document is [One Up Official](../research/one-up-official.md) ([PR #14](https://github.com/ethan-gobi/1UP-App/pull/14)). Its **5-minute presentation script** was synced on 30 Nov 2026 to the speaker notes in the Canva deck (nine slides plus a backup timeline slide). The script now leads with Flood Desk: Maya records an official-only choice, reveals the score (19%, Watch starts at 15%), and records what changes. Guide readiness is a proposed test, compared with the usual response on time to clear directions, correct first turns and extra staff minutes on dry days. The script was cut to about 4 minutes 15 seconds, including the 15-second video, and uses the 30 Nov budget figures from section 8. What it adds to this file:
 
 - **Title and question:** *"A Watch Before the Market Opens."* How might Garden Market staff use an early sign of high river flow to put less stock in harm's way and still serve a customer on time if the storm passes?
 - **16 July 2024, people first:** Evergreen sounded its **evacuation alarm at 11:30 a.m.** Water rushed onto the site **around noon**, and staff moved 113 campers off site. That half hour belongs to people, so the stock decision moves to **opening time** ([Evergreen](https://www.evergreen.ca/news/flooding-at-evergreen-brick-works-shows-a-need-for-more-climate-ready-spaces/)).

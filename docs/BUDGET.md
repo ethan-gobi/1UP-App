@@ -1,5 +1,22 @@
 # Budget
 
+> **Update, 30 Nov 2026 (Codex, from the redesigned school workbook, [issue #13](https://github.com/ethan-gobi/1UP-App/issues/13#issuecomment-7299717175)).** These are the current pitch figures; everything below is history. The workbook itself was not reachable from the repo tools; the sums below were checked from the posted components.
+>
+> | Stage | CAD |
+> |---|---:|
+> | **Classroom test (the first ask)** | **2,603.96** |
+> | People and scoring | 1,565.00 |
+> | Accessibility and walk-out review | 452.00 |
+> | Supplies and travel | 350.24 |
+> | Contingency | 236.72 |
+> | **Conditional field stage** | **23,393.35** |
+> | Forecast, code and data | 13,696.50 |
+> | Fieldwork, operations and supplies | 7,570.18 |
+> | Contingency | 2,126.67 |
+> | **Classroom plus field** | **25,997.31** |
+> | A further year, including quarterly model evaluation | 8,416.18 |
+> | Optional additional guide coverage | 455.40 |
+
 > **Superseded on 29 Nov 2026** for the pitch and the demo by [OPENING-DECISION.md](OPENING-DECISION.md) and sections 1 and 8 of [UNIFIED-RESEARCH.md](UNIFIED-RESEARCH.md): a CAD $2,422.46 classroom comparison, then a $9,459.13 paid site trial, with no venue, van, delivery or off-site stock. This file is kept as ideation history (folding shelves, off-site pickup, the $100,000 schedule).
 
 ## Judging ask: CAD $2,422.46 pilot (agreed 2026-11-24)
