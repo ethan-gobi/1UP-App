@@ -230,60 +230,72 @@ Three optional fixes include a retest: audio (CAD 1,465.50), directions and acce
 
 ## Five-minute presentation script
 
-### A Watch Before the Market Opens
+*Synced on 30 Nov 2026 to the speaker notes in the [Canva deck](https://www.canva.com/design/DAHbUIgBDkE/7D9Q06qy3arxxbY9ON9cLQ/edit), which is the version presenters read from. It leads with Flood Desk and treats guide readiness as a proposed test. Claims to keep out: lives saved, a 29% or 7 a.m. Watch on July 16, and "ahead of TRCA".*
+
+### Check the River Before the Market Opens
 
 1UP · Evergreen Brick Works · MMHS Team 3
 
-Slide 1 · 0:00 to 0:20
+Slide 1
 
-#### A Watch before the market opens
+#### Check the River Before the Market Opens
 
-Picture Aisha putting paper seed packets on the Garden Market counter. If there’s a chance the river will run high, should she set out all her stock or show one sample of each variety? We want to test whether changing that one decision protects the stock while still giving people a display they want to shop.
+It’s seven thirty on a rainy Saturday at Evergreen Brick Works. Maya, the site lead, has to decide how the Garden Market opens. Families like Daniel and his kids arrive within the hour. Flood Desk is our app for that moment. It reads the forecast and the river every market morning. Our question is whether that gets the counter set, a guide named and an accessible exit checked before families arrive.
 
-Slide 2 · 0:20 to 0:50
+Slide 2
 
-#### What happened at Brick Works
+#### The Key Issue
+
+The yellow outline is Building 14. The challenge brief reports thousands of dollars in Garden Market stock losses in 2023. In July 2024, the Don rose 2.60 metres at Todmorden between nine and noon. Evergreen sounded its alarm at eleven thirty and staff got 113 campers out. That gauge measured the river.
+
+Slide 3
+
+#### The Ideation Process
+
+A Brick Works vendor told Evergreen how much they value meeting customers one-on-one. That made us ask what happens to the sale. We built a folding stall, then pictured Daniel holding his kids’ hands while staff packed it. We moved the work to the morning so people can leave everything when the site closes.
+
+Slide 4
+
+#### Proposed Solution (with the 15-second Flood Desk video)
+
+This is the real app, running a rehearsal morning. First Maya checks the official alert, the river gauge and the site, and records her choice from those alone: open as usual. Then she reveals Flood Desk. The score is 19 percent, and our Watch starts at 15. She records her choice again, with a reason: open with samples. Aisha sets out one of each variety and sells from a dry reserve, so Daniel still takes his packet home. Seeds are one example. Any outdoor stall could do the same. If Evergreen staff close the site, Maya calls STOP and Marcus passes the confirmed closure to his event guests. A guide leads kids, seniors and wheelchair users out first, with picture signs and no phone needed. Everyone leaves the stock. Every morning goes in the log, quiet ones too.
+
+Slide 5
+
+#### Financial Plan & Budget Overview
+
+The full pilot costs about $22,400. We’d ask for $2,604 first so twelve shoppers can try both displays. If that works, we’ve priced eight visits to the market. We pay an analyst to check whether forecasts helped, a researcher to watch what shoppers do, and vendors for their time. We’ve also budgeted for travel, seed refills and delivery. Each stage includes ten percent contingency.
+
+*Budget figures on this slide are being re-checked against the school sheet (issue #13). Update this paragraph when the confirmed numbers are posted.*
+
+Slide 6
+
+#### Impact
+
+Paper seed packets show the trade-off clearly. Forty down to ten puts thirty fewer at risk, worth $89.70 at retail. Twelve shoppers try both displays in alternating order and can buy nothing. We’d advance if purchases hold and the median handoff takes at most thirty extra seconds. Next we could try greeting cards. One supplier lists a card at ten dollars. Thirty would retail for three hundred. We’d need actual purchase costs and losses to estimate savings. The tray lifts off its liner and leaves the brick untouched.
+
+Slide 7
+
+#### Challenges
+
+Our model uses fourteen weather inputs to estimate the chance of high flow at Todmorden. A score of fifteen percent or more is a Watch, and a Watch prompts a staff check. In our 2020 to 2023 test it flagged sixteen of twenty high-flow events a day ahead and missed four. It averaged about thirteen false-alarm days a year. That test used the rain that actually fell the next day, so a real forecast will be less certain. On real mornings we’d save the forecast, lock in the official-only choice, then show the score. The log shows when Flood Desk helped and when it cost staff time.
+
+Slide 8
+
+#### Conclusion
+
+First, staff and vendors check the dry reserve and an accessible exit. Next comes the shopper trial and a closure drill. In the drill we’d test guide readiness against the usual response: time to clear directions, correct first turns, and extra staff minutes on dry days. With permission, we would log real opening decisions for eight months. In month twelve, compare the damage avoided with the staff time and lost sales on false alarms. A full operating year costs about $7,161. About $5,977 of that is technology. If the usual alerts and an ordinary bin do just as well, keep those.
+
+*The yearly cost figures are being re-checked against the school sheet (issue #13).*
+
+Slide 9
+
+#### Questions?
+
+The dotted line follows a seed packet to the till. The solid line follows Daniel and his kids to the guide. No one needs a phone to get that instruction. Thank you. What would you like us to show you?
+
+Slide 10 (backup)
+
+#### The Key Issue: July 16, 2024 timeline
 
 On July 16, 2024, the Garden Market suffered considerable inventory losses. Evergreen hasn’t published a dollar total. TRCA had a Water Safety statement in force from the previous day. It issued a Flood Watch at 9:35 and a Flood Warning at 11:35, and it contacted Brick Works directly. From 9 a.m. to noon, the federal gauge at Todmorden recorded a 2.60-metre rise in the Don. That gives us a reason to change what is on the counter before conditions worsen.
-
-Slide 3 · 0:50 to 1:25
-
-#### What a Watch can tell us
-
-Our model uses fourteen weather inputs to estimate whether daily average flow at Todmorden reaches twenty cubic metres per second today or tomorrow. In the historical test, it flagged sixteen of twenty high-water events a day ahead and averaged thirteen false-alarm days a year. That test used rain that actually fell the next day. The forecasts available ahead of July 16 underestimated the rain. We use July to show how staff could use a checklist alongside TRCA. We still need to test what the model adds.
-
-Slide 4 · 1:25 to 2:00
-
-#### The opening decision
-
-Before opening, Maya checks official alerts, our model, the river gauge and conditions on site. Staff decide whether to open, adjust the display or close. If they open with samples, Aisha can show every variety while filling orders from a dry spot approved by staff. If that spot is unavailable, bring less stock. Visitors can browse without a phone. At the opening briefing, Maya names the visitor guide and tells the team which exit staff checked. Maya calls STOP. Everyone leaves the stock, and the guide directs visitors to that exit.
-
-Slide 5 · 2:00 to 2:35
-
-#### What the first stage costs
-
-Our request is two thousand four hundred twenty-two dollars and forty-six cents, including applicable tax. The largest part funds the shopper comparison, including twelve twenty-five-dollar honoraria. Two hundred seventy dollars covers the staff time for the alert comparison. Four hundred seventy-one dollars and thirty-nine cents covers the separate STOP and first-turn check. The remaining two hundred twenty dollars and twenty-two cents is contingency. The hundred-thousand-dollar competition ceiling leaves room for later options.
-
-Slide 6 · 2:35 to 3:30
-
-#### Would people still choose to buy?
-
-Each of twelve people gets to browse both counters. Six see the stocked display first and six see the samples first. We reset the same forty packets, prices and pretend budget each time. They can buy nothing. We add up the value of the packets chosen and divide by everybody who browsed, including anyone who spent zero. Suppose people still buy the same number of packets per buyer, but fewer people buy at all. Our measure catches that. We also time service and count exposed packets at a matched surprise STOP. These are mock choices, so any claim about real sales needs a later market trial.
-
-Slide 7 · 3:30 to 4:20
-
-#### What does the model add?
-
-Every market morning, record what official alerts and site information would lead staff to do. Then record whether adding Flood Desk would change the setup. Use the same decision time and save the information available then. Log quiet mornings too: a flood on a quiet morning is a miss we need to count. Later compare the two decisions with what the river did and what happened at the market. A high river reading alone does not establish that the shop flooded. Staff keep control of actual operations.
-
-Slide 8 · 4:20 to 4:55
-
-#### What earns the next dollar?
-
-We want less stock exposed, a manageable wait and no handling after STOP. We also need to know whether the sample display makes shoppers walk away and whether the model helps enough to justify extra setup on dry days. If the simpler setup works every day, keep it. The fold-out pickup stand is a possible second phase only if the pilot supports it and a dry, accessible host agrees in writing.
-
-Slide 9 · 4:55 to 5:00
-
-#### Thank you
-
-Thank you. We’re Milliken Mills Team Three, and we welcome your questions.
