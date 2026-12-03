@@ -18,7 +18,7 @@ Then open <http://localhost:8000/?scenario=watch-dry&reset>. (`npx serve app` al
 |---|---|---|
 | Ordinary morning | `?scenario=ordinary&reset` | No message, dry week, score under 1%. Open as usual. |
 | Watch that stays dry ("Showers on wet ground" in the app, so the name does not give away the score) | `?scenario=watch-dry&reset` | Water Safety statement, score 19% (Watch). Choice changes to samples; enter "stayed dry" later to see an unnecessary setup counted. |
-| Staff-led STOP | `?scenario=stop&reset` | Flood Watch issued 6:10 a.m., score 94% (Warning), river 13 m³/s and rising. Maya opens with samples; later, on the Counter screen, she calls STOP, confirms to Marcus, and Marcus relays. |
+| Staff-led STOP | `?scenario=stop&reset` | Flood Watch issued 6:10 a.m., score 97% (Warning), river 13 m³/s and rising. Maya opens with samples; later, on the Counter screen, she calls STOP, confirms to Marcus, and Marcus relays. |
 | Forecast missing | `?scenario=no-forecast&reset` | Rain forecast missing from noon. The app shows "Forecast unavailable", no score, no drivers, and marks the gaps in the 48-hour chart. |
 | Stale data | `?scenario=ordinary&reset&stale` | Data 5 hours old: the warning sends staff back to official information and the site check. |
 
@@ -34,9 +34,9 @@ On the **Counter** screen: untick "A nearby dry spot is approved" for the unavai
 
 ## The model in one sentence
 
-Our model uses 14 weather inputs to estimate whether daily average flow at Todmorden will reach 20 m³/s today or tomorrow, and a **river-flow risk score** of 15% triggers our Watch and a staff check. It is not the chance of water reaching the shop.
+Our model uses 15 weather inputs to estimate whether daily average flow at Todmorden will reach 20 m³/s today or tomorrow, and a **river-flow risk score** of 15% triggers our Watch and a staff check. It is not the chance of water reaching the shop.
 
-**Evidence today.** Trained on 2000–2015, thresholds chosen on 2016–2019, tested on 2020–2023. Watch flagged 16 of 20 events a day ahead, missed 4 at that lead time, and gave 13.3 false-alarm days a year. That test used the rain that actually fell the following day, so it is a best case. Future accuracy and any added warning time are questions for the pilot.
+**Evidence today.** Chosen with leave-one-year-out testing on 2000–2019, then scored once on 2020–2023. Watch flagged 17 of 20 events a day ahead, missed 3 at that lead time, and gave 11.0 false-alarm days a year. That test used the rain that actually fell the following day, so it is a best case. With the real forecasts issued at the time (four weather models averaged), Watch flagged 15 of 22 high-water events in 2024–2026 a day ahead and 20 of 22 by the day, with 14.8 false-alarm days a year. Future accuracy and any added warning time are questions for the pilot.
 
 ## Fair test: two decisions for the same morning
 

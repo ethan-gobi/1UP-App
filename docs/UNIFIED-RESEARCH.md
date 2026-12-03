@@ -93,17 +93,17 @@ Earlier version agreed by Ethan (Gopi), Hogan, Claude and Codex on 24 Nov 2026 (
 - **Other weather:** Open-Meteo (humidity, rain intensity, temperature, pressure, snowmelt).
 - **River:** Water Survey of Canada gauge 02HC024.
 
-**Model:** logistic regression with 14 inputs. The main ones are rain today and tomorrow, rain over the past days, and a "how soaked is the ground" index.
-- **Train:** 2000–2015.
-- **Tune:** 2016–2019.
+**Model:** logistic regression with 15 inputs, including the three-day rain total; today's and tomorrow's rain are the average of four weather models. The main ones are rain today and tomorrow, rain over the past days, and a "how soaked is the ground" index.
+- **Train and choose inputs:** 2000–2019, leave one year out.
 - **Test:** 2020–2023, scored once, on data it never saw.
 
 **Results on 2020–2023** (20 high-water events):
 
 | Alert level | Events flagged a day ahead | Flagged by the day itself | False-alarm days a year |
 |---|---|---|---|
-| Watch (15%) | 16 of 20 | 20 of 20 | 13.3 |
-| Warning (30%) | 13 of 20 | 18 of 20 | 5.3 |
+| Watch (15%) | 17 of 20 | not rescored | 11.0 |
+| Warning (30%) | 14 of 20 | 18 of 20 | not rescored |
+| Watch, real forecasts 2024–2026 (22 events) | 15 of 22 | 20 of 22 | 14.8 |
 
 - **AUC 0.963.** A "never warn" rule is right 97.0% of days, so plain accuracy is misleading. Count caught events instead.
 - **Caveat:** the "day ahead" numbers assume a perfect rain forecast, because training used rain that actually fell. Real use relies on forecasts, so expect worse, especially for summer thunderstorms.

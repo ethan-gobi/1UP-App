@@ -14,7 +14,7 @@ You are helping MMHS Team 3 describe **Flood Desk**, a web app for the Garden Ma
 - River flow every 5 minutes: Water Survey of Canada gauge 02HC024, Don River at Todmorden.
 - Official alert status (TRCA flood messages) is **typed in by staff**, with its issue time, and marked as entered by hand.
 
-**The score.** A logistic regression with 14 weather inputs: rain today and tomorrow, rain on the two days before, a fading total of past rain (0.85 a day, for soaked ground), heaviest hourly rain, snowmelt, warmth, peak humidity, hours above 80% humidity, humidity in the 5 hours before the heaviest rain, pressure swing and season. It estimates whether the Don at Todmorden will **average 20 m³/s or more today or tomorrow**. It is a river-flow risk score. It is **not** the chance of water reaching the shop.
+**The score.** A logistic regression with 15 weather inputs: rain today and tomorrow (the average of four weather models), rain on the two days before, the three-day rain total, a fading total of past rain (0.85 a day, for soaked ground), heaviest hourly rain, snowmelt, warmth, peak humidity, hours above 80% humidity, humidity in the 5 hours before the heaviest rain, pressure swing and season. It estimates whether the Don at Todmorden will **average 20 m³/s or more today or tomorrow**. It is a river-flow risk score. It is **not** the chance of water reaching the shop.
 
 **Levels**
 - Normal: under 15%.
@@ -43,11 +43,12 @@ Maya (site lead), Aisha (vendor), Marcus (event organizer), Jordan (Evergreen st
 
 **When selling stops.** Maya calls STOP. Stock stays where it is and nobody goes back for it. A named guide leads visitors to the exit staff checked that morning, including a step-free one. Jordan makes the real announcement. Marcus relays the closure only after staff confirm it.
 
-**Rehearsals and replay.** Four made-up mornings need no internet and show a SIMULATED banner: an ordinary morning, showers on wet ground (score 19%, a Watch that stays dry), a staff-led STOP (score 94%, river rising) and a missing forecast. A July 2024 storm replay uses only the forecast issued the day before. If the data are more than 3 hours old, the app shows a warning and points staff back to official information.
+**Rehearsals and replay.** Four made-up mornings need no internet and show a SIMULATED banner: an ordinary morning, showers on wet ground (score 19%, a Watch that stays dry), a staff-led STOP (score 97%, river rising) and a missing forecast. A July 2024 storm replay uses only the forecast issued the day before. If the data are more than 3 hours old, the app shows a warning and points staff back to official information.
 
 **Evidence and limits**
-- Trained on 2000–2015, thresholds chosen on 2016–2019, tested once on 2020–2023 (20 high-flow events).
-- Watch flagged 16 of 20 a day ahead, missed 4, and gave 13.3 false-alarm days a year. Warning flagged 13 of 20 with 5.3.
+- Inputs chosen with leave-one-year-out testing on 2000–2019, then tested once on 2020–2023 (20 high-flow events).
+- Watch flagged 17 of 20 a day ahead, missed 3, and gave 11.0 false-alarm days a year. Warning flagged 14 of 20 a day ahead, 18 by the day.
+- With the real forecasts issued at the time, 2024–2026: Watch flagged 15 of 22 a day ahead, 20 of 22 by the day, 14.8 false-alarm days a year.
 - That test used the rain that actually fell the next day, so it is a best case. Real forecasts miss some summer cloudbursts.
 - The model works by day. A short peak can flood low ground while the daily average stays under 20 m³/s, which is why the live gauge has its own card.
 - No field results exist yet. Whether Flood Desk changes useful decisions is what the pilot tests.
