@@ -192,7 +192,7 @@ function renderForecast(D) {
   }[lv];
   $("subline").textContent = t.p == null
     ? `Flood Desk has no complete forecast for today and tomorrow (${t.gap}), so it shows no score. Use the official status and the site check.`
-    : `River-flow risk score ${pct(t.p)}%: how strongly 14 weather inputs point to the Don at Todmorden averaging 20 m³/s or more today or tomorrow. It is not the chance of water at the shop. Our Watch starts at 15%. ${LEVELS[lv].summary}`;
+    : `River-flow risk score ${pct(t.p)}%: how strongly 15 weather inputs point to the Don at Todmorden averaging 20 m³/s or more today or tomorrow. It is not the chance of water at the shop. Our Watch starts at 15%. ${LEVELS[lv].summary}`;
 
   // Drivers: the inputs pushing today's score up the most, in plain words.
   const M = S.model.weather, f = t.f;
