@@ -75,12 +75,80 @@ export const GROUPS = [
     normal: "Note today's site decision on bookings.",
     watch: "Tell guests only what Evergreen staff confirm.",
     stopped: "Pass on the closure only after Evergreen staff confirm it.",
-    helps: "One confirmed message to pass on, never a guess." },
+    helps: "Knows where the stalls go before unloading, and has one confirmed message for guests." },
   { role: "jordan", group: "Evergreen staff",
     normal: "Hears the market's opening choice.",
     watch: "Knows the market opened with samples and which exit was checked.",
     stopped: "Makes the real announcement. Sends staff to guide visitors. Decides when people return.",
     helps: "Evergreen staff stay in charge of every real announcement." },
+];
+
+// The three ways into the app. Each one sees only its own screens and its own people.
+//   Organizer: how to open the stall and where things go.   Visitor: is there risk, and the ways in and out.
+//   Staff: the opening choice and who to go to.
+export const AUDIENCES = {
+  organizer: { label: "Organizer", title: "Your stall today", roles: ["aisha", "marcus"], views: ["home", "counter"] },
+  visitor: { label: "Visitor", title: "Your visit today", roles: ["daniel", "rose", "sam", "lin", "priya"], views: ["home"] },
+  staff: { label: "Staff", title: "Your shift today", roles: ["maya", "jordan"], views: ["home", "forecast", "tasks", "counter", "model"] },
+};
+export const audienceFor = (role) => Object.keys(AUDIENCES).find((a) => AUDIENCES[a].roles.includes(role)) || null;
+
+// What everyone on site can be told right now. It follows the recorded opening choice and the measured river,
+// and a STOP called at the counter, never the hidden Flood Desk score: "waiting" until the site lead has recorded a choice.
+export function situationFor({ choice = null, level = null, stopped = false } = {}) {
+  if (level === "flood" || (stopped && choice)) return "stop";
+  if (level === "recovery") return "checks";
+  if (choice === "close") return "closed";
+  if (choice === "samples" || choice === "usual") return choice;
+  return "waiting";
+}
+
+// How an organizer opens the stall for each situation: what goes on the counter, where the stock goes,
+// and what stays clear. Three short lines each, so they fit a phone and can be read at a glance.
+export const SETUP = {
+  waiting: { title: "Wait for the choice", line: "Staff tell you before you load the counter.",
+    counter: "Leave it empty for now.", stock: "Keep it packed.", clear: "Drains and the way out." },
+  usual: { title: "Open as usual", line: "Normal layout on the counter.",
+    counter: "Full layout, as usual.", stock: "All packets at the counter.", clear: "Drains and the way out." },
+  samples: { title: "Open with samples", line: "One of each kind out. The rest stays dry.",
+    counter: "One sample of each kind, on the tray.", stock: "In the dry spot staff approved.", clear: "Low ground, drains, the way out." },
+  closed: { title: "Closed today", line: "Nothing goes out today.",
+    counter: "Nothing goes out.", stock: "Stays packed, off the low ground.", clear: "The whole lower lot." },
+  checks: { title: "Closed for checks", line: "Staff walk the site before anyone returns.",
+    counter: "Nothing goes out.", stock: "Count it later and note what was lost.", clear: "The site, until staff say so." },
+  stop: { title: "Stop handling stock", line: "Leave everything and follow the guide.",
+    counter: "Step away from it.", stock: "It stays where it is. Nobody goes back.", clear: "The way out, so people can leave." },
+};
+
+// The same three lines for an event organizer: where the event stalls go, where the gear goes, and the one
+// message guests can be given. Guests hear a closure only after Evergreen staff confirm it.
+export const EVENT_SETUP = {
+  waiting: { stalls: "Hold setup until staff choose.", gear: "Keep it loaded, or on the high side.", guests: "Nothing yet. Staff have not chosen." },
+  usual: { stalls: "Set up as booked.", gear: "Anywhere in your booked area.", guests: "The site is open as usual." },
+  samples: { stalls: "On the high side only.", gear: "Off the low ground and clear of the ways out.", guests: "The site is open. Staff are watching the river." },
+  closed: { stalls: "No setup today.", gear: "Leave it packed.", guests: "Pass on the closure once Evergreen staff confirm it." },
+  checks: { stalls: "No setup until staff reopen.", gear: "Leave it packed.", guests: "Pass on the reopening once staff confirm it." },
+  stop: { stalls: "Stop setting up. Leave the stalls.", gear: "Leave it. Nobody goes back.", guests: "Pass on the closure once Evergreen staff confirm it." },
+};
+
+// What a visitor is told for each situation: one headline and one line.
+export const VISIT = {
+  waiting: { title: "Staff are checking", line: "Ask staff at the entrance before you go in." },
+  usual: { title: "Low risk today", line: "The market is open as usual." },
+  samples: { title: "Some risk today", line: "The market is open. Staff are watching the river." },
+  closed: { title: "High risk. Closed.", line: "Please come another day." },
+  checks: { title: "Closed for checks", line: "Staff are checking the site after high water." },
+  stop: { title: "Leave now", line: "Follow the guide to the exit." },
+};
+
+// Who staff go to, by what they need. `role` names a person in ROLES; the guide is named each morning.
+export const CONTACTS = [
+  { need: "Open, samples or close?", role: "maya", why: "Site lead. Records the opening choice." },
+  { need: "A closure or any public message", role: "jordan", why: "Evergreen staff. Makes every real announcement." },
+  { need: "Walking visitors out", name: "Today's guide", initial: "G", why: "Named at the morning briefing. Takes the checked exit." },
+  { need: "Stock and the counter", role: "aisha", why: "Vendor. Sets up from the opening choice." },
+  { need: "Event guests", role: "marcus", why: "Events. Passes on only what staff confirm." },
+  { need: "A camp or school group", role: "priya", why: "Group leader. Counts the group at the meeting point." },
 ];
 
 // Which of the three moments a level belongs to. Recovery has no moment: the site is not open yet.

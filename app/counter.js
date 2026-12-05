@@ -7,7 +7,7 @@ const KEY = "fd-counter";
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const write = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode */ } };
 
-export function mountCounter({ panel, say, todayChoice, script = null }) {
+export function mountCounter({ panel, say, todayChoice, script = null, onChange = null }) {
   let role = "maya";
   let s = read();
   let relayed = false, confirmed = false;
@@ -32,7 +32,7 @@ export function mountCounter({ panel, say, todayChoice, script = null }) {
     pending = null; write(s);
   }
 
-  const save = (n, msg) => { s = n; write(s); if (msg) say(msg); draw(); };
+  const save = (n, msg) => { s = n; write(s); if (msg) say(msg); draw(); if (onChange) onChange(); };
 
   function draw() {
     const choice = todayChoice();
@@ -93,7 +93,8 @@ export function mountCounter({ panel, say, todayChoice, script = null }) {
     el("relay").onclick = () => { relayed = true; say("Closure relayed to guests."); draw(); };
   }
 
-  addEventListener("storage", (e) => { if (e.key === KEY) { s = read(); draw(); } });
+  addEventListener("storage", (e) => { if (e.key === KEY) { s = read(); draw(); if (onChange) onChange(); } });
   draw();
-  return { update(_level, r) { role = r; runScript(); draw(); } };
+  // stopped(): the site lead has called STOP at the counter. The Today screens follow it.
+  return { update(_level, r) { role = r; runScript(); draw(); }, stopped: () => s?.phase === "stopped" };
 }
