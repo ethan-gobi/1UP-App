@@ -561,6 +561,8 @@ $("replay").onclick = () => { if (S.scenario) { location.href = "./?replay"; ret
 // A link to a screen another group owns (#counter, #forecast) opens that group.
 const ownerOf = (view) => (allowed(view) ? S.aud : Object.keys(AUDIENCES).find((a) => AUDIENCES[a].views.includes(view)));
 addEventListener("hashchange", () => { const v = location.hash.slice(1); if (!TITLES[v] || v === S.view) return; if (allowed(v)) show(v); else setAudience(ownerOf(v), v); });
+// Another tab or phone-sized frame on this device recorded the choice: redraw so every group's screen follows it.
+addEventListener("storage", (e) => { if (e.key === "fd-mornings" && S.data) render(); });
 let resizeT; addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(render, 150); });
 
 // ?reset clears the counter rehearsal and simulated mornings only. Real mornings are never deleted here.

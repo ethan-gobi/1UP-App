@@ -639,3 +639,4 @@ body:not([data-aud=staff]) .sim-banner{padding:var(--s2) var(--s4);border-radius
   :root:not([data-theme=light]) .tag,:root:not([data-theme=light]) .who-chips button:not([aria-checked=true]){background:rgba(180,230,255,.12);border-color:rgba(180,230,255,.22)}}
 :root[data-theme=dark]{background:#11523f}
 :root[data-theme=dark] .tag,:root[data-theme=dark] .who-chips button:not([aria-checked=true]),:root[data-theme=dark] .facts li{background:rgba(180,230,255,.12);border-color:rgba(180,230,255,.22)}
+.hero[data-tone=flood] .facts li{background:rgba(255,255,255,.22);border-color:transparent;color:inherit}
