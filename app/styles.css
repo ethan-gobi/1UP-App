@@ -514,8 +514,15 @@ body[data-aud=staff] .tabs button[aria-selected=true],body[data-aud=staff] .btn.
 .top-row>div:first-child{flex:1 1 180px;min-width:0}
 .top-actions{flex-wrap:wrap;justify-content:flex-end}
 body:not([data-aud=staff]) .staff-only,body:not([data-view=forecast]) .staff-only{display:none}
-body:not([data-aud=staff]) .sim-more,body:not([data-aud=staff]) .sim-links{display:none}
-body:not([data-aud=staff]) .sim-banner{padding:var(--s2) var(--s4);border-radius:999px}
+/* One short line for everyone. Staff can open "Change" to pick another rehearsal morning. */
+body:not([data-aud=staff]) .sim-det{display:none}
+.sim-banner{padding:var(--s2) var(--s3);border-radius:18px}
+.sim-det{display:inline-block;vertical-align:middle}
+.sim-det[open]{display:block}
+.sim-det summary{display:inline-block;cursor:pointer;font-weight:800;color:var(--accent);text-decoration:underline;margin-left:0;list-style:none;padding:4px 0;font-size:13px}
+.sim-det summary::-webkit-details-marker{display:none}
+.sim-det[open] summary{margin-bottom:2px}
+.sim-more{display:block}
 .tabs button[hidden]{display:none}
 
 /* Today */
@@ -704,3 +711,6 @@ html,body{overflow-x:clip;max-width:100%}
 .hero[data-tone=flood] .ladder li i{background:rgba(255,255,255,.3)}.hero[data-tone=flood] .ladder li i::after{background:var(--on-tone)}
 @keyframes fillstep{from{transform:scaleX(0)}}
 .meter-track i{transform-origin:left;animation:fillstep 700ms var(--ease) backwards}
+
+/* The app always uses the light look, the one in the slides and the video: index.html sets data-theme="light",
+   so the dark rules above (:root:not([data-theme=light])) stay off even when the phone is in dark mode. */
