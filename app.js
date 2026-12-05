@@ -166,8 +166,8 @@ function render() {
   $("asOf").textContent = when;
   const sim = $("simBanner");
   sim.hidden = !D.simulated;
-  if (D.simulated) sim.innerHTML = `<b>SIMULATED</b> ${D.scenarioTitle}. <span class="sim-more">Made-up data for rehearsal, not a real forecast. ${D.story}</span>
-    <span class="sim-links">${Object.entries(SCENARIOS).map(([k, v]) => `<a href="?scenario=${k}#forecast"${k === D.scenario ? ' aria-current="true"' : ""}>${v.title}</a>`).join("")}<a href="./">Live data</a></span>`;
+  if (D.simulated) sim.innerHTML = `<b>SIMULATED</b> ${D.scenarioTitle}. <details class="sim-det"><summary>Change</summary><span class="sim-more">Made-up data for rehearsal, not a real forecast. ${D.story}</span>
+    <span class="sim-links">${Object.entries(SCENARIOS).map(([k, v]) => `<a href="?scenario=${k}#forecast"${k === D.scenario ? ' aria-current="true"' : ""}>${v.title}</a>`).join("")}<a href="./">Live data</a></span></details>`;
 }
 
 function renderForecast(D) {
