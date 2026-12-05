@@ -29,7 +29,10 @@
       <div><strong>Flood Desk</strong><span>Evergreen Brick Works</span></div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections">
-      <button role="tab" id="tab-forecast" aria-controls="view-forecast" aria-selected="true" data-view="forecast">
+      <button role="tab" id="tab-home" aria-controls="view-home" aria-selected="true" data-view="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>
+        <span>Today</span></button>
+      <button role="tab" id="tab-forecast" aria-controls="view-forecast" aria-selected="false" data-view="forecast">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/><path d="M3 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/></svg>
         <span>Opening</span></button>
       <button role="tab" id="tab-tasks" aria-controls="view-tasks" aria-selected="false" data-view="tasks">
@@ -42,46 +45,46 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
         <span>Accuracy</span></button>
     </nav>
-    <div class="rail-foot">
-      <label class="who" for="role"><span>Viewing as</span>
-        <select id="role">
-          <option value="maya">Maya · Site lead</option>
-          <option value="aisha">Aisha · Market vendor</option>
-          <option value="marcus">Marcus · Events</option>
-          <option value="daniel">Daniel · Visitor</option>
-        </select>
-      </label>
-    </div>
   </aside>
 
   <main id="main">
+    <div class="aud" role="radiogroup" aria-label="Who are you?" id="aud">
+      <button type="button" role="radio" aria-checked="false" data-aud="organizer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg>
+        <span>Organizer</span></button>
+      <button type="button" role="radio" aria-checked="false" data-aud="visitor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 8.5v6M12 14.5l-3 5.5M12 14.5l3 5.5M7.5 11.5l4.5-2 4.5 2"/></svg>
+        <span>Visitor</span></button>
+      <button type="button" role="radio" aria-checked="false" data-aud="staff">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-4 3v14h16V6l-4-3"/><path d="M8 3c0 2.5 1.6 5 4 5s4-2.5 4-5"/><path d="M4 13h5M15 13h5M4 16.5h5M15 16.5h5"/></svg>
+        <span>Staff</span></button>
+    </div>
     <header class="top">
-      <div>
-        <p class="eyebrow" id="asOf">Loading live data…</p>
-        <h1 id="viewTitle">Before opening</h1>
-      </div>
-      <label class="mobile-role" for="roleM">Viewing as
-        <select id="roleM">
-          <option value="maya">Maya · Staff</option>
-          <option value="aisha">Aisha · Vendor</option>
-          <option value="marcus">Marcus · Events</option>
-          <option value="daniel">Daniel · Visitor</option>
-        </select>
-      </label>
-      <div class="top-actions">
-        <button class="btn quiet" id="replay" type="button" aria-pressed="false">Replay July 2024 storm</button>
-        <a class="btn quiet" href="replay.html" id="stormReplay">Storm replay, minute by minute</a>
-        <button class="btn quiet icon" id="refresh" type="button" aria-label="Refresh data">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+      <div class="top-row">
+        <div>
+          <p class="eyebrow" id="asOf">Loading live data…</p>
+          <h1 id="viewTitle">Today</h1>
+        </div>
+        <div class="top-actions">
+          <button class="btn quiet staff-only" id="replay" type="button" aria-pressed="false">Replay July 2024 storm</button>
+          <a class="btn quiet staff-only" href="replay.html" id="stormReplay">Storm replay, minute by minute</a>
+          <button class="btn quiet icon" id="refresh" type="button" aria-label="Refresh data">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+        </div>
       </div>
     </header>
 
     <p class="sim-banner" id="simBanner" hidden></p>
+    <!-- TODAY: one screen per group, drawn by renderHome() -->
+    <section class="view" id="view-home" role="tabpanel" aria-labelledby="tab-home">
+      <div class="home" id="home"></div>
+    </section>
+
     <!-- FORECAST -->
-    <section class="view" id="view-forecast" role="tabpanel" aria-labelledby="tab-forecast">
+    <section class="view" id="view-forecast" role="tabpanel" aria-labelledby="tab-forecast" hidden>
       <div class="card opening" id="opening" aria-live="polite"></div>
       <div class="blindable">
-      <p class="blind-note">Flood Desk stays hidden until Maya records her first choice and reveals it.</p>
+      <p class="blind-note">Hidden until Maya records her first choice.</p>
       <div class="status card" id="status" data-level="normal" aria-live="polite">
         <svg class="drip" viewBox="0 0 100 120" aria-hidden="true">
           <defs>
@@ -148,6 +151,12 @@
       <div class="card blind-target">
         <div class="card-head"><h3>The week ahead</h3><p class="muted small">Levels follow the forecast and change as it does.</p></div>
         <ol class="week" id="week"></ol>
+      </div>
+      <div class="card groups">
+        <div class="card-head"><h3>Everyone the market serves</h3><p class="muted small">What each group sees and does. Rehearsal only: Evergreen staff make every real announcement.</p></div>
+        <div class="seg" role="radiogroup" aria-label="Moment of the market day" id="momentPick"></div>
+        <div class="tablewrap"><table class="cmp grouptable" id="groupTable"><thead><tr><th scope="col">Who</th><th scope="col">What they see and do</th><th scope="col">What helps</th></tr></thead><tbody></tbody></table></div>
+        <p class="note">No visitor needs a phone. Every visitor line works from a person, a large-print card or a picture sign.</p>
       </div>
       <details class="card">
         <summary><h3>Full protocol, all roles</h3></summary>

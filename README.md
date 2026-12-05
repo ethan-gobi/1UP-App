@@ -2,10 +2,20 @@
 
 A static web app. No build step, no server, no keys. Host the `app/` folder anywhere free (Vercel with the root `vercel.json`, GitHub Pages, Netlify). On your computer: `python -m http.server 8000 -d app` (or `npx serve app`) and open the printed address. Add `?scenario=watch-dry&reset` for a simulated rehearsal morning that needs no internet. See [docs/OPENING-DECISION.md](../docs/OPENING-DECISION.md) for the demo.
 
+## Three groups
+
+The switch at the top picks who is looking. Each group gets its own colour, its own tabs and its own **Today** screen, and sees nothing that belongs to another group. Open a group directly with `?group=organizer`, `?group=visitor` or `?group=staff` (or `?role=marcus` and so on).
+
+- **Organizer** (Aisha the vendor, Marcus the event organizer): how to open the stall today and where things go. Three lines (counter, stock, keep clear, or for events: stalls, gear, what to tell guests) and a sketch of the site. Tabs: Today, Counter.
+- **Visitor** (parent with kids, senior, wheelchair user, someone learning English, group leader): whether there is risk today, what to do, and the ways in and out, including the step-free one. One screen, no tabs.
+- **Staff** (Maya the site lead, Jordan from Evergreen): the opening choice, who to go to for what, and where people are. Tabs: Today, Opening, Roles, Counter, Accuracy.
+
+The Today screens follow Maya's recorded choice, a STOP called at the counter and the measured river. They never show the Flood Desk score before Maya has recorded her first choice. `home.js` builds them from `protocol.js`.
+
 ## Screens
 
 - **Opening** (main): one decision before the Garden Market opens. The time in Toronto, the official alert status with its source and issue time (entered by hand, and marked as such), the river gauge on its own card, a site check, and Flood Desk's river-flow risk score, hidden until Maya records her first choice. She records open as usual, open with samples or close, reveals Flood Desk, and records the choice again with a reason. River reading and shop outcome are added later. Below: the 10-day strip, the live gauge and the next 48 hours.
-- **Roles**: what Maya, Aisha, Marcus and Daniel do at each level, including STOP. Rehearsal only; Evergreen staff control real announcements and directions.
+- **Roles**: what each person does at each level. "Viewing as" covers the site lead (Maya), the vendor (Aisha), the event organizer (Marcus), Evergreen staff (Jordan), a camp or school group leader (Priya), and visitors: a parent with young kids (Daniel), a senior (Rose), a wheelchair user (Sam) and someone still learning English (Lin). **Everyone the market serves** shows what each group sees and does on a normal morning, a watch morning and when selling stops, in short plain sentences that work without a phone. Rehearsal only; Evergreen staff make every real announcement.
 - **Counter**: the lift-off display on the existing counter, a sale on the spot, an unavailable dry spot, a shopper who buys nothing, and a staff-led STOP with zero handling after it.
 - **Accuracy**: held-out scores, the humidity-rule test, the morning decision log with its counts, a 30-day check against the river and a forecast log.
 
@@ -21,4 +31,4 @@ A static web app. No build step, no server, no keys. Host the `app/` folder anyw
 
 ## Files
 
-`app.js` screens and charts · `flood-model.js` the model (shared with training) · `model.json` fitted weights and alert levels · `forecast-merge.js` forecast/observation merge, coverage and staleness checks · `decisions.js` the two-decision log · `protocol.js` tasks by level and person · `counter.js` and `counter-logic.js` the counter rehearsal · `scenarios.js` simulated mornings. Tests: `node --test tests/`.
+`app.js` screens and charts · `flood-model.js` the model (shared with training) · `model.json` fitted weights and alert levels · `forecast-merge.js` forecast/observation merge, coverage and staleness checks · `decisions.js` the two-decision log · `protocol.js` tasks by level and person, and the groups the market serves · `counter.js` and `counter-logic.js` the counter rehearsal · `scenarios.js` simulated mornings. Tests: `node --test tests/`.

@@ -1,5 +1,6 @@
 import { buildFeatures, dailyFromHourly, score } from "./flood-model.js";
-import { ROLES, LEVELS, TASKS, levelFor } from "./protocol.js";
+import { ROLES, LEVELS, TASKS, GROUPS, MOMENTS, AUDIENCES, audienceFor, situationFor, momentFor, levelFor } from "./protocol.js";
+import { homeHTML, homeEmpty } from "./home.js";
 import { mountCounter } from "./counter.js";
 import { WX_VARS, mergeForecast, forecastUnavailable, isStale } from "./forecast-merge.js";
 import { buildScenario, SCENARIOS } from "./scenarios.js";
@@ -18,8 +19,13 @@ const store = {
 };
 
 const params = new URLSearchParams(location.search);
-const S = { model: null, role: params.get("role") || store.get("fd-role", "maya"), view: "forecast", replay: false, data: null, level: "normal",
+// Who is looking: ?group=organizer|visitor|staff, or the group of ?role=, or the last one used on this device.
+const startRole = ROLES[params.get("role")] ? params.get("role") : null;
+const startAud = AUDIENCES[params.get("group")] ? params.get("group") : startRole ? audienceFor(startRole) : store.get("fd-aud", "staff");
+const roleIn = (aud) => { const r = store.get(`fd-role-${aud}`, null); return AUDIENCES[aud].roles.includes(r) ? r : AUDIENCES[aud].roles[0]; };
+const S = { model: null, aud: AUDIENCES[startAud] ? startAud : "staff", role: null, view: "home", replay: false, data: null, level: "normal",
   scenario: SCENARIOS[params.get("scenario")] ? params.get("scenario") : null };
+S.role = startRole && audienceFor(startRole) === S.aud ? startRole : roleIn(S.aud);
 
 const clock = (ms) => new Date(ms).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", timeZone: TZ });
 const stamp = (ms) => new Date(ms).toLocaleString("en-CA", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: TZ, timeZoneName: "short" });
@@ -134,7 +140,7 @@ async function load() {
     $("asOf").textContent = "Could not reach the weather service. Use official information and the site check, then press refresh.";
     $("headline").textContent = "No live data right now";
     $("levelName").textContent = "Unknown";
-    renderOpening(null);
+    renderOpening(null); $("home").innerHTML = homeEmpty(S.aud);
   } finally { setBusy(false); }
 }
 
@@ -154,13 +160,13 @@ const dayLevel = (d, D) => (d.date === D.today ? S.level : levelFor(d.p, S.model
 function render() {
   const D = S.data; if (!D) return;
   S.level = currentLevel(D);
-  renderOpening(D); renderForecast(D); renderTasks(D); renderModel(D); counter.update(S.level, S.role);
+  counter.update(S.level, S.role); renderOpening(D); renderHome(D); renderForecast(D); renderTasks(D); renderModel(D);
   const when = D.simulated ? `Simulated rehearsal: ${md(D.today)} at ${clock(D.nowMs)} Toronto time`
     : D.live ? `Updated ${clock(D.asOfMs)} Toronto time` : "Replay: 16 July 2024 at 8 am Toronto time, with the forecast issued the day before (no hindsight)";
   $("asOf").textContent = when;
   const sim = $("simBanner");
   sim.hidden = !D.simulated;
-  if (D.simulated) sim.innerHTML = `<b>SIMULATED</b> ${D.scenarioTitle}. Made-up data for rehearsal, not a real forecast. ${D.story}
+  if (D.simulated) sim.innerHTML = `<b>SIMULATED</b> ${D.scenarioTitle}. <span class="sim-more">Made-up data for rehearsal, not a real forecast. ${D.story}</span>
     <span class="sim-links">${Object.entries(SCENARIOS).map(([k, v]) => `<a href="?scenario=${k}#forecast"${k === D.scenario ? ' aria-current="true"' : ""}>${v.title}</a>`).join("")}<a href="./">Live data</a></span>`;
 }
 
@@ -294,6 +300,29 @@ function hindcastChart(el, days) {
     ${bars}<path class="line" d="${line}" vector-effect="non-scaling-stroke"/>${xl}</svg>`;
 }
 
+// ---------- today, per group ----------
+// The Today screen follows the recorded opening choice and the measured river, so it never gives away the
+// Flood Desk score before the site lead has recorded a first choice.
+function renderHome(D) {
+  const m = morning(D), choice = m?.second?.choice || m?.first?.choice || null;
+  const g = D.series.length ? D.series.at(-1) : null;
+  const rec = m?.second || m?.first;
+  const done = store.get(`fd-done-${D.today}-${S.level}`, {});
+  const situation = situationFor({ choice, level: S.level, stopped: counter.stopped() });
+  const changed = S.situation !== undefined && S.situation !== situation; S.situation = situation;
+  if (changed) queueMicrotask(swapIn); // a new level arrives as a step, not a jump
+  $("home").innerHTML = homeHTML({
+    aud: S.aud, role: S.role, situation,
+    river: g ? { q: g.q, high: HIGH_WATER } : null, dayLabel: `${dow(D.today)} ${md(D.today)}`,
+    recorded: rec ? clock(rec.at) : null,
+    shown: m?.forecast ? (m.forecast.p == null ? "unavailable" : `${pct(m.forecast.p)}% · ${LEVELS[m.forecast.level].label}`) : null,
+    tasksLeft: m?.forecast ? tasksFor(S.level, S.role, D.today).filter((_, i) => !done[`${S.role}-${i}`]).length : 0,
+  });
+  $("home").querySelectorAll("[data-role]").forEach((b) => (b.onclick = () => setRole(b.dataset.role)));
+  $("home").querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => show(b.dataset.go)));
+  $("home").querySelector(".who-chips")?.addEventListener("keydown", (e) => arrowKeys(e, "[role=radio]", (n) => setRole(n.dataset.role)));
+}
+
 // ---------- tasks ----------
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 function tasksFor(level, role, date) {
@@ -309,10 +338,10 @@ function renderTasks(D) {
 
   const doneKey = `fd-done-${D.today}-${lv}`, done = store.get(doneKey, {});
   const mine = tasksFor(lv, S.role, D.today).map((t, i) => ({ t, id: `${S.role}-${i}`, owner: null }));
-  const others = S.role === "maya" ? Object.keys(ROLES).filter((r) => r !== "maya").flatMap((r) => tasksFor(lv, r, D.today).map((t, i) => ({ t, id: `${r}-${i}`, owner: ROLES[r].name }))) : [];
+  const others = S.role === "maya" || S.role === "jordan" ? Object.keys(ROLES).filter((r) => r !== S.role).flatMap((r) => tasksFor(lv, r, D.today).map((t, i) => ({ t, id: `${r}-${i}`, owner: ROLES[r].name }))) : [];
   const li = ({ t: [when, text], id, owner }) => `<li class="task ${done[id] ? "done" : ""}"><input type="checkbox" id="t-${id}" data-id="${id}" ${done[id] ? "checked" : ""}>
     <span class="when">${when}</span><label for="t-${id}">${owner ? `<span class="owner">${owner}</span>` : ""}${text}</label></li>`;
-  $("todayTasks").innerHTML = mine.map(li).join("") + (others.length ? `<li class="task" style="grid-template-columns:1fr"><span class="when">Everyone else today, so Maya can see the whole picture</span></li>` + others.map(li).join("") : "");
+  $("todayTasks").innerHTML = mine.map(li).join("") + (others.length ? `<li class="task" style="grid-template-columns:1fr"><span class="when">Everyone else today, so ${ROLES[S.role].name} can see the whole picture</span></li>` + others.map(li).join("") : "");
   $("todayTasks").querySelectorAll("input").forEach((cb) => cb.onchange = () => {
     const cur = store.get(doneKey, {}); cur[cb.dataset.id] = cb.checked; store.set(doneKey, cur);
     cb.closest(".task").classList.toggle("done", cb.checked); updateCount(D);
@@ -329,7 +358,18 @@ function renderTasks(D) {
       <span class="lv lv-${l}">${LEVELS[l].label}</span><span class="what">${list.map(([w, t]) => `<span class="muted small">${w}</span> ${t}`).join("<br>")}</span></li>`;
   }).join("");
 
+  renderGroups(lv);
   $("matrix").innerHTML = Object.entries(LEVELS).map(([k, L]) => `<section><h4 class="lv-${k}">${L.label}</h4><p class="muted small">${L.summary}</p><dl>${Object.entries(ROLES).map(([r, R]) => `<dt>${R.name} <span class="muted small">${R.short}</span></dt><dd>${TASKS[k][r].map(([w, t]) => `<p><b>${w}</b> ${t}</p>`).join("")}</dd>`).join("")}</dl></section>`).join("");
+}
+
+// One row per group the market serves, for the moment picked (defaults to the moment today's level belongs to).
+let pickedMoment = null;
+function renderGroups(lv) {
+  const now = momentFor(lv), m = pickedMoment || now || "normal";
+  $("momentPick").innerHTML = Object.entries(MOMENTS).map(([k, label]) => `<button type="button" role="radio" aria-checked="${k === m}" data-m="${k}">${label}${k === now ? " <span class=\"muted small\">(today)</span>" : ""}</button>`).join("");
+  $("momentPick").querySelectorAll("button").forEach((b) => (b.onclick = () => { pickedMoment = b.dataset.m; renderGroups(lv); }));
+  $("groupTable").querySelector("tbody").innerHTML = GROUPS.map((g) => { const R = ROLES[g.role];
+    return `<tr class="${g.role === S.role ? "me" : ""}"><th scope="row">${g.group}<br><span class="muted small">${R.name}, ${R.role.toLowerCase()}</span></th><td>${g[m]}</td><td class="muted">${g.helps}</td></tr>`; }).join("");
 }
 
 function updateCount(D) {
@@ -441,7 +481,7 @@ function renderOpening(D) {
   if ($("reveal")) $("reveal").onclick = () => {
     try {
       saveMorning(D, reveal(morning(D), { p: t?.p ?? null, gap: t?.gap ?? null, level: S.level, issued: D.forecastIssued, river: g ? g.q : null, at: decidedAt(D) }));
-      render();
+      render(); countUp(document.querySelector(".src.fd.shown strong"));
     } catch (e) { err(e); }
   };
   if ($("outSave")) $("outSave").onclick = () => { saveMorning(D, recordOutcome(morning(D), { river: $("outRiver").value, outcome: $("outShop").value || null })); $("message").textContent = "Outcome saved."; render(); };
@@ -484,29 +524,72 @@ function renderMornings() {
   }));
 }
 
-// ---------- navigation & roles ----------
-const TITLES = { forecast: "Before opening", tasks: "Who does what", counter: "Counter rehearsal", model: "Forecast accuracy" };
+// ---------- navigation, groups & roles ----------
+const TITLES = { home: "Today", forecast: "Before opening", tasks: "Who does what", counter: "Counter rehearsal", model: "Forecast accuracy" };
+const allowed = (view) => AUDIENCES[S.aud].views.includes(view);
 function show(view) {
-  S.view = view;
+  if (!allowed(view)) view = "home";
+  S.view = view; document.body.dataset.view = view;
   document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
   document.querySelectorAll(".view").forEach((v) => { const on = v.id === `view-${view}`; v.hidden = !on; if (on) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); } });
-  $("viewTitle").textContent = TITLES[view];
+  $("viewTitle").textContent = view === "home" ? AUDIENCES[S.aud].title : TITLES[view];
   try { if (location.hash !== `#${view}`) history.replaceState(null, "", location.pathname + location.search + `#${view}`); } catch { /* embedded preview */ }
   if (view === "forecast" || view === "model") render(); // charts need visible size
+  if (view !== "home") scrollTo({ top: 0 });
+}
+// Arrow keys move through a row of tabs or radio buttons and pick the one they land on.
+function arrowKeys(e, sel, pick) {
+  const items = [...e.currentTarget.querySelectorAll(sel)].filter((x) => !x.hidden), i = items.indexOf(document.activeElement);
+  if (i < 0 || !["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  e.preventDefault();
+  const n = items[(i + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : items.length - 1)) % items.length];
+  pick(n); (document.querySelector(`[data-role="${n.dataset.role}"]`) || n).focus();
 }
 document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => show(b.dataset.view)));
-document.querySelector(".tabs").addEventListener("keydown", (e) => {
-  const tabs = [...document.querySelectorAll(".tabs button")], i = tabs.indexOf(document.activeElement);
-  if (i < 0 || !["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
-  e.preventDefault(); const n = tabs[(i + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); show(n.dataset.view);
-});
-function setRole(r) { S.role = r; store.set("fd-role", r); $("role").value = r; $("roleM").value = r; counter.update(S.level, r); render(); }
-$("role").onchange = (e) => setRole(e.target.value);
-$("roleM").onchange = (e) => setRole(e.target.value);
-$("role").value = $("roleM").value = S.role;
+document.querySelector(".tabs").addEventListener("keydown", (e) => arrowKeys(e, "button", (n) => show(n.dataset.view)));
+
+// Switching group changes the colours, the tabs on offer and everything on the Today screen.
+function paintAudience() {
+  document.body.dataset.aud = S.aud;
+  const order = Object.keys(AUDIENCES);
+  $("aud").style.setProperty("--i", order.indexOf(S.aud));
+  $("aud").querySelectorAll("button").forEach((b) => { const on = b.dataset.aud === S.aud; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+  const views = AUDIENCES[S.aud].views;
+  document.querySelectorAll(".tabs button").forEach((b) => (b.hidden = !views.includes(b.dataset.view)));
+  document.querySelector(".rail").classList.toggle("single", views.length < 2);
+}
+// Plays the Today screen's entrance once, only when the group or person changes (not on every refresh).
+// The revealed score climbs from 0 to its value, passing Normal, Watch and Warning on the way, so the level it lands
+// on reads as a point on a scale. Skipped when the person asked for reduced motion.
+function countUp(el) {
+  const m = el && /^(\d+)%/.exec(el.textContent); if (!m || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const end = +m[1], final = el.textContent, t0 = performance.now(), ms = 500 + Math.min(end, 60) * 25;
+  const tier = (v) => (v >= 30 ? "Warning" : v >= 15 ? "Watch" : "Normal");
+  (function step() { // reads the clock itself: the frame timestamp can run on a different clock inside an embedded page
+    const k = Math.max(0, Math.min(1, (performance.now() - t0) / ms)), v = Math.round(end * (1 - (1 - k) ** 3));
+    el.textContent = k < 1 ? `${v}% · ${tier(v)}` : final;
+    if (k < 1) requestAnimationFrame(step);
+  })();
+}
+let swapT; function swapIn() { const h = $("home"); h.classList.remove("swap"); void h.offsetWidth; h.classList.add("swap"); clearTimeout(swapT); swapT = setTimeout(() => h.classList.remove("swap"), 700); }
+function setAudience(a, view = "home") {
+  if (!AUDIENCES[a]) return;
+  S.aud = a; store.set("fd-aud", a); S.role = roleIn(a);
+  paintAudience(); show(view); render(); swapIn();
+}
+function setRole(r) {
+  if (audienceFor(r) !== S.aud) return;
+  S.role = r; store.set(`fd-role-${S.aud}`, r); counter.update(S.level, r); render(); swapIn();
+}
+$("aud").querySelectorAll("button").forEach((b) => (b.onclick = () => setAudience(b.dataset.aud)));
+$("aud").addEventListener("keydown", (e) => arrowKeys(e, "button", (n) => setAudience(n.dataset.aud)));
 $("refresh").onclick = load;
 $("replay").onclick = () => { if (S.scenario) { location.href = "./?replay"; return; } S.replay = !S.replay; $("replay").setAttribute("aria-pressed", String(S.replay)); $("replay").textContent = S.replay ? "Back to live" : "Replay July 2024 storm"; load(); };
-addEventListener("hashchange", () => { const v = location.hash.slice(1); if (TITLES[v] && v !== S.view) show(v); });
+// A link to a screen another group owns (#counter, #forecast) opens that group.
+const ownerOf = (view) => (allowed(view) ? S.aud : Object.keys(AUDIENCES).find((a) => AUDIENCES[a].views.includes(view)));
+addEventListener("hashchange", () => { const v = location.hash.slice(1); if (!TITLES[v] || v === S.view) return; if (allowed(v)) show(v); else setAudience(ownerOf(v), v); });
+// Another tab or phone-sized frame on this device recorded the choice: redraw so every group's screen follows it.
+addEventListener("storage", (e) => { if (e.key === "fd-mornings" && S.data) render(); });
 let resizeT; addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(render, 150); });
 
 // ?reset clears the counter rehearsal and simulated mornings only. Real mornings are never deleted here.
@@ -515,9 +598,13 @@ if (params.has("reset")) {
   store.set("fd-mornings", keep);
   try { localStorage.removeItem("fd-counter"); } catch { /* private mode */ }
 }
-const counter = mountCounter({ panel: $("counterPanel"), say: (m) => ($("message").textContent = m), todayChoice,
+const counter = mountCounter({ panel: $("counterPanel"), say: (m) => ($("message").textContent = m), todayChoice, onChange: () => S.data && renderHome(S.data),
   script: S.scenario && params.get("counter") ? params.get("counter").split(",") : null });
 counter.update(S.level, S.role);
-show(Object.keys(TITLES).includes(location.hash.slice(1)) ? location.hash.slice(1) : "forecast");
+{
+  const v = TITLES[location.hash.slice(1)] ? location.hash.slice(1) : "home";
+  if (!allowed(v)) { S.aud = ownerOf(v); S.role = roleIn(S.aud); }
+  paintAudience(); show(v);
+}
 if (!S.scenario && params.has("replay")) $("replay").click(); else load();
 setInterval(() => { if (!S.replay && !S.scenario && document.visibilityState === "visible") load(); }, 15 * 60 * 1000);
