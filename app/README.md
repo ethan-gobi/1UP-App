@@ -6,9 +6,9 @@ A static web app. No build step, no server, no keys. Host the `app/` folder anyw
 
 The switch at the top picks who is looking. Each group gets its own colour, its own tabs and its own **Today** screen, and sees nothing that belongs to another group. Open a group directly with `?group=organizer`, `?group=visitor` or `?group=staff` (or `?role=marcus` and so on).
 
-- **Organizer** (Aisha the vendor, Marcus the event organizer): how to open the stall today and where things go. Three lines (counter, stock, keep clear, or for events: stalls, gear, what to tell guests) and a sketch of the site. Tabs: Today, Counter.
-- **Visitor** (parent with kids, senior, wheelchair user, someone learning English, group leader): whether there is risk today, what to do, and the ways in and out, including the step-free one. One screen, no tabs.
-- **Staff** (Maya the site lead, Jordan from Evergreen): the opening choice, who to go to for what, and where people are. Tabs: Today, Opening, Roles, Counter, Accuracy.
+- **Organizer** (Aisha the vendor, Marcus the event organizer): how to open the stall today and where things go. Three lines (counter, stock, keep clear, or for events: stalls, gear, what to tell guests) and a sketch of the site. Tabs: Today, Counter, For You (beta).
+- **Visitor** (parent with kids, senior, wheelchair user, someone learning English, group leader): whether there is risk today, what to do, and the ways in and out, including the step-free one. Tabs: Today, For You (beta), Feedback (beta).
+- **Staff** (Maya the site lead, Jordan from Evergreen): the opening choice, who to go to for what, and where people are. Tabs: Today, Opening, Roles, Counter, Accuracy, Feedback (beta).
 
 The Today screens follow Maya's recorded choice, a STOP called at the counter and the measured river. They never show the Flood Desk score before Maya has recorded her first choice. `home.js` builds them from `protocol.js`.
 
@@ -20,6 +20,13 @@ The Today screens follow Maya's recorded choice, a STOP called at the counter an
 - **Accuracy**: held-out scores, the humidity-rule test, the morning decision log with its counts, a 30-day check against the river and a forecast log.
 
 **Replay July 2024 storm** reloads the app with the forecast issued the day before 16 July 2024. Forecast gaps show "forecast unavailable" instead of falling back to the rain that fell.
+
+## Beta screens
+
+- **For You** (`beta.js`): vendors post what their stall is selling today (name, item, price, kind, a line and an optional photo, shrunk to 640 px). Visitors scroll the feed, pick the kinds they like and save posts; picked and saved kinds come first. Six example posts are marked "Example".
+- **Feedback**: visitors rate their Evergreen Brick Works visit, say what they came for, whether they heard about the river in time, the best part and one change. Staff see the average, the share told in time, the top reasons and the latest answers, and can download a CSV.
+
+Both are marked Beta and keep everything in this browser (localStorage). Nothing is sent to Evergreen or to other phones yet.
 
 ## Live data (all free, CORS-enabled)
 

@@ -714,3 +714,61 @@ html,body{overflow-x:clip;max-width:100%}
 
 /* The app always uses the light look, the one in the slides and the video: index.html sets data-theme="light",
    so the dark rules above (:root:not([data-theme=light])) stay off even when the phone is in dark mode. */
+
+/* ---------- Beta: For You feed and visitor feedback (beta.js) ---------- */
+.beta-badge{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:99px;background:linear-gradient(180deg,#fff6c8,#ffd65c);color:#7a4a00;margin-left:auto}
+.tag.beta{background:linear-gradient(180deg,#fff6c8,#ffd65c);border-color:#ffe48a;color:#7a4a00;text-transform:uppercase;letter-spacing:.05em}
+.beta-panel{display:grid;gap:var(--s5)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.chips legend{width:100%;margin-bottom:6px;font-weight:700}
+.chips button,.feed-filter button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.65);font-weight:800;font-size:14px;color:var(--ink);cursor:pointer;transition:background var(--fast) var(--ease),transform var(--fast) var(--ease)}
+.chips button:hover,.feed-filter button:hover{background:rgba(255,255,255,.95)}
+.chips button:active,.feed-filter button:active{transform:scale(.96)}
+.chips button[aria-pressed=true],.chips button[aria-checked=true],.feed-filter button[aria-checked=true]{background:var(--gel);color:#fff;border-color:transparent;text-shadow:0 1px 1px rgba(0,80,130,.35)}
+.feed-filter{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.feed-filter button{flex:none}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s4)}
+.post{display:grid;grid-template-rows:auto 1fr;border-radius:var(--r);overflow:hidden;background:rgba(255,255,255,.78);border:1px solid #fff;box-shadow:0 8px 20px -10px rgba(14,90,140,.35)}
+.post-pic{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 22%,#fff),color-mix(in srgb,var(--k) 55%,#fff))}
+.post-pic svg{width:38%;height:38%;fill:none;stroke:color-mix(in srgb,var(--k) 80%,#000);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.post-pic img{width:100%;height:100%;object-fit:cover}
+.post-kind{position:absolute;left:10px;bottom:10px;color:color-mix(in srgb,var(--k) 75%,#000)}
+.post-ex{position:absolute;right:10px;top:10px}
+.fb-list .post-ex{position:static}
+.post-body{display:grid;gap:6px;padding:var(--s4);align-content:start}
+.post-body h4{margin:0;font-size:18px;line-height:1.2}
+.post-stall{margin:0;font-size:13px;font-weight:800;color:var(--accent)}
+.post-price{margin:0;font-weight:800;font-size:16px}
+.post-body p.muted{margin:0}
+.post-actions{display:flex;gap:8px;margin-top:4px}
+.post-actions .btn{min-height:38px;padding:0 14px;font-size:14px}
+.like svg{width:16px;height:16px}
+.like[aria-pressed=true]{color:#d4243c}
+.like[aria-pressed=true] svg{fill:#d4243c;stroke:#d4243c}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4)}
+.fgrid label{display:grid;gap:6px;font-weight:700;font-size:14px;min-width:0}
+.fgrid .span2{grid-column:1/-1}
+.fgrid input,.fgrid select,.fgrid textarea{font:inherit;color:var(--ink);min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.85);font-weight:500;width:100%;box-sizing:border-box}
+.fgrid textarea{resize:vertical}
+.fgrid input:focus-visible,.fgrid select:focus-visible,.fgrid textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fgrid .file input{padding:8px}
+.form-msg:empty{display:none}
+.compose .btn.primary,.fb-form .btn.primary{justify-self:start}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.faces button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.65);cursor:pointer;font-weight:800;font-size:13px;color:var(--muted);transition:background var(--fast) var(--ease),transform var(--fast) var(--ease)}
+.faces button:active{transform:scale(.95)}
+.faces svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.faces svg circle:not(:first-child){fill:currentColor;stroke:none}
+.faces button[aria-checked=true]{background:var(--gel);color:#fff;border-color:transparent}
+.fb-scores{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fb-scores small{font-size:16px;color:var(--muted);font-weight:700}
+.fb-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.fb-list li{display:grid;gap:4px;padding:var(--s3) var(--s4);border-radius:16px;background:rgba(255,255,255,.6);border:1px solid #fff}
+.fb-list p{margin:0}
+.stars{color:#e8a200;letter-spacing:1px}
+.fb-thanks .btn{justify-self:start}
+@media (max-width:720px){
+  .fgrid,.fb-scores{grid-template-columns:1fr}
+  .faces span{font-size:11px}
+  .tabs .beta-badge{position:absolute;top:2px;right:4px;margin:0;font-size:8px;padding:0 4px}
+}

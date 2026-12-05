@@ -87,8 +87,8 @@ test("every person belongs to exactly one of the three groups", () => {
   for (const r of Object.keys(ROLES)) assert.ok(AUDIENCES[audienceFor(r)].roles.includes(r));
 });
 
-test("visitors get one screen; the opening decision, the forecast and accuracy belong to staff alone", () => {
-  assert.deepEqual(AUDIENCES.visitor.views, ["home"]);
+test("visitors get Today and the beta screens; the opening decision, the forecast and accuracy belong to staff alone", () => {
+  assert.deepEqual(AUDIENCES.visitor.views, ["home", "foryou", "feedback"]); // Today plus the two beta screens
   for (const v of ["forecast", "tasks", "model"]) {
     assert.ok(AUDIENCES.staff.views.includes(v));
     assert.ok(!AUDIENCES.organizer.views.includes(v) && !AUDIENCES.visitor.views.includes(v));
