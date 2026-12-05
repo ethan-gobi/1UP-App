@@ -18,7 +18,7 @@ export const SCENARIOS = {
   "watch-dry": {
     title: "Showers on wet ground",
     story: "Showers forecast on ground that is already wet.",
-    rain: { "2026-06-10": 6, "2026-06-11": 5, "2026-06-13": 11, "2026-06-14": 9 },
+    rain: { "2026-06-10": 6, "2026-06-11": 5, "2026-06-13": 12, "2026-06-14": 10.5 }, // scores 19% with the 15-input model
     flow: () => 4.6,
     official: { status: "Watershed Conditions Statement: Water Safety", source: TRCA, issued: "2026-06-12T15:40", manual: true, enteredAt: "7:05 a.m." },
   },

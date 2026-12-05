@@ -12,8 +12,11 @@
 // different scales (about 0.44 vs 0.22), so a model trained on one would misread the other. The antecedent
 // precipitation index (lapi) stands in for "how soaked the ground already is".
 export const FEATURES_WEATHER = [
-  "lp", "lpn", "lpmax", "lp1", "lp2", "lapi", "melt", "warm", "rhmax", "h80", "rh5pk", "msin", "mcos", "psrng",
+  "lp", "lpn", "lpmax", "lp1", "lp2", "lapi", "melt", "warm", "rhmax", "h80", "rh5pk", "msin", "mcos", "psrng", "sq3",
 ];
+// sq3: square root of the three-day rain total (yesterday + today + tomorrow). The per-day log inputs cannot add
+// days together, so a storm split across midnight looked smaller than it was. Chosen by leave-one-year-out testing on
+// 2000-2019 only (86 -> 104 of 131 events a day ahead at the same false-alarm rate); see model/README.md.
 export const FEATURES_GAUGE = [...FEATURES_WEATHER, "lq1"];
 
 const l1p = (x) => Math.log1p(Math.max(0, x ?? 0));
@@ -33,6 +36,7 @@ export function buildFeatures(rows) {
       rhmax: (r.rhmax ?? 70) / 100, h80: (r.h80 ?? 0) / 24, rh5pk: (r.rh5pk ?? 70) / 100,
       msin: Math.sin((2 * Math.PI * m) / 12), mcos: Math.cos((2 * Math.PI * m) / 12),
       psrng: r.psrng ?? 2,
+      sq3: Math.sqrt(Math.max(0, y1.p ?? 0) + Math.max(0, r.p ?? 0) + Math.max(0, t1 ? t1.p ?? 0 : 0)),
       lq1: y1.q024 != null ? Math.log(0.1 + y1.q024) : null,
       q: r.q024, q1: y1.q024,
     };
