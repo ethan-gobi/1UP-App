@@ -131,11 +131,21 @@ function riverMeter(river, plain) {
     <span class="meter-track" aria-hidden="true"><i style="--f:${frac.toFixed(3)}"></i><em></em></span><span class="meter-mark" aria-hidden="true">high water</span></div>`;
 }
 
-function hero({ situation, kicker, title, line, extra = "" }) {
+// The four levels a morning can sit at, in order. The ladder shows them as steps so a change reads as one step up
+// or down, not a jump. Waiting and checks sit on no step.
+const LADDER = ["usual", "samples", "closed", "stop"];
+const LADDER_LABELS = { visitor: ["Low risk", "Some risk", "Closed", "Leave"], other: ["Open", "Samples", "Closed", "Stop"] };
+export function ladder(situation, aud) {
+  const at = LADDER.indexOf(situation), labels = LADDER_LABELS[aud === "visitor" ? "visitor" : "other"];
+  return `<ol class="ladder" data-at="${at}" aria-label="${at < 0 ? "Level not set yet" : `Level ${at + 1} of 4: ${labels[at]}`}">${labels.map((l, i) =>
+    `<li class="${i <= at ? "on" : ""}${i === at ? " now" : ""}" style="--i:${i}"><i aria-hidden="true"></i><span>${l}</span></li>`).join("")}</ol>`;
+}
+
+function hero({ situation, kicker, title, line, extra = "", aud = "staff" }) {
   return `<section class="card hero" data-tone="${TONE[situation]}">
     <span class="hero-glyph">${GLYPH[situation]}</span>
     <div class="hero-copy"><p class="hero-kicker">${kicker}</p><h2 class="hero-title">${title}</h2><p class="hero-line">${line}</p></div>
-    ${extra}</section>`;
+    ${ladder(situation, aud)}${extra}</section>`;
 }
 
 function chips(aud, role) {
@@ -155,7 +165,7 @@ export function homeHTML(state) {
 
   if (aud === "visitor") {
     const V = VISIT[situation];
-    return hero({ situation, kicker, title: V.title, line: V.line, extra: riverMeter(river, true) })
+    return hero({ situation, kicker, aud, title: V.title, line: V.line, extra: riverMeter(river, true) })
       + chips(aud, role)
       + `<section class="card"><div class="card-head"><h3>What to do</h3><span class="tag">${R.role}</span></div>${steps(personLine(role, situation))}</section>`
       + `<section class="card"><div class="card-head"><h3>Ways in and out</h3></div>${siteMap(aud, situation, role)}</section>`
@@ -166,7 +176,7 @@ export function homeHTML(state) {
     const P = SETUP[situation], E = EVENT_SETUP[situation], vendor = role === "aisha";
     const tiles = [["counter", "On the counter", P.counter], ["stock", "Your stock", P.stock], ["clear", "Keep clear", P.clear]];
     const line = vendor ? P.line : E.stalls;
-    return hero({ situation, kicker, title: P.title, line: recorded ? `${line} Staff chose this at ${recorded.replace(/\.$/, "")}.` : line })
+    return hero({ situation, kicker, aud, title: P.title, line: recorded ? `${line} Staff chose this at ${recorded.replace(/\.$/, "")}.` : line })
       + chips(aud, role)
       + (vendor
         ? `<section class="card"><div class="card-head"><h3>Open your stall</h3></div><ul class="tiles">${tiles.map(([k, h, t]) => `<li><span class="tile-glyph">${GLYPH[k]}</span><span><b>${h}</b>${t}</span></li>`).join("")}</ul></section>
@@ -182,7 +192,7 @@ export function homeHTML(state) {
   const action = situation === "waiting" && isLead ? `<button type="button" class="btn primary wide" data-go="forecast">Record the opening choice ${GLYPH.go}</button>` : "";
   const facts = [recorded ? `Recorded ${recorded}` : null, shown ? `Flood Desk: ${shown}` : null].filter(Boolean);
   const urgent = situation === "stop" ? 2 : situation === "closed" ? 1 : 0;
-  return hero({ situation, kicker, title: T.title, line: T[role],
+  return hero({ situation, kicker, aud, title: T.title, line: T[role],
       extra: (facts.length ? `<ul class="facts">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>` : "") + riverMeter(river, false) + action })
     + chips(aud, role)
     + `<section class="card"><div class="card-head"><h3>Who to go to</h3></div><ul class="contacts">${CONTACTS.map((c, i) => {

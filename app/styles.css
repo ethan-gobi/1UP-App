@@ -690,3 +690,17 @@ body:not([data-aud=staff]) .sim-banner{padding:var(--s2) var(--s4);border-radius
 :root[data-theme=dark] :is(.rail,.aud){background:#0a2c4e}
 /* Never scroll sideways on a phone: a wide pill must wrap, not push the page past the screen edge. */
 html,body{overflow-x:clip;max-width:100%}
+
+/* Level ladder: four steps, filled up to today's level. Each step fills in turn so the level builds up. */
+.ladder{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px 0 0;padding:0;list-style:none}
+.ladder li{display:grid;gap:4px;font-size:12px;font-weight:800;color:var(--muted);text-align:center}
+.ladder li i{display:block;height:8px;border-radius:999px;background:var(--line);position:relative;overflow:hidden}
+.ladder li i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--step);transform:scaleX(0);transform-origin:left}
+.ladder li:nth-child(1){--step:var(--normal)}.ladder li:nth-child(2){--step:var(--watch)}.ladder li:nth-child(3){--step:var(--warning)}.ladder li:nth-child(4){--step:var(--flood)}
+.ladder li.on i::after{transform:none;animation:fillstep 380ms var(--ease) calc(var(--i) * 200ms) backwards}
+.ladder li.now{color:var(--ink)}
+.ladder li.now span{font-weight:900}
+.hero[data-tone=flood] .ladder li{color:inherit;opacity:.8}.hero[data-tone=flood] .ladder li.now{opacity:1}
+.hero[data-tone=flood] .ladder li i{background:rgba(255,255,255,.3)}.hero[data-tone=flood] .ladder li i::after{background:var(--on-tone)}
+@keyframes fillstep{from{transform:scaleX(0)}}
+.meter-track i{transform-origin:left;animation:fillstep 700ms var(--ease) backwards}

@@ -3,7 +3,7 @@ Follows the slide 5 speaking script: Maya records open as usual, reveals Flood D
 the other two phones follow, then she calls STOP.
 Needs no server: the app folder is served to the browser from disk under a made-up address.
 Run from the repo root: python model/nowcast/record_groups.py"""
-import mimetypes, os, re, shutil, subprocess
+import mimetypes, os, re, shutil, subprocess, time
 import imageio_ffmpeg
 from playwright.sync_api import sync_playwright
 
@@ -44,16 +44,22 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={"width": 1920, "height": 1080}, record_video_dir=OUT, record_video_size={"width": 1920, "height": 1080})
     ctx.route(BASE + "**", serve)
     ctx.route(lambda u: not u.startswith(BASE), lambda r: r.abort())  # simulated morning: no network needed
-    pg = ctx.new_page()
+    pg = ctx.new_page(); t_start = time.monotonic()
     pg.goto(BASE + "__stage")
     staff, org, vis = (pg.frame_locator("#" + n) for n in ("staff", "organizer", "visitor"))
     cap = lambda t: pg.evaluate("t => cap(t)", t)
-    wait = lambda ms: pg.wait_for_timeout(int(ms * 0.55))
+    # Smoothness: run everything at half speed (waits doubled, CSS animations at 0.5x, slow eased scrolls), then
+    # speed the capture up 2x. The recorder drops frames with three live phones, so this doubles the frames per second.
+    wait = lambda ms: pg.wait_for_timeout(int(ms * 1.1))
+    cdp = ctx.new_cdp_session(pg); cdp.send("Animation.enable"); cdp.send("Animation.setPlaybackRate", {"playbackRate": 0.5})
     scroll = lambda fr, sel, block="center": fr.locator(sel).first.evaluate("(e, b) => e.scrollIntoView({behavior:'smooth', block:b})", block)
     top = lambda fr: fr.locator("body").evaluate("() => scrollTo({top:0, behavior:'smooth'})")
+    for fr in (staff, org, vis):  # blur behind cards and floating bubbles cost frames and add nothing at this size
+        fr.locator("body").evaluate("() => document.head.insertAdjacentHTML('beforeend', '<style>*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.bubble{display:none}.rail,.aud{background:#f3fbff!important}</style>')")
     staff.locator(".hero-title").wait_for(); org.locator(".hero-title").wait_for(); vis.locator(".hero-title").wait_for()
     wait(1200)
 
+    lead = time.monotonic() - t_start  # seconds of loading before the first caption, cut from the video
     cap("<b>Flood Desk</b>: the real app on a rehearsal morning, one screen per group"); wait(2600)
     cap("Maya checks the official alert, the river gauge and the site"); wait(500)
     staff.locator("[data-go=forecast]").evaluate("e => e.click()"); wait(1300)
@@ -64,7 +70,8 @@ with sync_playwright() as p:
     scroll(staff, ".decide"); wait(600)
     staff.locator("button.choice[data-step='1'][data-choice=usual]").evaluate("e => e.click()"); wait(1500)
     cap("She reveals Flood Desk: <b>19%</b> chance of high flow. Watch starts at 15%."); wait(400)
-    staff.locator("#reveal").evaluate("e => e.click()"); wait(700)
+    scroll(staff, ".open-grid", "start"); wait(1000)
+    staff.locator("#reveal").evaluate("e => e.click()"); wait(1200)
     scroll(staff, ".open-grid", "start"); wait(2300)
     cap("She changes her choice to <b>samples only</b>"); wait(300)
     scroll(staff, "#reason"); wait(500)
@@ -92,7 +99,7 @@ webm = os.path.join(OUT, "group-views.webm"); shutil.move(vid, webm)
 mp4 = os.path.join(OUT, "flood-desk-group-views.mp4")
 ff = imageio_ffmpeg.get_ffmpeg_exe()
 # Three live phones render slower than real time, so the capture runs long. Speed it up to the target length.
-TARGET, TRIM = 30.0, 1.6
+TARGET, TRIM = 30.0, max(0.0, lead - 0.5)
 h, m, sec = re.search(r"Duration: (\d+):(\d+):([\d.]+)", subprocess.run([ff, "-i", webm], capture_output=True, text=True).stderr).groups()
 k = max(1.0, (int(h) * 3600 + int(m) * 60 + float(sec) - TRIM) / TARGET)
 subprocess.run([ff, "-y", "-loglevel", "error", "-ss", str(TRIM), "-i", webm, "-vf", f"setpts=PTS/{k:.3f}", "-r", "30", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",

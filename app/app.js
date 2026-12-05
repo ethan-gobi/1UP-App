@@ -308,8 +308,11 @@ function renderHome(D) {
   const g = D.series.length ? D.series.at(-1) : null;
   const rec = m?.second || m?.first;
   const done = store.get(`fd-done-${D.today}-${S.level}`, {});
+  const situation = situationFor({ choice, level: S.level, stopped: counter.stopped() });
+  const changed = S.situation !== undefined && S.situation !== situation; S.situation = situation;
+  if (changed) queueMicrotask(swapIn); // a new level arrives as a step, not a jump
   $("home").innerHTML = homeHTML({
-    aud: S.aud, role: S.role, situation: situationFor({ choice, level: S.level, stopped: counter.stopped() }),
+    aud: S.aud, role: S.role, situation,
     river: g ? { q: g.q, high: HIGH_WATER } : null, dayLabel: `${dow(D.today)} ${md(D.today)}`,
     recorded: rec ? clock(rec.at) : null,
     shown: m?.forecast ? (m.forecast.p == null ? "unavailable" : `${pct(m.forecast.p)}% · ${LEVELS[m.forecast.level].label}`) : null,
@@ -478,7 +481,7 @@ function renderOpening(D) {
   if ($("reveal")) $("reveal").onclick = () => {
     try {
       saveMorning(D, reveal(morning(D), { p: t?.p ?? null, gap: t?.gap ?? null, level: S.level, issued: D.forecastIssued, river: g ? g.q : null, at: decidedAt(D) }));
-      render();
+      render(); countUp(document.querySelector(".src.fd.shown strong"));
     } catch (e) { err(e); }
   };
   if ($("outSave")) $("outSave").onclick = () => { saveMorning(D, recordOutcome(morning(D), { river: $("outRiver").value, outcome: $("outShop").value || null })); $("message").textContent = "Outcome saved."; render(); };
@@ -556,6 +559,18 @@ function paintAudience() {
   document.querySelector(".rail").classList.toggle("single", views.length < 2);
 }
 // Plays the Today screen's entrance once, only when the group or person changes (not on every refresh).
+// The revealed score climbs from 0 to its value, passing Normal, Watch and Warning on the way, so the level it lands
+// on reads as a point on a scale. Skipped when the person asked for reduced motion.
+function countUp(el) {
+  const m = el && /^(\d+)%/.exec(el.textContent); if (!m || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const end = +m[1], final = el.textContent, t0 = performance.now(), ms = 500 + Math.min(end, 60) * 25;
+  const tier = (v) => (v >= 30 ? "Warning" : v >= 15 ? "Watch" : "Normal");
+  (function step() { // reads the clock itself: the frame timestamp can run on a different clock inside an embedded page
+    const k = Math.max(0, Math.min(1, (performance.now() - t0) / ms)), v = Math.round(end * (1 - (1 - k) ** 3));
+    el.textContent = k < 1 ? `${v}% · ${tier(v)}` : final;
+    if (k < 1) requestAnimationFrame(step);
+  })();
+}
 let swapT; function swapIn() { const h = $("home"); h.classList.remove("swap"); void h.offsetWidth; h.classList.add("swap"); clearTimeout(swapT); swapT = setTimeout(() => h.classList.remove("swap"), 700); }
 function setAudience(a, view = "home") {
   if (!AUDIENCES[a]) return;
