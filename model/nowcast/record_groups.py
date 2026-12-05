@@ -1,5 +1,6 @@
 """Record a ~30 s captioned video of the three group views (Staff, Organizer, Visitor) side by side.
-Maya records the opening choice on the Staff phone and the other two follow; then she calls STOP.
+Follows the slide 5 speaking script: Maya records open as usual, reveals Flood Desk (19%, Watch), changes to samples only,
+the other two phones follow, then she calls STOP.
 Needs no server: the app folder is served to the browser from disk under a made-up address.
 Run from the repo root: python model/nowcast/record_groups.py"""
 import mimetypes, os, re, shutil, subprocess
@@ -10,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(HERE, "..", "..", "app")
 OUT = os.path.join(HERE, "..", "..", "docs", "demo")
 BASE = "http://app.test/"
-Q = "index.html?scenario=stop&reset&"
+Q = "index.html?scenario=watch-dry&reset&"
 STAGE = """<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Nunito;src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000}
 html,body{margin:0;height:100%;overflow:hidden;font-family:Nunito,system-ui,sans-serif;background:linear-gradient(180deg,#8fd8ff,#dff3ff 55%,#cdeeb8)}
@@ -53,38 +54,38 @@ with sync_playwright() as p:
     staff.locator(".hero-title").wait_for(); org.locator(".hero-title").wait_for(); vis.locator(".hero-title").wait_for()
     wait(1200)
 
-    cap("<b>Flood Desk</b>: one morning, three views. Everyone waits for staff's choice."); wait(3000)
-    cap("Staff: Maya checks the site and records her choice"); wait(600)
-    staff.locator("[data-go=forecast]").evaluate("e => e.click()"); wait(900)
+    cap("<b>Flood Desk</b>: the real app on a rehearsal morning, one screen per group"); wait(2600)
+    cap("Maya checks the official alert, the river gauge and the site"); wait(500)
+    staff.locator("[data-go=forecast]").evaluate("e => e.click()"); wait(1300)
     scroll(staff, ".sitecheck"); wait(700)
     for i in range(4):
-        staff.locator(".sc").nth(i).evaluate("e => e.click()"); wait(200)
-    scroll(staff, ".decide"); wait(500)
-    staff.locator("button.choice[data-step='1'][data-choice=samples]").evaluate("e => e.click()"); wait(900)
-    cap("Only then does she see Flood Desk's river-risk score"); wait(400)
+        staff.locator(".sc").nth(i).evaluate("e => e.click()"); wait(250)
+    cap("Then she records her own choice: <b>open as usual</b>"); wait(400)
+    scroll(staff, ".decide"); wait(600)
+    staff.locator("button.choice[data-step='1'][data-choice=usual]").evaluate("e => e.click()"); wait(1500)
+    cap("She reveals Flood Desk: <b>19%</b> chance of high flow. Watch starts at 15%."); wait(400)
     staff.locator("#reveal").evaluate("e => e.click()"); wait(700)
-    scroll(staff, ".open-grid", "start"); wait(1700)
+    scroll(staff, ".open-grid", "start"); wait(2300)
+    cap("She changes her choice to <b>samples only</b>"); wait(300)
     scroll(staff, "#reason"); wait(500)
-    staff.locator("#reason").type("Flood Desk agrees: samples only", delay=6); wait(300)
-    staff.locator("button.choice[data-step='2'][data-choice=samples]").evaluate("e => e.click()"); wait(500)
-    staff.locator("#tab-home").evaluate("e => e.click()"); top(staff)
-    cap("Her choice reaches every screen: <b>open with samples</b>"); wait(2600)
+    staff.locator("#reason").type("Watch: samples only", delay=6); wait(300)
+    staff.locator("button.choice[data-step='2'][data-choice=samples]").evaluate("e => e.click()"); wait(600)
+    staff.locator("#tab-home").evaluate("e => e.click()"); top(staff); wait(1500)
 
-    cap("Organizer: how to open the stall and where things go"); wait(500)
-    scroll(org, ".tiles"); wait(1700); scroll(org, ".sitemap"); wait(1900)
-    cap("Visitor: is there risk, what to do, the ways in and out"); wait(500)
-    vis.locator("[data-role=sam]").evaluate("e => e.click()"); wait(1100); scroll(vis, ".sitemap"); wait(2000)
-    cap("Staff: who to go to for what"); wait(400)
-    scroll(staff, ".contacts", "start"); wait(2300)
+    cap("Vendors see it at once: one sample of each kind out, the rest stays dry"); wait(500)
+    scroll(org, ".tiles"); wait(1500); scroll(org, ".sitemap"); wait(1500)
+    cap("Visitors see the risk and the ways in and out"); wait(500)
+    scroll(vis, ".sitemap"); wait(2000)
 
-    top(org); top(vis); top(staff)
-    cap("The river keeps rising. Maya calls <b>STOP</b>."); wait(900)
+    top(org); top(vis)
+    cap("If it gets worse, Maya calls <b>STOP</b>"); wait(700)
     staff.locator("#tab-counter").evaluate("e => e.click()"); wait(700)
     staff.locator("#setup").evaluate("e => e.click()"); wait(700)
     staff.locator("#stopBtn").evaluate("e => e.click()"); wait(900)
-    staff.locator("#tab-home").evaluate("e => e.click()"); top(staff); wait(1200)
-    cap("Every group sees what to do next, and nothing else"); wait(900)
-    scroll(vis, ".sitemap"); scroll(org, ".tiles"); wait(3000)
+    staff.locator("#tab-home").evaluate("e => e.click()"); top(staff); wait(1300)
+    cap("A named guide walks visitors to the exit staff checked that morning"); wait(700)
+    vis.locator("[data-role=sam]").evaluate("e => e.click()"); wait(700)
+    scroll(vis, ".sitemap"); scroll(staff, ".contacts", "start"); wait(3200)
     vid = pg.video.path(); ctx.close(); b.close()
 
 webm = os.path.join(OUT, "group-views.webm"); shutil.move(vid, webm)
