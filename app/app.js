@@ -1,4 +1,5 @@
 import { buildFeatures, dailyFromHourly, score } from "./flood-model.js";
+import { mountFeed, mountFeedback } from "./beta.js";
 import { ROLES, LEVELS, TASKS, GROUPS, MOMENTS, AUDIENCES, audienceFor, situationFor, momentFor, levelFor } from "./protocol.js";
 import { homeHTML, homeEmpty } from "./home.js";
 import { mountCounter } from "./counter.js";
@@ -525,7 +526,7 @@ function renderMornings() {
 }
 
 // ---------- navigation, groups & roles ----------
-const TITLES = { home: "Today", forecast: "Before opening", tasks: "Who does what", counter: "Counter rehearsal", model: "Forecast accuracy" };
+const TITLES = { home: "Today", forecast: "Before opening", tasks: "Who does what", counter: "Counter rehearsal", model: "Forecast accuracy", foryou: "For You (Beta)", feedback: "Visitor feedback (Beta)" };
 const allowed = (view) => AUDIENCES[S.aud].views.includes(view);
 function show(view) {
   if (!allowed(view)) view = "home";
@@ -535,6 +536,8 @@ function show(view) {
   $("viewTitle").textContent = view === "home" ? AUDIENCES[S.aud].title : TITLES[view];
   try { if (location.hash !== `#${view}`) history.replaceState(null, "", location.pathname + location.search + `#${view}`); } catch { /* embedded preview */ }
   if (view === "forecast" || view === "model") render(); // charts need visible size
+  if (view === "foryou") feed.render(S.aud);
+  if (view === "feedback") feedback.render(S.aud);
   if (view !== "home") scrollTo({ top: 0 });
 }
 // Arrow keys move through a row of tabs or radio buttons and pick the one they land on.
@@ -598,6 +601,8 @@ if (params.has("reset")) {
   store.set("fd-mornings", keep);
   try { localStorage.removeItem("fd-counter"); } catch { /* private mode */ }
 }
+const feed = mountFeed({ panel: $("feedPanel"), say: (m) => ($("message").textContent = m) });
+const feedback = mountFeedback({ panel: $("feedbackPanel"), say: (m) => ($("message").textContent = m) });
 const counter = mountCounter({ panel: $("counterPanel"), say: (m) => ($("message").textContent = m), todayChoice, onChange: () => S.data && renderHome(S.data),
   script: S.scenario && params.get("counter") ? params.get("counter").split(",") : null });
 counter.update(S.level, S.role);

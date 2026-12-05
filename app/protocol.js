@@ -87,9 +87,9 @@ export const GROUPS = [
 //   Organizer: how to open the stall and where things go.   Visitor: is there risk, and the ways in and out.
 //   Staff: the opening choice and who to go to.
 export const AUDIENCES = {
-  organizer: { label: "Organizer", title: "Your stall today", roles: ["aisha", "marcus"], views: ["home", "counter"] },
-  visitor: { label: "Visitor", title: "Your visit today", roles: ["daniel", "rose", "sam", "lin", "priya"], views: ["home"] },
-  staff: { label: "Staff", title: "Your shift today", roles: ["maya", "jordan"], views: ["home", "forecast", "tasks", "counter", "model"] },
+  organizer: { label: "Organizer", title: "Your stall today", roles: ["aisha", "marcus"], views: ["home", "counter", "foryou"] },
+  visitor: { label: "Visitor", title: "Your visit today", roles: ["daniel", "rose", "sam", "lin", "priya"], views: ["home", "foryou", "feedback"] },
+  staff: { label: "Staff", title: "Your shift today", roles: ["maya", "jordan"], views: ["home", "forecast", "tasks", "counter", "model", "feedback"] },
 };
 export const audienceFor = (role) => Object.keys(AUDIENCES).find((a) => AUDIENCES[a].roles.includes(role)) || null;
 
