@@ -640,3 +640,51 @@ body:not([data-aud=staff]) .sim-banner{padding:var(--s2) var(--s4);border-radius
 :root[data-theme=dark]{background:#11523f}
 :root[data-theme=dark] .tag,:root[data-theme=dark] .who-chips button:not([aria-checked=true]),:root[data-theme=dark] .facts li{background:rgba(180,230,255,.12);border-color:rgba(180,230,255,.22)}
 .hero[data-tone=flood] .facts li{background:rgba(255,255,255,.22);border-color:transparent;color:inherit}
+
+/* Dark theme: the light Aero layer paints white glass on buttons, fields and pills. Tint them for dark instead. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--normal-soft:rgba(126,240,138,.16);--watch-soft:rgba(255,201,74,.16);--warning-soft:rgba(255,154,85,.18);--flood-soft:rgba(255,116,132,.18);--recovery-soft:rgba(176,168,255,.18)}
+  :root:not([data-theme=light]) .btn.quiet{background:rgba(180,230,255,.12);border-color:rgba(180,230,255,.28);box-shadow:inset 0 1px 0 rgba(180,235,255,.18);color:var(--ink)}
+  :root:not([data-theme=light]) .btn.quiet:hover:not(:disabled){background:rgba(180,230,255,.2);border-color:rgba(180,230,255,.45)}
+  :root:not([data-theme=light]) .btn.quiet[aria-pressed=true]{background:rgba(255,201,74,.2);border-color:var(--watch);color:var(--watch)}
+  :root:not([data-theme=light]) :is(.who select,.mobile-role select,.field input,.field select,.cmp input,.cmp select){background:rgba(4,26,51,.55);border-color:rgba(180,230,255,.3);box-shadow:none;color:var(--ink)}
+  :root:not([data-theme=light]) :is(.needs li,.drivers li,.ticket,.day.today,.bar,.speech){background:rgba(180,230,255,.12);border-color:rgba(180,230,255,.22);box-shadow:none}
+  :root:not([data-theme=light]) .steps li:not(.done)::before{background:rgba(180,230,255,.16)}
+  :root:not([data-theme=light]) .task input:not(:checked){background:rgba(4,26,51,.5);border-color:rgba(180,230,255,.45)}
+  :root:not([data-theme=light]) .tabs button:not([aria-selected=true]):hover{background:rgba(180,230,255,.14)}
+  :root:not([data-theme=light]) :is(.meter-track,.dial .track){background:rgba(180,230,255,.2);stroke:rgba(180,230,255,.2)}
+  :root:not([data-theme=light]) h1{text-shadow:none}
+  :root:not([data-theme=light]) .note{border-top-color:var(--line)}
+}
+:root[data-theme=dark]{--normal-soft:rgba(126,240,138,.16);--watch-soft:rgba(255,201,74,.16);--warning-soft:rgba(255,154,85,.18);--flood-soft:rgba(255,116,132,.18);--recovery-soft:rgba(176,168,255,.18)}
+:root[data-theme=dark] .btn.quiet{background:rgba(180,230,255,.12);border-color:rgba(180,230,255,.28);box-shadow:inset 0 1px 0 rgba(180,235,255,.18);color:var(--ink)}
+:root[data-theme=dark] .btn.quiet:hover:not(:disabled){background:rgba(180,230,255,.2);border-color:rgba(180,230,255,.45)}
+:root[data-theme=dark] .btn.quiet[aria-pressed=true]{background:rgba(255,201,74,.2);border-color:var(--watch);color:var(--watch)}
+:root[data-theme=dark] :is(.who select,.mobile-role select,.field input,.field select,.cmp input,.cmp select){background:rgba(4,26,51,.55);border-color:rgba(180,230,255,.3);box-shadow:none;color:var(--ink)}
+:root[data-theme=dark] :is(.needs li,.drivers li,.ticket,.day.today,.bar,.speech){background:rgba(180,230,255,.12);border-color:rgba(180,230,255,.22);box-shadow:none}
+:root[data-theme=dark] .steps li:not(.done)::before{background:rgba(180,230,255,.16)}
+:root[data-theme=dark] .task input:not(:checked){background:rgba(4,26,51,.5);border-color:rgba(180,230,255,.45)}
+:root[data-theme=dark] .tabs button:not([aria-selected=true]):hover{background:rgba(180,230,255,.14)}
+:root[data-theme=dark] :is(.meter-track,.dial .track){background:rgba(180,230,255,.2);stroke:rgba(180,230,255,.2)}
+:root[data-theme=dark] h1{text-shadow:none}
+:root[data-theme=dark] .note{border-top-color:var(--line)}
+.rec{display:inline-block;margin-left:0}
+/* Dark background: one still gradient on the fixed sky layer (a fixed body gradient repaints while scrolling on phones), no blur behind cards, dim bubbles. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){background:#0c3a4c;--glass:linear-gradient(180deg,rgba(30,84,134,.9) 0%,rgba(14,52,90,.9) 50%,rgba(11,44,78,.92) 100%);--shadow:0 10px 24px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(180,235,255,.22)}
+  :root:not([data-theme=light]) body{background:#0c3a4c}
+  :root:not([data-theme=light]) .sky{background:linear-gradient(180deg,#041a33 0%,#0a3358 50%,#0c3a4c 100%)}
+  :root:not([data-theme=light]) .cloud{display:none}
+  :root:not([data-theme=light]) .hill{filter:none;opacity:.5;background:radial-gradient(ellipse at 50% 20%,#1c6a52,#12503f 60%,#0c3a30)}
+  :root:not([data-theme=light]) .bubble{background:radial-gradient(circle at 32% 28%,rgba(200,240,255,.5) 0 10%,rgba(150,225,255,.08) 24%,rgba(150,225,255,.05) 60%,rgba(200,240,255,.2) 100%);border-color:rgba(180,235,255,.25);box-shadow:none;opacity:.45}
+  :root:not([data-theme=light]) *{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+:root[data-theme=dark]{background:#0c3a4c;--glass:linear-gradient(180deg,rgba(30,84,134,.9) 0%,rgba(14,52,90,.9) 50%,rgba(11,44,78,.92) 100%);--shadow:0 10px 24px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(180,235,255,.22)}
+:root[data-theme=dark] body{background:#0c3a4c}
+:root[data-theme=dark] .sky{background:linear-gradient(180deg,#041a33 0%,#0a3358 50%,#0c3a4c 100%)}
+:root[data-theme=dark] .cloud{display:none}
+:root[data-theme=dark] .hill{filter:none;opacity:.5;background:radial-gradient(ellipse at 50% 20%,#1c6a52,#12503f 60%,#0c3a30)}
+:root[data-theme=dark] .bubble{background:radial-gradient(circle at 32% 28%,rgba(200,240,255,.5) 0 10%,rgba(150,225,255,.08) 24%,rgba(150,225,255,.05) 60%,rgba(200,240,255,.2) 100%);border-color:rgba(180,235,255,.25);box-shadow:none;opacity:.45}
+:root[data-theme=dark] *{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.rail,.aud){background:#0a2c4e}}
+:root[data-theme=dark] :is(.rail,.aud){background:#0a2c4e}
