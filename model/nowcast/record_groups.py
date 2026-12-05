@@ -1,4 +1,4 @@
-"""Record a ~26 s captioned video of the three group views (Staff, Organizer, Visitor) side by side.
+"""Record a ~20 s captioned video of the three group views (Staff, Organizer, Visitor) side by side.
 Maya records the opening choice on the Staff phone and the other two follow; then she calls STOP.
 Needs no server: the app folder is served to the browser from disk under a made-up address.
 Run from the repo root: python model/nowcast/record_groups.py"""
@@ -91,7 +91,7 @@ webm = os.path.join(OUT, "group-views.webm"); shutil.move(vid, webm)
 mp4 = os.path.join(OUT, "flood-desk-group-views.mp4")
 ff = imageio_ffmpeg.get_ffmpeg_exe()
 # Three live phones render slower than real time, so the capture runs long. Speed it up to the target length.
-TARGET, TRIM = 26.0, 1.6
+TARGET, TRIM = 20.0, 1.6
 h, m, sec = re.search(r"Duration: (\d+):(\d+):([\d.]+)", subprocess.run([ff, "-i", webm], capture_output=True, text=True).stderr).groups()
 k = max(1.0, (int(h) * 3600 + int(m) * 60 + float(sec) - TRIM) / TARGET)
 subprocess.run([ff, "-y", "-loglevel", "error", "-ss", str(TRIM), "-i", webm, "-vf", f"setpts=PTS/{k:.3f}", "-r", "30", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
