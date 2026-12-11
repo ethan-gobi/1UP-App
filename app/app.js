@@ -140,7 +140,7 @@ async function load() {
     $("asOf").textContent = "Could not reach the weather service. Use official information and the site check, then press refresh.";
     $("headline").textContent = "No live data right now";
     $("levelName").textContent = "Unknown";
-    renderOpening(null); $("home").innerHTML = homeEmpty(S.aud);
+    renderOpening(null); $("home").removeAttribute("aria-busy"); $("home").innerHTML = homeEmpty(S.aud);
   } finally { setBusy(false); }
 }
 
@@ -189,7 +189,7 @@ function renderForecast(D) {
   }[lv];
   $("headline").textContent = head;
   $("speech").textContent = {
-    normal: "All calm in the valley today. Go enjoy the market!",
+    normal: nextAlert ? "Calm today, but rain is on the way later this week. Keep an eye on it." : "All calm in the valley today. Go enjoy the market!",
     watch: "Ooh, clouds are gathering. Samples on the counter might be the smart move.",
     warning: "Eek! Big rain is possible. Maya decides: samples only, or closed.",
     flood: "The river is up! Leave the stock and follow the guide to the exit.",
@@ -236,7 +236,7 @@ function renderForecast(D) {
     $("gaugeTag").textContent = D.simulated ? "Simulated" : "Live";
     const wk = D.series.filter((x) => x.t > D.nowMs - 7 * 864e5);
     const peak = Math.max(...wk.map((x) => x.q));
-    $("flowSub").textContent = `Measured separately from the forecast. High-water line is ${HIGH_WATER} m³/s as a daily average. Peak in the last 7 days: ${peak.toFixed(1)} m³/s. Latest reading ${clock(D.series.at(-1).t)} Toronto time. Water Survey of Canada gauge 02HC024.`;
+    $("flowSub").textContent = `Measured separately from the forecast. High-water line is ${HIGH_WATER} m³/s as a daily average. Highest single reading in the last 7 days: ${peak.toFixed(1)} m³/s (daily averages run lower). Latest reading ${clock(D.series.at(-1).t)} Toronto time. Water Survey of Canada gauge 02HC024.`;
     lineChart($("gaugeChart"), wk.map((x) => [x.t.getTime(), x.q]), { thr: HIGH_WATER, thrLabel: "High-water line" });
   } else {
     $("flowNow").textContent = "–"; $("gaugeTag").textContent = D.live ? "Offline" : "Replay";
@@ -311,12 +311,15 @@ function renderHome(D) {
   const situation = situationFor({ choice, level: S.level, stopped: counter.stopped() });
   const changed = S.situation !== undefined && S.situation !== situation; S.situation = situation;
   if (changed) queueMicrotask(swapIn); // a new level arrives as a step, not a jump
+  $("home").removeAttribute("aria-busy");
   $("home").innerHTML = homeHTML({
     aud: S.aud, role: S.role, situation,
     river: g ? { q: g.q, high: HIGH_WATER } : null, dayLabel: `${dow(D.today)} ${md(D.today)}`,
     recorded: rec ? clock(rec.at) : null,
     shown: m?.forecast ? (m.forecast.p == null ? "unavailable" : `${pct(m.forecast.p)}% · ${LEVELS[m.forecast.level].label}`) : null,
     tasksLeft: m?.forecast ? tasksFor(S.level, S.role, D.today).filter((_, i) => !done[`${S.role}-${i}`]).length : 0,
+    outlook: m?.forecast ? D.days.filter((d) => d.date > D.today && d.date <= addDays(D.today, 3) && d.p != null && d.p >= S.model.tiers.watch)
+      .map((d) => ({ day: dow(d.date, "long"), label: LEVELS[levelFor(d.p, S.model.tiers)].label })) : null,
   });
   $("home").querySelectorAll("[data-role]").forEach((b) => (b.onclick = () => setRole(b.dataset.role)));
   $("home").querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => show(b.dataset.go)));
@@ -385,7 +388,7 @@ function renderModel(D) {
   const top = past.reduce((a, d) => (d.p > (a?.p ?? -1) ? d : a), null);
   const rv = past.filter((d) => d.river != null), peak = rv.reduce((a, d) => (d.river > (a?.river ?? -1) ? d : a), null);
   $("hindcastNote").textContent = D.live
-    ? `Bars: the model's score for each day using measured rain (red when the river crossed the line that day or the next). Line: the river's daily average. Highest score: ${top ? `${pct(top.p)}% on ${md(top.date)}` : "n/a"}. ${peak ? `River peak: ${peak.river.toFixed(1)} m³/s on ${md(peak.date)}.` : "River readings unavailable."}`
+    ? `Bars: the model's score for each day using measured rain (red when the river crossed the line that day or the next). Line: the river's daily average. Highest score: ${top ? `${pct(top.p)}% on ${md(top.date)}` : "n/a"}. ${peak ? `Highest daily average: ${peak.river.toFixed(1)} m³/s on ${md(peak.date)}.` : "River readings unavailable."}`
     : D.simulated ? "Simulated: bars show the model's score for the made-up weeks before this rehearsal morning." : "Replay: bars show the model's score for the weeks before the 16 July 2024 storm.";
 
   renderMornings(D);
@@ -576,6 +579,7 @@ function setAudience(a, view = "home") {
   if (!AUDIENCES[a]) return;
   S.aud = a; store.set("fd-aud", a); S.role = roleIn(a);
   paintAudience(); show(view); render(); swapIn();
+  scrollTo({ top: 0 }); // a new group starts at the top of its own screen
 }
 function setRole(r) {
   if (audienceFor(r) !== S.aud) return;
@@ -584,7 +588,7 @@ function setRole(r) {
 $("aud").querySelectorAll("button").forEach((b) => (b.onclick = () => setAudience(b.dataset.aud)));
 $("aud").addEventListener("keydown", (e) => arrowKeys(e, "button", (n) => setAudience(n.dataset.aud)));
 $("refresh").onclick = load;
-$("replay").onclick = () => { if (S.scenario) { location.href = "./?replay"; return; } S.replay = !S.replay; $("replay").setAttribute("aria-pressed", String(S.replay)); $("replay").textContent = S.replay ? "Back to live" : "Replay July 2024 storm"; load(); };
+$("replay").onclick = () => { if (S.scenario) { location.href = "./?replay"; return; } S.replay = !S.replay; $("replay").setAttribute("aria-pressed", String(S.replay)); $("replay").textContent = S.replay ? "Back to live" : "Try the morning of 16 July 2024"; load(); };
 // A link to a screen another group owns (#counter, #forecast) opens that group.
 const ownerOf = (view) => (allowed(view) ? S.aud : Object.keys(AUDIENCES).find((a) => AUDIENCES[a].views.includes(view)));
 addEventListener("hashchange", () => { const v = location.hash.slice(1); if (!TITLES[v] || v === S.view) return; if (allowed(v)) show(v); else setAudience(ownerOf(v), v); });

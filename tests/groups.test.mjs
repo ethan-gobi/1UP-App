@@ -162,3 +162,20 @@ test("when selling stops, visitors are told to leave and the way in is shut on t
   assert.match(html, /step-free exit/);
   assert.match(screen("organizer", "aisha", "stop"), /Nobody goes back/);
 });
+
+test("vendors and events see the days ahead only after staff have checked this morning's forecast", () => {
+  const base = { aud: "organizer", role: "aisha", situation: "usual", dayLabel: "Fri Dec 11" };
+  assert.match(homeHTML({ ...base, outlook: null }), /Shared here once staff have checked/);
+  const ahead = homeHTML({ ...base, outlook: [{ day: "Sunday", label: "Watch" }, { day: "Monday", label: "Warning" }] });
+  assert.match(ahead, /<b>Sunday<\/b><span>Watch<\/span>/);
+  assert.match(ahead, /<b>Monday<\/b><span>Warning<\/span>/);
+  assert.match(homeHTML({ ...base, outlook: [] }), /No higher river risk in the next 3 days/);
+  assert.match(homeHTML({ ...base, role: "marcus", outlook: [] }), /Looking ahead/);
+  assert.doesNotMatch(homeHTML({ aud: "visitor", role: "daniel", situation: "usual" }), /Looking ahead/);
+  assert.doesNotMatch(homeHTML({ aud: "staff", role: "maya", situation: "waiting" }), /Looking ahead/);
+});
+
+test("before staff choose, the level ladder says no level is set yet", () => {
+  assert.match(homeHTML({ aud: "staff", role: "maya", situation: "waiting" }), /No level yet/);
+  assert.doesNotMatch(homeHTML({ aud: "staff", role: "maya", situation: "usual" }), /No level yet/);
+});

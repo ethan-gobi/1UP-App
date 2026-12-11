@@ -78,11 +78,11 @@ export function siteMap(aud, situation, role) {
       + (shut ? `<g class="m-noentry"><circle cx="120" cy="30" r="11"/><line x1="113" y1="30" x2="127" y2="30"/></g><text class="m-label" x="137" y="34">${stop ? "No way in" : "Closed"}</text>`
         : arrow(120, 14, 120, 47, "in") + `<text class="m-label in" x="130" y="30">Way in</text>`)
       + `<g class="${access ? "dim" : ""}">${arrow(74, 100, 30, 100, "out")}<text class="m-label out" x="26" y="90">Way out</text></g>`
-      + arrow(246, 100, 292, 100, "out") + `<text class="m-label out" x="316" y="86" text-anchor="end">Step-free way out</text>`
+      + `<g class="m-arrow out free"><line x1="246" y1="100" x2="292" y2="100"/></g>` + arrow(292, 100, 292, 66, "out free") + `<text class="m-label out" x="316" y="122" text-anchor="end">Step-free</text><text class="m-label out" x="316" y="137" text-anchor="end">way out</text>`
       + `<g class="m-meet${group || stop ? " on" : ""}"><circle cx="292" cy="32" r="10.5"/><path d="M289 38V26l7 3-7 3"/></g><text class="m-label" x="316" y="58" text-anchor="end">Meeting point</text>`
       + low(situation === "usual" ? "Low ground" : "Low ground: keep out");
-    legend = [["in", "Way in"], ["out", "Way out"], ["out", "Step-free way out"], ["meet", "Meeting point"], ["low", "Low ground, floods first"]];
-    alt = `Sketch of the Garden Market. ${shut ? "The way in is closed." : "The way in is at the top."} One way out on the left and a step-free way out on the right. The meeting point is on high ground at the top right. The low ground by the river floods first.`;
+    legend = [["in", "Way in"], ["out", "Way out"], ["free", "Step-free way out, to the meeting point"], ["meet", "Meeting point"], ["low", "Low ground, floods first"]];
+    alt = `Sketch of the Garden Market. ${shut ? "The way in is closed." : "The way in is at the top."} One way out on the left and a step-free way out on the right that leads up to the meeting point. The meeting point is on high ground at the top right. The low ground by the river floods first.`;
   } else if (aud === "organizer" && role === "marcus") {
     // Event stalls: on the high side whenever staff are on watch; nothing on the low side unless it is a normal day.
     const up = situation === "usual" || situation === "samples", ghost = !up && !stop;
@@ -127,18 +127,19 @@ function riverMeter(river, plain) {
   if (!river) return "";
   const { q, high } = river, frac = Math.max(0.04, Math.min(1, q / (high * 1.25)));
   const word = q >= high ? "high" : q >= high / 2 ? "rising" : "low";
-  return `<div class="meter" data-river="${word}"><span class="meter-label">River now: <b>${word}</b>${plain ? "" : ` <span class="muted">${q.toFixed(1)} m³/s, line at ${high}</span>`}</span>
+  return `<div class="meter" data-river="${word}"><span class="meter-label">River now: <b>${word}</b>${plain ? "" : ` <span class="muted">${q.toFixed(1)} m³/s, high-water line ${high}</span>`}</span>
     <span class="meter-track" aria-hidden="true"><i style="--f:${frac.toFixed(3)}"></i><em></em></span><span class="meter-mark" aria-hidden="true">high water</span></div>`;
 }
 
 // The four levels a morning can sit at, in order. The ladder shows them as steps so a change reads as one step up
 // or down, not a jump. Waiting and checks sit on no step.
 const LADDER = ["usual", "samples", "closed", "stop"];
-const LADDER_LABELS = { visitor: ["Low risk", "Some risk", "Closed", "Leave"], other: ["Open", "Samples", "Closed", "Stop"] };
+const LADDER_LABELS = { visitor: ["Low risk", "Some risk", "Closed", "Leave now"], other: ["Open", "Samples", "Closed", "STOP"] };
 export function ladder(situation, aud) {
   const at = LADDER.indexOf(situation), labels = LADDER_LABELS[aud === "visitor" ? "visitor" : "other"];
   return `<ol class="ladder" data-at="${at}" aria-label="${at < 0 ? "Level not set yet" : `Level ${at + 1} of 4: ${labels[at]}`}">${labels.map((l, i) =>
-    `<li class="${i <= at ? "on" : ""}${i === at ? " now" : ""}" style="--i:${i}"><i aria-hidden="true"></i><span>${l}</span></li>`).join("")}</ol>`;
+    `<li class="${i <= at ? "on" : ""}${i === at ? " now" : ""}" style="--i:${i}"><i aria-hidden="true"></i><span>${l}</span></li>`).join("")}</ol>`
+    + (at < 0 ? `<p class="ladder-note" aria-hidden="true">No level yet. Staff set it before opening.</p>` : "");
 }
 
 function hero({ situation, kicker, title, line, extra = "", aud = "staff" }) {
@@ -157,9 +158,22 @@ function chips(aud, role) {
 const steps = (text) => `<ol class="bigsteps">${sentences(text).map((s, i) => `<li><span class="n" aria-hidden="true">${i + 1}</span><span>${s}</span></li>`).join("")}</ol>`;
 
 // ---------- the screen ----------
-// state: { aud, role, situation, river: {q, high}|null, dayLabel, recorded: "7:35 a.m."|null, shown: "22% · Watch"|null, tasksLeft }
+// The days ahead, for vendors and events. Only shared once staff have recorded this morning's choice, so the
+// Flood Desk score still never reaches anyone before the site lead's blind first choice.
+// outlook: null (not shared yet) or [{ day: "Sunday", label: "Watch" }, ...] (empty: nothing in the next 3 days)
+function outlookCard(outlook) {
+  const body = outlook == null
+    ? `<p class="muted">Shared here once staff have checked this morning's forecast.</p>`
+    : outlook.length
+      ? `<ul class="outlook">${outlook.map((d) => `<li data-l="${d.label.toLowerCase()}"><b>${d.day}</b><span>${d.label}</span></li>`).join("")}</ul>
+         <p class="muted small">A higher river risk is forecast. Plan to keep stock off the bottom shelf and the low ground. Staff confirm the real choice each morning.</p>`
+      : `<p class="muted">No higher river risk in the next 3 days.</p>`;
+  return `<section class="card"><div class="card-head"><h3>Looking ahead</h3><span class="tag">Next 3 days</span></div>${body}</section>`;
+}
+
+// state: { aud, role, situation, river: {q, high}|null, dayLabel, recorded: "7:35 a.m."|null, shown: "22% · Watch"|null, tasksLeft, outlook }
 export function homeHTML(state) {
-  const { aud, role, situation, river = null, dayLabel = "", recorded = null, shown = null, tasksLeft = 0 } = state;
+  const { aud, role, situation, river = null, dayLabel = "", recorded = null, shown = null, tasksLeft = 0, outlook = null } = state;
   const R = ROLES[role], kicker = `Garden Market${dayLabel ? ` · ${dayLabel}` : ""}`;
   const foot = `<p class="home-foot">Rehearsal only. Evergreen staff make every real announcement.</p>`;
 
@@ -178,6 +192,7 @@ export function homeHTML(state) {
     const line = vendor ? P.line : E.stalls;
     return hero({ situation, kicker, aud, title: P.title, line: recorded ? `${line} Staff chose this at ${recorded.replace(/\.$/, "")}.` : line })
       + chips(aud, role)
+      + outlookCard(outlook)
       + (vendor
         ? `<section class="card"><div class="card-head"><h3>Open your stall</h3></div><ul class="tiles">${tiles.map(([k, h, t]) => `<li><span class="tile-glyph">${GLYPH[k]}</span><span><b>${h}</b>${t}</span></li>`).join("")}</ul></section>
            <section class="card"><div class="card-head"><h3>Where things go</h3></div>${siteMap(aud, situation, role)}
