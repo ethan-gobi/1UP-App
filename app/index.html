@@ -66,8 +66,8 @@
           <h1 id="viewTitle">Today</h1>
         </div>
         <div class="top-actions">
-          <button class="btn quiet staff-only" id="replay" type="button" aria-pressed="false">Replay July 2024 storm</button>
-          <a class="btn quiet staff-only" href="replay.html" id="stormReplay">Storm replay, minute by minute</a>
+          <button class="btn quiet staff-only" id="replay" type="button" aria-pressed="false" title="Runs the Opening screen on the forecast issued the day before the storm">Try the morning of 16 July 2024</button>
+          <a class="btn quiet staff-only" href="replay.html" id="stormReplay" title="Plays the storm from the river gauge, 15 minutes at a time">Watch the storm unfold</a>
           <button class="btn quiet icon" id="refresh" type="button" aria-label="Refresh data">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
         </div>
@@ -77,7 +77,7 @@
     <p class="sim-banner" id="simBanner" hidden></p>
     <!-- TODAY: one screen per group, drawn by renderHome() -->
     <section class="view" id="view-home" role="tabpanel" aria-labelledby="tab-home">
-      <div class="home" id="home"></div>
+      <div class="home" id="home" aria-busy="true"><div class="card skel skel-hero"></div><div class="card skel"></div><div class="card skel"></div></div>
     </section>
 
     <!-- FORECAST -->
@@ -183,7 +183,7 @@
         <div class="scores">
           <div><strong>17 of 20</strong><span>high-water events in 2020 to 2023 reached Watch a full day ahead, if tomorrow's rain is known. 4 in 5 across 220 events since 1990.</span></div>
           <div><strong>15 of 22</strong><span>reached Watch a day ahead in 2024 to 2026 using the real forecasts issued at the time (four weather models averaged). 20 of 22 by the day itself.</span></div>
-          <div><strong>11 · 6</strong><span>false-alarm days a year at Watch · at Warning (2020 to 2023)</span></div>
+          <div><strong>11 / 6</strong><span>false-alarm days a year: 11 at Watch, 6 at Warning (2020 to 2023)</span></div>
           <div><strong>0.97</strong><span>ranking score (AUC). 1.0 is perfect, 0.5 is a coin flip</span></div>
         </div>
         <p class="note"><b>A Watch in one sentence:</b> our model uses 15 weather inputs to estimate whether daily average flow at Todmorden will reach 20 m³/s today or tomorrow, and a score of 15% triggers a Watch and a staff check. The score is river-flow risk, not the chance of water reaching the shop. Plain day-by-day accuracy is about 98%, but a model that never warns scores 97% because high water is rare. That is why the event counts above are the honest measure. The gap between the first two numbers is the rain forecast: a weather model spreads a cloudburst over a wide area. Averaging four models (Canada, US, Europe, Germany) lifts the day-ahead catch from about half to about 2 in 3. Treat Watch as "get ready" and keep an eye on the live gauge.</p>
@@ -201,7 +201,7 @@
             <tr class="best"><th scope="row">This model (alert at 35%)</th><td>27 of 44</td><td>16</td><td>97.7%</td></tr>
           </tbody>
         </table></div>
-        <p class="note">Scored on 2020 to 2023 against "high water today or tomorrow". Toronto's humidity passes 75% on about 9 days in 10, flood or not, so the rule warns almost every day. A model built on humidity alone catches only 7 of 20 events a day ahead, with 44 false-alarm days a year. Humidity in the hours before rain carries a little signal, so the model keeps it as one input. Rain today and tomorrow, the last few days of rain and snowmelt do most of the work.</p>
+        <p class="note">Scored on 2020 to 2023 against "high water today or tomorrow", counting days, not events, with a stricter 35% alert. That is why the model row reads 27 of 44 here and not 17 of 20 as above. Toronto's humidity passes 75% on about 9 days in 10, flood or not, so the rule warns almost every day. A model built on humidity alone catches only 7 of 20 events a day ahead, with 44 false-alarm days a year. Humidity in the hours before rain carries a little signal, so the model keeps it as one input. Rain today and tomorrow, the last few days of rain and snowmelt do most of the work.</p>
       </div>
 
       <div class="card blind-target">

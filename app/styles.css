@@ -454,7 +454,7 @@ a.btn{text-decoration:none;color:inherit}
 .blind-note{display:none}
 body.fd-hidden .blindable{position:relative}
 body.fd-hidden .blindable>*:not(.blind-note){filter:blur(10px) grayscale(.6);pointer-events:none;user-select:none}
-body.fd-hidden .blind-note{display:block;position:sticky;top:var(--s4);z-index:2;margin:0 auto var(--s3);width:max-content;max-width:100%;padding:var(--s3) var(--s4);border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:800;box-shadow:var(--shadow)}
+body.fd-hidden .blind-note{display:block;position:sticky;top:76px;z-index:2;margin:0 auto var(--s3);width:max-content;max-width:100%;padding:var(--s3) var(--s4);border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:800;box-shadow:var(--shadow)}
 .blindable{display:grid;gap:var(--s5)}
 /* ---------- counter ---------- */
 .ctr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
@@ -526,7 +526,7 @@ body:not([data-aud=staff]) .sim-det{display:none}
 .tabs button[hidden]{display:none}
 
 /* Today */
-.home{display:grid;gap:var(--s4);max-width:760px}
+.home{display:grid;gap:var(--s4)}
 .home.swap>*{animation:enter 420ms var(--ease) both}
 .home.swap>:nth-child(2){animation-delay:50ms}.home.swap>:nth-child(3){animation-delay:100ms}.home.swap>:nth-child(4){animation-delay:150ms}.home.swap>:nth-child(n+5){animation-delay:200ms}
 .hero{--tone:var(--accent);--tone-soft:var(--accent-soft);grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--s4);
@@ -607,6 +607,7 @@ body:not([data-aud=staff]) .sim-det{display:none}
 .m-arrow line{stroke-width:3.2;stroke-linecap:round}
 .m-arrow.in line{stroke:var(--accent)} .m-arrow.in polygon{fill:var(--accent)}
 .m-arrow.out line{stroke:var(--normal)} .m-arrow.out polygon{fill:var(--normal)}
+.m-arrow.out.free line{stroke:#0f7f8c} .m-arrow.out.free polygon{fill:#0f7f8c}
 .m-arrow.carry line{stroke:var(--accent);stroke-dasharray:3 4} .m-arrow.carry polygon{fill:var(--accent)}
 .m-route{fill:none;stroke:var(--normal);stroke-width:3.5;stroke-dasharray:6 7;stroke-linecap:round;animation:march 1.1s linear infinite}
 @keyframes march{to{stroke-dashoffset:-13}}
@@ -620,7 +621,7 @@ body:not([data-aud=staff]) .sim-det{display:none}
 .legend-chips{display:flex;flex-wrap:wrap;gap:6px 14px}
 .legend-chips li{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700}
 .k{width:14px;height:14px;border-radius:4px;flex:none;display:inline-block}
-.k-in{background:var(--accent)} .k-out,.k-keep{background:var(--normal)} .k-keep{opacity:.4;border-radius:7px}
+.k-in{background:var(--accent)} .k-out,.k-keep{background:var(--normal)} .k-free{background:#0f7f8c} .k-keep{opacity:.4;border-radius:7px}
 .k-meet{border-radius:50%;border:2px solid var(--ink)} .k-pin{border-radius:50%;background:var(--ink)}
 .k-low{background:repeating-linear-gradient(40deg,var(--map-low) 0 3px,var(--map-hatch) 3px 4px)}
 .k-counter{background:var(--sunk);border:1.5px solid var(--ink)} .k-dry{border:1.6px dashed var(--accent)}
@@ -714,3 +715,20 @@ html,body{overflow-x:clip;max-width:100%}
 
 /* The app always uses the light look, the one in the slides and the video: index.html sets data-theme="light",
    so the dark rules above (:root:not([data-theme=light])) stay off even when the phone is in dark mode. */
+
+/* Polish pass */
+/* A one-section group (visitors) gets a short rail, not a tall empty panel. */
+@media (min-width:901px){.rail.single{height:auto;align-self:start}}
+/* Before staff choose, the ladder shows empty dashed steps and says why. */
+.ladder[data-at="-1"] li i{background:none;border:2px dashed var(--line);height:10px}
+.ladder-note{grid-column:1/-1;margin:-2px 0 0;font-size:13px;font-weight:800;color:var(--muted);text-align:center}
+/* Loading placeholders, replaced by the first render. */
+.skel{min-height:120px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%) 0 0/300% 100%,var(--glass);animation:skel 1.4s ease-in-out infinite}
+.skel-hero{min-height:280px}
+@keyframes skel{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+/* Looking ahead (vendors and events). */
+.outlook{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none}
+.outlook li{display:grid;gap:2px;padding:10px 16px;border-radius:16px;background:var(--watch-soft,var(--sunk));border:1px solid var(--line);font-weight:800}
+.outlook li[data-l=warning]{background:var(--warning-soft,var(--sunk))}
+.outlook li span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}

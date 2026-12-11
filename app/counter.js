@@ -44,7 +44,7 @@ export function mountCounter({ panel, say, todayChoice, script = null, onChange 
       <div class="ctr-grid">
         <section class="ctr card${is("maya")}" aria-label="Maya, site lead">
           <p class="who-tag">Maya · site lead</p>
-          <p class="small">Today's recorded choice: <b>${choice ? CHOICES[choice] : "not recorded yet (Forecast screen)"}</b></p>
+          <p class="small">Today's recorded choice: <b>${choice ? CHOICES[choice] : "not recorded yet (Opening tab)"}</b></p>
           <label class="inline"><input type="checkbox" id="reserveOk" ${s ? (s.reserveOk ? "checked" : "") : "checked"}> A nearby dry spot is approved for stock today</label>
           <div class="row">
             <button class="btn primary" id="setup" type="button">${s ? "Reset and set up again" : "Set up the counter"}</button>
