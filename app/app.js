@@ -318,8 +318,8 @@ function renderHome(D) {
     recorded: rec ? clock(rec.at) : null,
     shown: m?.forecast ? (m.forecast.p == null ? "unavailable" : `${pct(m.forecast.p)}% · ${LEVELS[m.forecast.level].label}`) : null,
     tasksLeft: m?.forecast ? tasksFor(S.level, S.role, D.today).filter((_, i) => !done[`${S.role}-${i}`]).length : 0,
-    outlook: m?.forecast ? D.days.filter((d) => d.date > D.today && d.date <= addDays(D.today, 3) && d.p != null && d.p >= S.model.tiers.watch)
-      .map((d) => ({ day: dow(d.date, "long"), label: LEVELS[levelFor(d.p, S.model.tiers)].label })) : null,
+    outlook: m?.forecast ? D.days.filter((d) => d.date > D.today && d.date <= addDays(D.today, 3) && (d.p == null || d.p >= S.model.tiers.watch))
+      .map((d) => ({ day: dow(d.date, "long"), label: d.p == null ? "No forecast" : LEVELS[levelFor(d.p, S.model.tiers)].label })) : null,
   });
   $("home").querySelectorAll("[data-role]").forEach((b) => (b.onclick = () => setRole(b.dataset.role)));
   $("home").querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => show(b.dataset.go)));

@@ -182,3 +182,10 @@ test("before staff choose, the level ladder says no level is set yet", () => {
   assert.match(homeHTML({ aud: "staff", role: "maya", situation: "waiting" }), /No level yet/);
   assert.doesNotMatch(homeHTML({ aud: "staff", role: "maya", situation: "usual" }), /No level yet/);
 });
+
+test("a day with no forecast is shown as unknown, never as no risk", () => {
+  const html = homeHTML({ aud: "organizer", role: "aisha", situation: "usual", outlook: [{ day: "Sunday", label: "No forecast" }] });
+  assert.match(html, /<b>Sunday<\/b><span>No forecast<\/span>/);
+  assert.match(html, /no forecast for these days yet/);
+  assert.doesNotMatch(html, /No higher river risk|A higher river risk is forecast/);
+});

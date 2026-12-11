@@ -160,13 +160,15 @@ const steps = (text) => `<ol class="bigsteps">${sentences(text).map((s, i) => `<
 // ---------- the screen ----------
 // The days ahead, for vendors and events. Only shared once staff have recorded this morning's choice, so the
 // Flood Desk score still never reaches anyone before the site lead's blind first choice.
-// outlook: null (not shared yet) or [{ day: "Sunday", label: "Watch" }, ...] (empty: nothing in the next 3 days)
+// outlook: null (not shared yet) or [{ day: "Sunday", label: "Watch" | "Warning" | "No forecast" }, ...]
+// (empty: every day in the next 3 has a forecast and none reaches Watch)
 function outlookCard(outlook) {
+  const risky = (outlook || []).some((d) => d.label !== "No forecast");
   const body = outlook == null
     ? `<p class="muted">Shared here once staff have checked this morning's forecast.</p>`
     : outlook.length
-      ? `<ul class="outlook">${outlook.map((d) => `<li data-l="${d.label.toLowerCase()}"><b>${d.day}</b><span>${d.label}</span></li>`).join("")}</ul>
-         <p class="muted small">A higher river risk is forecast. Plan to keep stock off the bottom shelf and the low ground. Staff confirm the real choice each morning.</p>`
+      ? `<ul class="outlook">${outlook.map((d) => `<li data-l="${d.label === "No forecast" ? "none" : d.label.toLowerCase()}"><b>${d.day}</b><span>${d.label}</span></li>`).join("")}</ul>
+         <p class="muted small">${risky ? "A higher river risk is forecast. Plan to keep stock off the bottom shelf and the low ground. " : "Flood Desk has no forecast for these days yet. "}Staff confirm the real choice each morning.</p>`
       : `<p class="muted">No higher river risk in the next 3 days.</p>`;
   return `<section class="card"><div class="card-head"><h3>Looking ahead</h3><span class="tag">Next 3 days</span></div>${body}</section>`;
 }
