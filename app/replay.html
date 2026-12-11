@@ -365,7 +365,7 @@ function showSummary() {
     lm != null && lm > 0 ? [`${lm} min`, "from the STOP suggestion to the river crossing 79.0 m"] : [rainI >= 0 ? fmtT(R[rainI].t) : "–", "Flood Desk's rain rule, on TRCA's rain gauges, confirms the Watch even without TRCA's message"],
     [crossIdx >= 0 ? fmtT(R[crossIdx].t) : "–", "river passes the flood line" + (watch ? ". TRCA Flood Warning followed at 11:35" : "")],
   ].map(([a, b]) => `<div><strong>${a}</strong><span>${b}</span></div>`).join("");
-  $("sumFine").innerHTML = 'Backtest 2019 to 2026, 25 river crossings: warned 24 at least 15 min ahead. <a href="https://github.com/ethan-gobi/1UP-App/blob/claude/group-views-redesign/model/nowcast/README.md">Every storm, miss and false alarm is listed here.</a>';
+  $("sumFine").innerHTML = 'Backtest 2019 to 2026, 25 river crossings: warned 24 at least 15 min ahead. <a href="https://github.com/ethan-gobi/1UP-App/blob/7d4c602466469158709ac2edc8864f766422b991/model/nowcast/README.md">Every storm, miss and false alarm is listed here.</a>';
   $("summary").classList.add("show");
   window.__replayDone = true;
 }

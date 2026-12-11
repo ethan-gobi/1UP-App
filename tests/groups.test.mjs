@@ -171,8 +171,11 @@ test("vendors and events see the days ahead only after staff have checked this m
   assert.match(ahead, /<b>Monday<\/b><span>Warning<\/span>/);
   assert.match(homeHTML({ ...base, outlook: [] }), /No higher river risk in the next 3 days/);
   assert.match(homeHTML({ ...base, role: "marcus", outlook: [] }), /Looking ahead/);
-  assert.doesNotMatch(homeHTML({ aud: "visitor", role: "daniel", situation: "usual" }), /Looking ahead/);
-  assert.doesNotMatch(homeHTML({ aud: "staff", role: "maya", situation: "waiting" }), /Looking ahead/);
+  const days = [{ day: "Sunday", label: "Watch" }];
+  for (const role of ["daniel", "rose", "sam", "lin", "priya"])
+    assert.doesNotMatch(homeHTML({ aud: "visitor", role, situation: "usual", outlook: days }), /Looking ahead|Sunday/, role);
+  for (const [role, situation] of [["maya", "waiting"], ["maya", "usual"], ["jordan", "samples"]])
+    assert.doesNotMatch(homeHTML({ aud: "staff", role, situation, outlook: days }), /Looking ahead/, `${role} ${situation}`);
 });
 
 test("before staff choose, the level ladder says no level is set yet", () => {

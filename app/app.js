@@ -235,8 +235,8 @@ function renderForecast(D) {
     $("flowNow").textContent = now < 10 ? now.toFixed(1) : now.toFixed(0);
     $("gaugeTag").textContent = D.simulated ? "Simulated" : "Live";
     const wk = D.series.filter((x) => x.t > D.nowMs - 7 * 864e5);
-    const peak = Math.max(...wk.map((x) => x.q));
-    $("flowSub").textContent = `Measured separately from the forecast. High-water line is ${HIGH_WATER} m³/s as a daily average. Highest single reading in the last 7 days: ${peak.toFixed(1)} m³/s (daily averages run lower). Latest reading ${clock(D.series.at(-1).t)} Toronto time. Water Survey of Canada gauge 02HC024.`;
+    const peak = wk.length ? Math.max(...wk.map((x) => x.q)) : null;
+    $("flowSub").textContent = `Measured separately from the forecast. High-water line is ${HIGH_WATER} m³/s as a daily average. ${peak == null ? "" : `Highest single reading in the last 7 days: ${peak.toFixed(1)} m³/s (daily averages run lower). `}Latest reading ${clock(D.series.at(-1).t)} Toronto time. Water Survey of Canada gauge 02HC024.`;
     lineChart($("gaugeChart"), wk.map((x) => [x.t.getTime(), x.q]), { thr: HIGH_WATER, thrLabel: "High-water line" });
   } else {
     $("flowNow").textContent = "–"; $("gaugeTag").textContent = D.live ? "Offline" : "Replay";
