@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6b66'/%3E%3Cpath d='M6 19c3 0 3-2 5-2s2 2 5 2 3-2 5-2 2 2 5 2' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M16 6l5 8h-10z' fill='white'/%3E%3C/svg%3E">
 <title>Flood Desk Storm Replay</title>
 <meta name="description" content="Minute-by-minute replay of a real Don River storm using only TRCA gauge data available at each moment.">
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -104,6 +105,7 @@ button:hover{background:var(--panel2)}
 .stats strong{display:block;font-size:40px;font-weight:1000;line-height:1;font-variant-numeric:tabular-nums}
 .stats span{color:var(--muted);font-size:14px}
 .summary .fine{color:var(--faint);font-size:13px;margin:0}
+.summary .fine a{color:inherit;text-decoration:underline}
 @media (max-width:900px){.wrap{grid-template-columns:1fr;padding:16px}.clock .time{font-size:32px}.stats{grid-template-columns:1fr}}
 </style>
 </head>
@@ -164,8 +166,8 @@ button:hover{background:var(--panel2)}
   </aside>
 
   <footer>
-    <span id="fine">Alerts are computed by Flood Desk's rule on TRCA rain and river gauges, with a 15-minute publishing delay. The rule's settings were fixed using 2015 to 2018 storms.</span>
-    <div class="ctrl"><button id="play">Pause</button><button id="restart">Restart</button></div>
+    <span id="fine">This is Flood Desk's same-day rule, read from TRCA's river-level gauge (metres) and rain gauges with a 15-minute publishing delay. It is separate from the morning forecast on the Opening tab, which uses the Water Survey flow gauge (m³/s). The rule's settings were fixed using 2015 to 2018 storms.</span>
+    <div class="ctrl"><button id="speed">Faster</button><button id="play">Pause</button><button id="restart">Restart</button></div>
   </footer>
 </div>
 
@@ -198,7 +200,7 @@ const EVENTS = {
   "2017-07-20": { title: "20 July 2017 storm · used to tune the rule", msgs: [], note: "This storm was in the tuning years (2015 to 2018)." },
 };
 const TASKS = [
-  { tier: "prepare", who: "Maya", text: "Send one Prepare alert to staff, vendors and tonight's event", lag: 0 },
+  { tier: "prepare", who: "Maya", text: "Send one Watch alert to staff, vendors and tonight's event", lag: 0 },
   { tier: "prepare", who: "Maya", text: "Call the on-call pair in; stand by at the lower lot", lag: 15 },
   { tier: "prepare", who: "Aisha", text: "Switch the counter to samples only; orders come from the approved dry spot", lag: 30 },
   { tier: "prepare", who: "Marcus", text: "Wait for staff confirmation before telling guests anything", lag: 30 },
@@ -210,7 +212,10 @@ let name = q.get("event") || "2024-07-16";
 let res = await fetch(`replays/${name}.json`);
 if (!res.ok) { name = "2020-08-02"; res = await fetch(`replays/${name}.json`); }
 const EV = EVENTS[name] || { title: name, msgs: [], note: "" };
-const speed = +(q.get("speed") || 4); // 15-minute steps per second
+let speed = +(q.get("speed") || 1.5); // 15-minute steps per second
+const BASE = speed, FAST = Math.max(4, BASE * 2);
+$("speed").textContent = speed >= FAST ? "Normal speed" : "Faster";
+$("speed").onclick = () => { speed = speed >= FAST ? BASE : FAST; $("speed").textContent = speed >= FAST ? "Normal speed" : "Faster"; };
 const data = await res.json();
 const R = data.rows, LINE = data.line;
 $("evTitle").textContent = EV.title;
@@ -323,13 +328,13 @@ function render() {
     st.dataset.l = level; st.classList.remove("pulse"); void st.offsetWidth; st.classList.add("pulse");
     const txt = {
       normal: ["Normal", "Routine day. Nothing to do."],
-      prepare: ["Prepare", fromWatch ? "TRCA issued a Flood Watch for the Don. Flood Desk turned it into the site checklist." : `Heavy rain on the Don watershed gauges: ${r.r1h?.toFixed(0)} mm in the last hour. Get ready to move.`],
+      prepare: ["Watch", fromWatch ? "TRCA issued a Flood Watch for the Don. Flood Desk turned it into the site checklist." : `Heavy rain on the Don watershed gauges: ${r.r1h?.toFixed(0)} mm in the last hour. Get ready to move.`],
       move: ["STOP", "The river is climbing fast toward the flood line. Maya calls STOP; stock stays put and the guide leads visitors out."],
       flood: ["River over the line", "The Don is over 79.0 m. Valley closed, everyone is up the hill."],
       falling: ["River falling", "Back under the line. Stay closed until TRCA lifts its message and staff inspect the floor."],
     }[level];
     $("statusLvl").textContent = txt[0]; $("statusTxt").textContent = txt[1];
-    if (level === "prepare") { addMsg(fmtT(r.t), "Flood Desk", fromWatch ? "TRCA Watch → PREPARE sent to Maya, Aisha and Marcus." : "PREPARE sent to Maya, Aisha and Marcus.", "fd"); mark(i, "var(--prepare)", "Prepare"); }
+    if (level === "prepare") { addMsg(fmtT(r.t), "Flood Desk", fromWatch ? "TRCA Flood Watch → WATCH sent to Maya, Aisha and Marcus." : "WATCH sent to Maya, Aisha and Marcus.", "fd"); mark(i, "var(--prepare)", "Watch"); }
     if ((level === "move" || level === "flood") && mI >= 0 && i >= mI && !said.move) { said.move = true; addMsg(fmtT(r.t), "Flood Desk", "STOP suggested to Maya. Staff decide and direct visitors.", "fd mv"); mark(i, "var(--move)", "STOP"); }
     if (level === "flood" && !said.flood) { said.flood = true; addMsg(fmtT(r.t), "River", "Don at Todmorden passes 79.0 m.", "rv"); mark(i, "var(--flood)", "Over 79.0 m"); }
   }
@@ -356,11 +361,11 @@ function showSummary() {
   $("sumSub").textContent = EV.note;
   if (!EV.msgs.length) $("sumH").textContent = "The river gives minutes. Flood Desk turns them into a plan.";
   $("stats").innerHTML = [
-    [lp != null ? `${lp} min` : "–", fromWatch ? "from TRCA's Flood Watch, turned into the site checklist, to the river crossing 79.0 m" : "from Flood Desk's Prepare alert to the river crossing 79.0 m"],
-    lm != null && lm > 0 ? [`${lm} min`, "from the STOP suggestion to the river crossing 79.0 m"] : [rainI >= 0 ? fmtT(R[rainI].t) : "–", "Flood Desk's own rain gauges confirm Prepare, even without TRCA"],
+    [lp != null ? `${lp} min` : "–", fromWatch ? "from TRCA's Flood Watch, turned into the site checklist, to the river crossing 79.0 m" : "from Flood Desk's Watch alert to the river crossing 79.0 m"],
+    lm != null && lm > 0 ? [`${lm} min`, "from the STOP suggestion to the river crossing 79.0 m"] : [rainI >= 0 ? fmtT(R[rainI].t) : "–", "Flood Desk's rain rule, on TRCA's rain gauges, confirms the Watch even without TRCA's message"],
     [crossIdx >= 0 ? fmtT(R[crossIdx].t) : "–", "river passes the flood line" + (watch ? ". TRCA Flood Warning followed at 11:35" : "")],
   ].map(([a, b]) => `<div><strong>${a}</strong><span>${b}</span></div>`).join("");
-  $("sumFine").textContent = "Backtest 2019 to 2026, 25 river crossings: warned 24 at least 15 min ahead. Every storm, miss and false alarm is in model/nowcast/README.md.";
+  $("sumFine").innerHTML = 'Backtest 2019 to 2026, 25 river crossings: warned 24 at least 15 min ahead. <a href="https://github.com/ethan-gobi/1UP-App/blob/7d4c602466469158709ac2edc8864f766422b991/model/nowcast/README.md">Every storm, miss and false alarm is listed here.</a>';
   $("summary").classList.add("show");
   window.__replayDone = true;
 }

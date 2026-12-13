@@ -162,3 +162,30 @@ test("when selling stops, visitors are told to leave and the way in is shut on t
   assert.match(html, /step-free exit/);
   assert.match(screen("organizer", "aisha", "stop"), /Nobody goes back/);
 });
+
+test("vendors and events see the days ahead only after staff have checked this morning's forecast", () => {
+  const base = { aud: "organizer", role: "aisha", situation: "usual", dayLabel: "Fri Dec 11" };
+  assert.match(homeHTML({ ...base, outlook: null }), /Shared here once staff have checked/);
+  const ahead = homeHTML({ ...base, outlook: [{ day: "Sunday", label: "Watch" }, { day: "Monday", label: "Warning" }] });
+  assert.match(ahead, /<b>Sunday<\/b><span>Watch<\/span>/);
+  assert.match(ahead, /<b>Monday<\/b><span>Warning<\/span>/);
+  assert.match(homeHTML({ ...base, outlook: [] }), /No higher river risk in the next 3 days/);
+  assert.match(homeHTML({ ...base, role: "marcus", outlook: [] }), /Looking ahead/);
+  const days = [{ day: "Sunday", label: "Watch" }];
+  for (const role of ["daniel", "rose", "sam", "lin", "priya"])
+    assert.doesNotMatch(homeHTML({ aud: "visitor", role, situation: "usual", outlook: days }), /Looking ahead|Sunday/, role);
+  for (const [role, situation] of [["maya", "waiting"], ["maya", "usual"], ["jordan", "samples"]])
+    assert.doesNotMatch(homeHTML({ aud: "staff", role, situation, outlook: days }), /Looking ahead/, `${role} ${situation}`);
+});
+
+test("before staff choose, the level ladder says no level is set yet", () => {
+  assert.match(homeHTML({ aud: "staff", role: "maya", situation: "waiting" }), /No level yet/);
+  assert.doesNotMatch(homeHTML({ aud: "staff", role: "maya", situation: "usual" }), /No level yet/);
+});
+
+test("a day with no forecast is shown as unknown, never as no risk", () => {
+  const html = homeHTML({ aud: "organizer", role: "aisha", situation: "usual", outlook: [{ day: "Sunday", label: "No forecast" }] });
+  assert.match(html, /<b>Sunday<\/b><span>No forecast<\/span>/);
+  assert.match(html, /no forecast for these days yet/);
+  assert.doesNotMatch(html, /No higher river risk|A higher river risk is forecast/);
+});
